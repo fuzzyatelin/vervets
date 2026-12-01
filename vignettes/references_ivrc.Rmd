@@ -1,0 +1,67 @@
+---
+title: "Complete IVRC Reference List"
+author: "Christopher A Schmitt<br>Boston University"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+The following list represents a complete list of references published by International Vervet Research Consortium associates that involve the samples included in the *vervets* package. Key references (those initially associated with the publication of the data or that represent the key information needed to understand the data) are included in the References of dataset `DESCRIPTIONS`, and are accessible by querying the dataset directly (i.e., `?turner18` will reference [Turner *et al.*, 2018](https://doi.org/10.1002/ajpa.23459)). This reference list is primarily organized by `collection`, but my be subdivided to indicate important secondary dataset subdivisions, like sample-specific analyses (i.e, sequencing, microbiome, etc). Publications that include data from multiple collections are indicated at the end of the list.
+
+Please note that this list may or may not include secondary publications using the same data.
+
+# `TT Ethiopia 1973`
+
+This collection sampled 124 wild grivets (*Chlorocebus aethiops*) living in 7 groups along the Awash River in Awash National Park, Ethiopia, in July-October of 1973. It represents the doctoral dissertation research of Trudy R. Turner, under the advisement of Cliffod J. Jolly at New York University. Morphometrics, whole blood (later refined to plasma and PBMC) and saliva were originally collected. Conditions at the time of trapping suggested population decline due to human-mediated habitat destruction and a food shortage due to a recent drought. Acknowledgement is made to the Ethiopian Wildlife Development Organization for permission to work in Awash National Park, and to Frederick L. Brett (who concurrently trapped baboons in the park) for invaluable assistance in the field. Funding included NSF SOC 74-24166.
+
+Associated `animal_id` (where `.` indicates variable numbers): `TT_V...`.
+
+Best contact for details about collection: [Dr. Trudy R. Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/).
+
+* Turner TR. 1977. Biological variation in vervet monkeys (*Cercopithecus aethiops*). Ph.D. Thesis, New York University.
+
+* Jolly CJ, Turner TR, Socha WW, and Weiner AS. 1977. Human-type ABO blood group antigens of Ethiopian vervet monkeys in the wild. *Journal of Medical Primatology* 6:54-57. [DOI: 10.1159/000459717](https://doi.org/10.1159/000459717)
+
+* Turner TR. 1981. Blood protein variation in a population of Ethiopian vervet monkeys (*Cercopithecus aethiops aethiops*). *American Journal of Physical Anthropology* 55: 225-232. [DOI: 10.1002/ajpa.1330550211](https://doi.org/10.1002/ajpa.1330550211)
+
+* Brett FL, Turner TR, Jolly CJ, Cauble RG. 1982. Trapping baboons and vervet monkeys from wild, free-ranging populations. *Journal of Wildlife Management* 46(1): 164-174. [DOI: 10.2307/3808419](https://doi.org/10.2307/3808419)
+
+See section on Multiple Collections for more publications involving these data.
+
+# `TT Kenya 1978`
+
+This collection sampled 367 wild vervets (*Chlorocebus pygerythrus hilgerti*) between June 1978 through July 1979 from 30 distinct troops from four sites in Kenya: five troops in Samburu (A), eight troops in Mosiro (B), nine troops in Naivasha (C), and eight troops in Kimana (D). The collection included morphometrics, blood (later refined to plasma, serum, and PBMC), blood smears, saliva, dermatoglyphic prints, tooth casts, and full body photographs of these individuals by a team including Trudy R. Turner, Nicholas C. Dracopoli (for his doctoral dissertation at University College London), Frederick L. Brett, and Clifford C. Jolly. Acknowledgement is made to the Ministry of Tourism and Wildlife and the Office of the President of the Government of Kenya for permissions, Dr. Jim Else and the staff of the Institute of Primate Research in Togoni, Kenya for help on the ground. Funding included NSF BNS 77-03322 and a Medical Research Council (MRC) Quota Award made to Nicholas C. Dracopoli. The blood and saliva were initially archived at UCL.
+
+Three troops in the Samburu population were concurrently under close behavioral observation for 26 months (December 1977 to January 1980) by Patricia L. Whitten (for her doctoral dissertation at Harvard University, under the advisement of Irven DeVore and Sarah Blaffer Hrdy; funded by the Wenner-Gren Foundation, Sigma Xi, and Harvard University). Behavioral research from this period are included here for their association with samples from groups VKA. Dr. Whitten later collaborated with Dr. Turner to generate hormone data (leptin, testosterone, estradiol, progesterone; predominantly via radio-immuno assay or RIA) from the blood sampled in this collection, from Samburu and other populations, with the samples sent to Emory University from UCL by Frederick L. Brett. These latter efforts were funded by NSF BCS 01-16465 and NSF BCS 01-15993.
+
+Associated `animal_id` (where `.` indicates variable numbers): `VKA....` (Samburu), `VKB....` (Mosiro), `VKC....` (Naivasha), and `VKD....` (Kimana).
+
+Best contact for details about collection: [Dr. Trudy R. Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/).
+
+* Dracopoli NC. 1981. Population genetics of Kenyan vervet monkeys (*Cercopithecus aethiops*). Ph.D. Thesis, University College London.
+
+* Dracopoli NC, and Brett FL. 1982. Serum aminopeptidases in pregnant vervet monkeys. *Biochemical Genetics* 20: 825-831. [DOI: 10.1007/bf00484060](https://doi.org/10.1007/bf00484060)
+
+* Whitten PL. 1982. Female reproductive strategies among vervet monkeys. Ph.D. Thesis, Harvard University.
+
+* Dracopoli NC, Brett FL, Turner TR, and Jolly CJ. 1983. Patterns of genetic variability in the serum proteins of the Kenyan vervet monkey (*Cercopithecus aethiops*). *American Journal of Physical Anthropology* 61: 39-49. [DOI: 10.1002/ajpa.1330610105](https://doi.org/10.1002/ajpa.1330610105)
+
+* Dracopoli NC, and Jolly CJ. 1983. ABH salivary antigens in populations of vervet monkeys (*Cercopithecus aethiops*). *International Journal of Primatology* 4(4): 383-397. [DOI: 10.1007/BF02735601](https://doi.org/10.1007/BF02735601) 
+
+* Turner TR, Lambrecht FL, and Jolly CJ. 1982. *Hepatocystis* parasitemia in wild Kenyan vervet monkeys (*Cercopithecus aethiops*). *Journal of Medical Primatology* 11: 191–194. [DOI: 10.1111/j.1600-0684.1982.tb00010.x](https://doi.org/10.1111/j.1600-0684.1982.tb00010.x)
+
+* Whitten PL. 1983. Diet and dominance among female vervet monkeys (*Cercopithecus aethiops*). *American Journal of Primatology* 5(2): 139-159. [DOI: 10.1002/ajp.1350050205](https://doi.org/10.1002/ajp.1350050205)
+
+* Dracopoli NC, Turner TR, Else JG, Jolly CJ, Anthony R, Gallo RC, and Saxinger WC. 1986. STLV-I antibodies in feral populations of East African vervet monkeys (*Cercopithecus aethiops*). *International Journal of Cancer* 38(4): 523-529. [DOI: 10.1002/ijc.2910380412](https://doi.org/10.1002/ijc.2910380412)
+
+* Turner TR, Whitten PL, Jolly CJ, and Else JG. 1987. Pregnancy outcome in free-ranging vervet monkeys (*Cercopithecus aethiops*). *American Journal of Primatology* 12(2): 197-203. [DOI: 10.1002/ajp.1350120207](https://doi.org/10.1002/ajp.1350120207)
+
+* Whitten PL. 1988. Effects of patch quality and feeding subgroup size on feeding success in vervet monkeys (*Cercopithecus aethiops*). *Behaviour* 105: 35-52. [DOI: 10.1163/156853988X00430](https://doi.org/10.1163/156853988X00430)
+
+* Whitten PL, and Turner TR. 2004. Male residence and the patterning of serum testosterone in vervet monkeys (*Cercopithecus aethiops*). *Behavioral Ecology & Sociobiology* 56: 565-578. [DOI: 10.1007/s00265-004-0817-2](https://doi.org/10.1007/s00265-004-0817-2)
+
+* Whitten PL, and Turner TR. 2008. Ecological and reproductive variance in serum leptin in wild vervet monkeys. *American Journal of Physical Anthropology* 137: 441-448. [DOI: 10.1002/ajpa.20885](https://doi.org/10.1002/ajpa.20885)
+
+* Whitten PL, and Turner TR. 2009. Endocrine mechanisms of primate life history trade-offs: Growth and reproductive maturation in vervet monkeys. *American Journal of Human Biology* 21: 754-761. [DOI: 10.1002/ajhb.20939](https://doi.org/10.1002/ajhb.20939)
+
+
+
