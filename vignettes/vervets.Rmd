@@ -33,7 +33,7 @@ In this package, you'll find datasets for both teaching and exploration, as well
 
 ## Meet the vervets
 
-<img src="img/vervet_map.png" alt="IVRC collection sites, from Turner et al. (2018)" align="right" style="margin-left: 10px; width: 350px;"> 
+<img src="figs/vervet_map.png" alt="IVRC collection sites, from Turner et al. (2018)" align="right" style="margin-left: 10px; width: 350px;"> 
 
 The IVRC data represent body measurements, photographs, and several comprehensive sets of biological samples and their derived data (i.e., genome sequence data, gene expression data, microbiome data, hormone data, and more) from over 2,300 wild savanna monkeys (*Chlorocebus* spp.) representing numerous taxa across Africa and the Caribbean (see inset map), collected by numerous associated research groups over the course of decades of research. These data have been compiled and made available for use within this package by IVRC member [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) and founder [Dr. Trudy Turner](https://uwm.edu/anthropology/people/turner-trudy-r/).
 
