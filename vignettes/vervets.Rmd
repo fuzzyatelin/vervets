@@ -18,8 +18,8 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup, include=FALSE}
-library(tidyverse)
-#library(vervets)
+library(dplyr)
+library(ggplot2)
 theme_set(theme_minimal())
 ```
 

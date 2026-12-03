@@ -1,13 +1,10 @@
 ---
 title: "IVRC Collections and Reference List"
-author: "Christopher A Schmitt<br>Boston University"
-date: "`r Sys.Date()`"
-output: 
-  html_document:
-    toc: TRUE
-    toc_depth: 5
-    toc_float: TRUE
-    theme: lumen
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{vervets}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
 ---
 
 The following list represents a complete list of references published by International Vervet Research Consortium associates that involve the samples included in the *vervets* package.
