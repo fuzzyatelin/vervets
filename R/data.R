@@ -96,3 +96,22 @@
 #' @source <https://www.ebi.ac.uk/eva/?eva-study=PRJEB22988>
 #' @references \url{https://doi.org/10.1038/ng.3980}
 "svardal17pop"
+
+#' Vervet stable isotope data from Loudon et al. 2014
+#'
+#' A file with stable isotope data from hair collected from 96 wild vervet monkeys from 8 sites in South Africa as part of IVRC collections, as analyzed in Loudon et al. 2014.
+#'
+#' Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.
+#'
+#' @format ## `loudon14isotopes`
+#' A data frame with 96 rows and 5 columns:
+#' \describe{
+#'   \item{animal_id}{These are unique IDs given to each sampled savanna monkey. Monkeys sampled in South Africa prior to 2009 were given a prefix ("TT", for Trudy Turner). In those samples, population/group membership is delineated by the letter(s), with unique numbers for each individual within a given population/group.}
+#'   \item{site}{Name of the sampling site.}
+#'   \item{anthro_input}{A categorical indicator of the degree of anthropogenic impacts faced by monkeys at each site.}
+#'   \item{C_d13}{Carbon-13/Carbon-12 ratio from hair expressed in parts per thousand relative to the PeeDee Belemite (PDB) standards.}
+#'   \item{N_d15}{Nitrogen-15/Nitrogen-14 ratio from hair expressed in parts per thousand relative to atmospheric N2 standards.}
+#' }
+#' @source <https://doi.org/10.1371/journal.pone.0100758>
+#' @references \url{https://doi.org/10.1371/journal.pone.0100758}
+"loudon14isotopes"
