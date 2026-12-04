@@ -1,10 +1,5 @@
 ---
 title: "vervets"
-output: rmarkdown::html_vignette
-vignette: >
-  %\VignetteIndexEntry{vervets}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r, include = FALSE}
@@ -18,8 +13,7 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup, include=FALSE}
-library(dplyr)
-library(ggplot2)
+library(tidyverse)
 theme_set(theme_minimal())
 ```
 
