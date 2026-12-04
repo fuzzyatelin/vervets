@@ -52,9 +52,6 @@ The \emph{turner18} and \emph{turner97} datasets contain the same data but are s
     \item{\code{elevation}}{Elevation of GPS-measured trapping location in meters above sea level.}
   }
 }
-\details{
-%%  ~~ If necessary, more details than the __description__ above ~~
-}
 \source{
 Schmitt, C. A., Turner, T. R., Cramer, J. D., Lorenz, J., Grobler, J. P., Jolly, C. J., & Freimer, N. B. (2021). Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
 }

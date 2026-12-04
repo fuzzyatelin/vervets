@@ -24,7 +24,7 @@ package will make clear when it needs to link out to external resources
 This package is currently in the early stages of development, so more to
 come!
 
-![](img/humbert_soetdoring.png)
+![](man/figures/humbert_soetdoring.png)
 
 ## Installation
 
@@ -38,7 +38,7 @@ remotes::install_github("fuzzyatelin/vervets")
 
 ## About the Data
 
-<img src="img/vervet_map.png" alt="IVRC collection sites, from Turner et al. (2018)" align="right" style="margin-left: 10px; width: 350px;">
+<img src="man/figures/vervet_map.png" alt="IVRC collection sites, from Turner et al. (2018)" align="right" style="margin-left: 10px; width: 350px;">
 
 The IVRC data represent body measurements, photographs, and a
 comprehensive set of biological samples and their derived data (i.e.,
@@ -119,7 +119,7 @@ strong sample size for such a project in the vervet collection from
 South Africa in 2010 (n = 199); but not so strong for the vervets
 collection from The Gambia in 2011 (n = 9):
 
-![](img/vervsamples_ucla.png)
+![](man/figures/vervsamples_ucla.png)
 
 The metadata available within *vervets* will guide you towards whom to
 contact and where the samples are available so that you can take your
@@ -132,7 +132,7 @@ that, in addition to addressing novel research questions, may be used to
 teach and/or replicate key analyses from papers published by IVRC
 members.
 
-<img src="img/vervet_measures.png" alt="IVRC morphometic measures, from Turner et al. (1997)" align="left" style="margin-right: 15px; margin-top: 15px; width: 250px;">
+<img src="man/figures/vervet_measures.png" alt="IVRC morphometic measures, from Turner et al. (1997)" align="left" style="margin-right: 15px; margin-top: 15px; width: 250px;">
 
 These include `vervmorph`, a comprehensive morphological dataset,
 sourced from our published dataset on
@@ -156,7 +156,7 @@ can be used for teaching and replication:
   (1997)](https://doi.org/10.1002/(SICI)1096-8644(199705)103:1%3C19::AID-AJPA3%3E3.0.CO;2-8)
   paper on vervet monkey body size and growth.
 
-<img src="img/turner_massmorph.png" alt="Growth modeled for body pass from IVRC morphometic measures, from Turner et al. (2018)" align="right" style="margin-left: 10px; margin-top: 10px; width: 400px;">
+<img src="man/figures/turner_massmorph.png" alt="Growth modeled for body pass from IVRC morphometic measures, from Turner et al. (2018)" align="right" style="margin-left: 10px; margin-top: 10px; width: 400px;">
 
 - `turner18`, representing a subset of 1,253 savanna monkeys from four
   taxa (*C. aethiops* in Ethiopia, *C. pygerythrus hilgerti* in Kenya,
@@ -181,7 +181,7 @@ Turner *et al.* (1997), and further described by Turner *et al.* (2018).
 
 ### Genetic/Genomic Datasets
 
-<img src="img/gagnon_genomics.png" alt="Vervet genetic variation in UCP1, from Gagnon et al. (2022)" align="right" style="margin-left: 20px; margin-bottom: 20px; margin-top: 10px; width: 400px;">
+<img src="man/figures/gagnon_genomics.png" alt="Vervet genetic variation in UCP1, from Gagnon et al. (2022)" align="right" style="margin-left: 20px; margin-bottom: 20px; margin-top: 10px; width: 400px;">
 
 One of the key foci of the IVRC was to develop savanna monkeys as a
 genetic/genomic resource, for both biomedical and evolutionary biology
@@ -226,7 +226,7 @@ for questions regarding access to VRC datasets.
 
 #### Wild Genetic/Genomic Data
 
-![](img/svardal_genomics.png)
+![](man/figures/svardal_genomics.png)
 
 The IVRC has generated both a [reference sequence (ChlSab
 1.1)](https://pubmed.ncbi.nlm.nih.gov/26377836/) and [whole genome
@@ -276,7 +276,7 @@ package is to help make other researchers aware of the samples
 available, and encourage them to design potential experiments with
 available archived samples so that they might be put to use!
 
-![](img/ivrc_samples.png)
+![](man/figures/ivrc_samples.png)
 
 At the moment, we have four major sample archives, each with numerous
 sample types:

@@ -28,7 +28,7 @@ In this package, you'll find datasets for both teaching and exploration, as well
 
 This package is currently in the early stages of development, so more to come!
 
-![](img/humbert_soetdoring.png)
+![](man/figures/humbert_soetdoring.png)
 
 ## Installation
 
@@ -41,7 +41,7 @@ remotes::install_github("fuzzyatelin/vervets")
 
 ## About the Data
 
-<img src="img/vervet_map.png" alt="IVRC collection sites, from Turner et al. (2018)" align="right" style="margin-left: 10px; width: 350px;"> 
+<img src="man/figures/vervet_map.png" alt="IVRC collection sites, from Turner et al. (2018)" align="right" style="margin-left: 10px; width: 350px;"> 
 
 The IVRC data represent body measurements, photographs, and a comprehensive set of biological samples and their derived data (i.e., genome sequence data, gene expression data, microbiome data, hormone data, and more) from over 2,300 wild savanna monkeys (*Chlorocebus* spp.) representing numerous taxa across Africa and the Caribbean (see inset map), collected by numerous associated research groups over the course of decades of research. These data have been compiled and made available for use within this package by IVRC member [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) and founder [Dr. Trudy Turner](https://uwm.edu/anthropology/people/turner-trudy-r/). You can learn more about how the data were collected in one of the IVRC's summary papers by [Jasinska *et al.* (2013)](https://doi.org/10.1093/ilar/ilt049), in our book, [*Savanna Monkeys*](https://doi.org/10.1017/9781139019941), and the associated publication for this package by [Schmitt *et al.* (2027)]().
 
@@ -76,7 +76,7 @@ Our hope is that you can use the *vervets* package to design experiments with th
 
 For example, by visualizing the sample size of individuals from a particular `collection` that have shared sample types available you could design a multi-omics project with whole genome, RNA-seq, and serum metabolomic data, the results of which you could validate in a fibroblast-based cell line system. Based on our data, you'd have a strong sample size for such a project in the vervet collection from South Africa in 2010 (n = 199); but not so strong for the vervets collection from The Gambia in 2011 (n = 9):
 
-![](img/vervsamples_ucla.png)
+![](man/figures/vervsamples_ucla.png)
 
 The metadata available within *vervets* will guide you towards whom to contact and where the samples are available so that you can take your project idea from planning to implementation!
 
@@ -85,7 +85,7 @@ The metadata available within *vervets* will guide you towards whom to contact a
 
 We've included potentially helpful subsets of cleaned morphometic data that, in addition to addressing novel research questions, may be used to teach and/or replicate key analyses from papers published by IVRC members.
 
-<img src="img/vervet_measures.png" alt="IVRC morphometic measures, from Turner et al. (1997)" align="left" style="margin-right: 15px; margin-top: 15px; width: 250px;"> 
+<img src="man/figures/vervet_measures.png" alt="IVRC morphometic measures, from Turner et al. (1997)" align="left" style="margin-right: 15px; margin-top: 15px; width: 250px;"> 
 
 These include `vervmorph`, a comprehensive morphological dataset, sourced from our published dataset on [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss), which will be updated with comparable morphological data from future collections:
 ```{r, eval=F}
@@ -98,7 +98,7 @@ And two subsidiary datasets derived from published IVRC analyses that can be use
 
 * `turner97`, representing a subset of 367 vervet monkeys from four sites in Kenya, which can be used to replicate the [Turner *et al.* (1997)](https://doi.org/10.1002/(SICI)1096-8644(199705)103:1%3C19::AID-AJPA3%3E3.0.CO;2-8) paper on vervet monkey body size and growth.
 
-<img src="img/turner_massmorph.png" alt="Growth modeled for body pass from IVRC morphometic measures, from Turner et al. (2018)" align="right" style="margin-left: 10px; margin-top: 10px; width: 400px;"> 
+<img src="man/figures/turner_massmorph.png" alt="Growth modeled for body pass from IVRC morphometic measures, from Turner et al. (2018)" align="right" style="margin-left: 10px; margin-top: 10px; width: 400px;"> 
 
 * `turner18`, representing a subset of 1,253 savanna monkeys from four taxa (*C. aethiops* in Ethiopia, *C. pygerythrus hilgerti* in Kenya, *C. pygerythrus pygerythrus* in South Africa, and *C. sabaeus* in St. Kitts & Nevis), which can be used to replicate results from the [Turner *et al.* (2018)](https://doi.org/10.1002/ajpa.23459) paper on variation in savanna monkey body size and growth.
 
@@ -110,7 +110,7 @@ For the collection of savanna monkey morphological data, we follow the protocol 
 
 ### Genetic/Genomic Datasets
 
-<img src="img/gagnon_genomics.png" alt="Vervet genetic variation in UCP1, from Gagnon et al. (2022)" align="right" style="margin-left: 20px; margin-bottom: 20px; margin-top: 10px; width: 400px;">
+<img src="man/figures/gagnon_genomics.png" alt="Vervet genetic variation in UCP1, from Gagnon et al. (2022)" align="right" style="margin-left: 20px; margin-bottom: 20px; margin-top: 10px; width: 400px;">
 
 One of the key foci of the IVRC was to develop savanna monkeys as a genetic/genomic resource, for both biomedical and evolutionary biology research. We chose savanna monkeys, in part, due to their relatively unique population history, which makes them particularly compelling as a genetic model system. Their wide ecogeographic range across Africa presents a variety of evolutionary questions regarding how they manage to thrive in riparian forests throughout savannah landscapes in highly variable climates south of the Sahara, ranging from The Gambia across the Sahel to Kenya, and from Ethiopia to South Africa along the Indian Ocean coast (the result of rapid expansion and diversification from their West African origins during the Plio-Pleistocene). The reduced genetic diversity presented by a key bottleneck that occurred when green monkeys (*Chlorocebus sabaeus*) were opportunistically brought to the Caribbean from West Africa ~400 years ago additionally makes them a great model system in which to establish connections between phenotypic trait variation and the genetic variation that might underlie it.
 
@@ -124,7 +124,7 @@ Contact [Dr. Matt Jorgensen](https://school.wakehealth.edu/faculty/j/matthew-j-j
 
 #### Wild Genetic/Genomic Data
 
-![](img/svardal_genomics.png)
+![](man/figures/svardal_genomics.png)
 
 The IVRC has generated both a [reference sequence (ChlSab 1.1)](https://pubmed.ncbi.nlm.nih.gov/26377836/) and [whole genome population resequencing data](https://pubmed.ncbi.nlm.nih.gov/29083404/) for 163 wild savanna monkeys. Including the raw sequencing reads from these efforts in the *vervets* package would make it prohibitively large, but the package does include instructions for how to access those raw data for download (i.e., links to SRAs in free online repositories) and for accessing the VCF (Variant Call Format) for the whole genome data generated by [Svardal et al. (2017)](https://pubmed.ncbi.nlm.nih.gov/29083404/), which is available on the European Variant Archive ([PRJEB22988](https://www.ebi.ac.uk/eva/?eva-study=PRJEB22988)). A population panel, `svardal17pop`, is included in this package, which can be paired with this whole genome VCF file to facilitate phenotype matching to the genomic data.
 
@@ -137,7 +137,7 @@ Similarly derived subsets of the vervet genomic data - the collection of which m
 
 When IVRC members trap vervets, we collect a wide variety of biological samples to make the most of our efforts. Although many samples are immediately slated for processing to answer specific questions, many of these processes either do not use up a whole sample, or may use some derivative of a sample leaving a lot of biological material left over that can be used in other analyses. A major goal of the 'vervets' package is to help make other researchers aware of the samples available, and encourage them to design potential experiments with available archived samples so that they might be put to use!
 
-![](img/ivrc_samples.png)
+![](man/figures/ivrc_samples.png)
 
 At the moment, we have four major sample archives, each with numerous sample types:
 
