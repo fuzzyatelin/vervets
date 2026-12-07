@@ -65,12 +65,7 @@ One is called `vervets`, and is a simplified version of the larger raw dataset s
 head(vervets)
 ```
 
-The other is called `vervets_raw`, and contains all the variables and names as originally downloaded; see `?vervets_raw` for more info:
-```{r, eval=F}
-head(vervets_raw)
-```
-
-Both datasets contain, in all, information on sample and data availability for 2,315 savanna monkeys that have been sampled by the IVRC from across Africa and the Caribbean.
+This overarching dataset contains, in all, information on sample and data availability for 2,504 savanna monkeys that have been sampled by the IVRC from across Africa and the Caribbean.
 
 Our hope is that you can use the *vervets* package to design experiments with the IVRC data (and not just *in silico* with the in-package datasets, although we hope you'll do that too). The `vervets` dataset is here to help you design and generate potential research proposals that take advantage of our extensive sample archives, as well. Please check out `vignette("vervets")` for basic guidance on the overall dataset and how to use it for sample queries and project design.
 

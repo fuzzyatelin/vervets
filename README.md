@@ -91,16 +91,9 @@ across all collections; see `?vervets` for more info:
 head(vervets)
 ```
 
-The other is called `vervets_raw`, and contains all the variables and
-names as originally downloaded; see `?vervets_raw` for more info:
-
-``` r
-head(vervets_raw)
-```
-
-Both datasets contain, in all, information on sample and data
-availability for 2,315 savanna monkeys that have been sampled by the
-IVRC from across Africa and the Caribbean.
+This overarching dataset contains, in all, information on sample and
+data availability for 2,504 savanna monkeys that have been sampled by
+the IVRC from across Africa and the Caribbean.
 
 Our hope is that you can use the *vervets* package to design experiments
 with the IVRC data (and not just *in silico* with the in-package
