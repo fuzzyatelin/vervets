@@ -69,7 +69,7 @@ glimpse(vervets)
 `r sum(complete.cases(vervets))`
 ```
 
-In all,`vervets` contains information on sample and data availability for 2,504 savanna monkeys that have been sampled by IVRC members from across Africa and the Caribbean.
+In all,`vervets` contains information on sample and data availability for 2,501 savanna monkeys that have been sampled by IVRC members from across Africa and the Caribbean.
 
 Our hope is that you can use the **`vervets`** package to design experiments with the IVRC data (and not just *in silico* with the in-package datasets, although we hope you'll do that too). The `vervets` dataset is here to help you design and generate potential research proposals that take advantage of our extensive sample archives, as well.
 

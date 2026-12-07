@@ -43,7 +43,7 @@ remotes::install_github("fuzzyatelin/vervets")
 The IVRC data represent body measurements, photographs, and a
 comprehensive set of biological samples and their derived data (i.e.,
 genome sequence data, gene expression data, microbiome data, hormone
-data, and more) from over 2,300 wild savanna monkeys (*Chlorocebus*
+data, and more) from over 2,500 wild savanna monkeys (*Chlorocebus*
 spp.) representing numerous taxa across Africa and the Caribbean (see
 inset map), collected by numerous associated research groups over the
 course of decades of research. These data have been compiled and made
@@ -92,7 +92,7 @@ head(vervets)
 ```
 
 This overarching dataset contains, in all, information on sample and
-data availability for 2,504 savanna monkeys that have been sampled by
+data availability for 2,501 savanna monkeys that have been sampled by
 the IVRC from across Africa and the Caribbean.
 
 Our hope is that you can use the *vervets* package to design experiments

@@ -43,7 +43,7 @@ remotes::install_github("fuzzyatelin/vervets")
 
 <img src="man/figures/vervet_map.png" alt="IVRC collection sites, from Turner et al. (2018)" align="right" style="margin-left: 10px; width: 350px;"> 
 
-The IVRC data represent body measurements, photographs, and a comprehensive set of biological samples and their derived data (i.e., genome sequence data, gene expression data, microbiome data, hormone data, and more) from over 2,300 wild savanna monkeys (*Chlorocebus* spp.) representing numerous taxa across Africa and the Caribbean (see inset map), collected by numerous associated research groups over the course of decades of research. These data have been compiled and made available for use within this package by IVRC member [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) and founder [Dr. Trudy Turner](https://uwm.edu/anthropology/people/turner-trudy-r/). You can learn more about how the data were collected in one of the IVRC's summary papers by [Jasinska *et al.* (2013)](https://doi.org/10.1093/ilar/ilt049), in our book, [*Savanna Monkeys*](https://doi.org/10.1017/9781139019941), and the associated publication for this package by [Schmitt *et al.* (2027)]().
+The IVRC data represent body measurements, photographs, and a comprehensive set of biological samples and their derived data (i.e., genome sequence data, gene expression data, microbiome data, hormone data, and more) from over 2,500 wild savanna monkeys (*Chlorocebus* spp.) representing numerous taxa across Africa and the Caribbean (see inset map), collected by numerous associated research groups over the course of decades of research. These data have been compiled and made available for use within this package by IVRC member [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) and founder [Dr. Trudy Turner](https://uwm.edu/anthropology/people/turner-trudy-r/). You can learn more about how the data were collected in one of the IVRC's summary papers by [Jasinska *et al.* (2013)](https://doi.org/10.1093/ilar/ilt049), in our book, [*Savanna Monkeys*](https://doi.org/10.1017/9781139019941), and the associated publication for this package by [Schmitt *et al.* (2027)]().
 
 These numerous datasets are linked by two important indexing columns:
 
@@ -65,7 +65,7 @@ One is called `vervets`, and is a simplified version of the larger raw dataset s
 head(vervets)
 ```
 
-This overarching dataset contains, in all, information on sample and data availability for 2,504 savanna monkeys that have been sampled by the IVRC from across Africa and the Caribbean.
+This overarching dataset contains, in all, information on sample and data availability for 2,501 savanna monkeys that have been sampled by the IVRC from across Africa and the Caribbean.
 
 Our hope is that you can use the *vervets* package to design experiments with the IVRC data (and not just *in silico* with the in-package datasets, although we hope you'll do that too). The `vervets` dataset is here to help you design and generate potential research proposals that take advantage of our extensive sample archives, as well. Please check out `vignette("vervets")` for basic guidance on the overall dataset and how to use it for sample queries and project design.
 
