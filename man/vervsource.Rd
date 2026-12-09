@@ -1,5 +1,5 @@
 \name{vervsource}
-\alias{vervets-data}
+\alias{vervsource}
 \docType{data}
 \title{
 Worldwide savanna monkey (\emph{Chlorocebus} spp.) sample and data availability
