@@ -24,7 +24,7 @@ Publications that include data from multiple collections are indicated at the en
 # `TT Ethiopia 1973`
 ***
 
-**Summary** This collection sampled 124 wild grivets (*Chlorocebus aethiops*) living in 7 groups along the Awash River in Awash National Park, Ethiopia, in July-October of 1973. It represents the doctoral dissertation research of Trudy R. Turner, under the advisement of Cliffod J. Jolly at New York University, with trapping assistance by Frederick L. Brett. 
+**Summary** This collection sampled 124 wild grivets (*Chlorocebus aethiops*) living in 7 groups along the Awash River in Awash National Park, Ethiopia, in July-October of 1973. It represents the doctoral dissertation research of Trudy R. Turner, under the advisement of Clifford J. Jolly at New York University, with trapping assistance by Frederick L. Brett (then-Ph.D. student of Clifford J. Jolly, and then field director for the Awash Project). 
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include **`TT_V...`**.
 
@@ -54,11 +54,11 @@ Publications that include data from multiple collections are indicated at the en
 # `TT Kenya 1978`
 ***
 
-**Summary** This collection sampled 367 wild vervets (*Chlorocebus pygerythrus hilgerti*) between June 1978 through July 1979 from 30 distinct troops from four sites in Kenya: five troops in Samburu (A), eight troops in Mosiro (B), nine troops in Naivasha (C), and eight troops in Kimana (D). Collections were done by a team including Trudy R. Turner, Nicholas C. Dracopoli (for his doctoral dissertation at University College London), Frederick L. Brett, and Clifford C. Jolly.
+**Summary** This collection sampled 367 wild vervets (*Chlorocebus pygerythrus hilgerti*) between June 1978 through July 1979 from 30 distinct troops from four sites in Kenya: five troops in Samburu (A), eight troops in Mosiro (B), nine troops in Naivasha (C), and eight troops in Kimana (D). Collections were done by a team including Trudy R. Turner, Nicholas C. Dracopoli (for his doctoral dissertation at University College London), Frederick L. Brett (advisor to Dracopoli), and Clifford C. Jolly.
 
 Three troops in the Samburu population were concurrently under close behavioral observation for 26 months (December 1977 to January 1980) by Patricia L. Whitten (for her doctoral dissertation at Harvard University, under the advisement of Irven DeVore and Sarah Blaffer Hrdy). Behavioral research from this period are included here for their association with samples from these groups. Whitten later collaborated with Turner to generate hormone data (leptin, testosterone, estradiol, progesterone; predominantly via radio-immuno assay or RIA) from the blood sampled in this collection, from Samburu and other populations.
 
-**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VKA....`** (Samburu), **`VKB....`** (Mosiro), **`VKC....`** (Naivasha), and **`VKD....`** (Kimana).
+**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VKA....`** (Samburu), **`VKB....`** (Mosiro), **`VKC....`** (Naivasha), and **`VKD....`** (Kimana). **`VKT....`** (Institute of Priamte Research, Tigoni) samples are from captive vervets at the Institute.
 
 **Samples** The collection included morphometrics, blood (later refined to plasma, serum, and PBMC), blood smears, saliva, dermatoglyphic prints, tooth casts, and full body photographs of these individuals; serum was later used to generate leptin, testosterone, estradiol, progesterone data. The blood and saliva were initially archived long-term at UCL, with the samples later shipped to Emory University from UCL with the aid of Frederick L. Brett.
 
@@ -104,11 +104,11 @@ Three troops in the Samburu population were concurrently under close behavioral 
 # `TT South Africa`
 ***
 
-**Summary** This series of collections sampled 278 wild vervets (*Chlorocebus pygerythrus*) living in multiple sites across South Africa, and ranged from August 2002 through March 2009. The beginning of these collections were spurred by a 2002 Fulbright Visiting Professorship at the Mammal Research Institute in the Department of Zoology and Entomology at the University of Pretoria from the Fulbright Foundation to Trudy R. Turner, representing the beginning of her collaboration with local South African wildlife geneticist J. Paul Grobler, currently at the Department of Genetics the University of the Free State (although the collaboration began while he was at the University of Limpopo in Polokwane). Dr. Joseph Lorenz also participated and contributed funding to these collections. These collections also produced a few theses, including the M.A. thesis of James D. Pampush under the advisement of Trudy R. Turner at University of Wisconsin, Milwaukee, and the M.S. thesis of Willem G. Coetzer under the advisement of J. Paul Grobler at University of the Free State.
+**Summary** This series of collections sampled 278 wild vervets (*Chlorocebus pygerythrus*) living in multiple sites across South Africa, and ranged from August 2002 through March 2009. The beginning of these collections were spurred by a 2002 Fulbright Visiting Professorship at the Mammal Research Institute in the Department of Zoology and Entomology at the University of Pretoria from the Fulbright Foundation to Trudy R. Turner, representing the beginning of her collaboration with local South African wildlife geneticist J. Paul Grobler, currently at the Department of Genetics the University of the Free State (although the collaboration began while he was at the University of Limpopo in Polokwane). Dr. Joseph Lorenz also participated and contributed funding and material support to these collections. During this period, Trudy R. Turner also began a collaboration with the Coriell Institute for Medical Research, to which several tissue samples from these collections were accessioned. These collections also produced a few theses, including the M.A. thesis of James D. Pampush under the advisement of Trudy R. Turner at University of Wisconsin, Milwaukee, the M.S. thesis of Willem G. Coetzer under the advisement of J. Paul Grobler at University of the Free State, and the Ph.D. dissertation of Nicolaas H. Fourie under the advisement of Robin M. Bernstein at the George Washington University.
 
 The tail-end of these collections (in 2009) represent the first collections associated with the NIH funding (*Integrated Genetic and Genomic Resources for a Model System*: NIH R01 RR016300, 2009-2011) that formally connected Nelson Freimer's work with Anna J. Jasinska (among many others) building *Chlorocebus sabaeus* as a model genetic system at the Vervet Research Colony and on St. Kitt's & Nevis (this was the goal of the first ~10 years of the grant NIH R01 R016300 to Freimer, initially called *A Vervet Monkey (*Cercopithecus aethiops*) Genetic Map*, first awarded in 2001) with Trudy R. Turner's collections to create the International Vervet Research Consortium.
 
-**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`TT_B...`** (Swadini/Blyde/Potholes, Mpumalanga), **`TT_BG...`** (Baviaanskloof/Geelhoutbos, Eastern Cape), **`TT_BR...`** (Baviaanskloof/Rooiplatt, Eastern Cape), **`TT_G...`** (Gariep Dam, Free State), **`TT_K...`** (Dronfield/Benfontein, Northern Cape), **`TT_L...`** (Londolozi, Mpumalanga), **`TT_M...`** (Rock/Londolozi2, Limpopo/Mpumalanga), **`TT_O...`** (Oribi Gorge, KZN), **`TT_P...`** (Pretoria, Gauteng), **`TT_PA...`** (Parys, Free State), **`TT_PK...`** (Polokwane, Limpopo), **`TT_SL...`** (Maurann Farm/Futululu, KZN), **`TT_SO...`** (Soetdoring Nature Reserve, Free State), **`TT_T...`** (Tslowana Nature Reserve, Eastern Cape), **`TT_U...`** (Druiswater/Kanoneiland, Northern Cape), **`TT_VE...`** (Venda, Limpopo), and **`TT_X...`** (Chalmers).
+**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`TT_B...`** (Swadini/Blyde/Potholes, Mpumalanga), **`TT_BG...`** (Baviaanskloof/Geelhoutbos, Eastern Cape), **`TT_BR...`** (Baviaanskloof/Rooiplatt, Eastern Cape), **`TT_G...`** (Gariep Dam, Free State), **`TT_K...`** (Dronfield/Benfontein, Northern Cape), **`TT_L...`** (Londolozi, Mpumalanga), **`TT_M...`** (Rock/Londolozi2, Limpopo/Mpumalanga), **`TT_O...`** (Oribi Gorge, KZN), **`TT_P...`** (Pretoria, Gauteng), **`TT_PA...`** (Parys, Free State), **`TT_PK...`** (Polokwane, Limpopo), **`TT_SL...`** (Maurann Farm/Futululu, KZN), **`TT_SO...`** (Soetdoring Nature Reserve, Free State), **`TT_T...`** (Tslowana Nature Reserve, Eastern Cape), **`TT_U...`** (Druiswater/Kanoneiland, Northern Cape), **`TT_VE...`** (Venda, Limpopo), and **`TT_X...`** (Chalmers, KZN).
 
 **Samples** Morphometrics, whole blood (collected on ISOstix DNA preserver, and S & S dried blood spots), and some hair and urine were originally collected.
 
@@ -116,9 +116,9 @@ The tail-end of these collections (in 2009) represent the first collections asso
 
 **Acknowledgements** Acknowledgement is made to permitting provincial conservation authorities at the Department of Economic Development and Environmental Affairs, Eastern Cape; Department of Tourism, Environmental and Economic Affairs, Free State Province; Ezemvelo KwaZulu-Natal (KZN) Wildlife; Department of Economic Development, Environment and Tourism, Limpopo; the Department of Agriculture, Conservation and Environment, Mpumalanga and the Department of Environment and Nature Conservation, Northern Cape. They thank Lizanne Nel, formerly from the Limpopo Department of Economic Affairs, Environment and Tourism; Jean Harris (Ezemvelo KZN Wildlife); and Hannes Marais (Department of Agriculture, Conservation and Environment, Mpumalanga) who provided valuable assistance during planning and advice on initial sampling sites. They thank the veterinarians from Pietersburg Animal Clinic and Boulevard Animal Clinic, and independent veterinarians Lizanne Meiring, Murray Stokoe, and Peter How for assistance with the sedation of monkeys. They additionally thank all landowners and the many field assistants involved in the project,
 
-For the Loudon et al. 2014 paper, they additionally thank Daryl Codron for his comments on this manuscript  and Renée Walker for assistance in lab work and Michaela E. Howells and Pants France Howells.
+For the Loudon *et al.* 2014 paper, they additionally thank Daryl Codron for his comments on this manuscript  and Renée Walker for assistance in lab work and Michaela E. Howells and Pants France Howells.
 
-**Funding Details** NSF BCS 09-38969, NSF BCS 06-29321 (to Joseph Lorenz), NIH R01 RR016300, The Fulbright Foundation, the University of Limpopo, and the University of the Free State.
+**Funding Details** NSF BCS 09-38969, NSF BCS 06-29321 (to Joseph Lorenz), NIH R01 RR016300 (to Nelson B. Freimer), The Fulbright Foundation, the University of Limpopo, and the University of the Free State.
 
 **Current Best Contact** For details about this collection, contact [Dr. Trudy R. Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net).
 
@@ -126,13 +126,17 @@ For the Loudon et al. 2014 paper, they additionally thank Daryl Codron for his c
 
 * Grobler JP, and Turner TR. 2010. A novel trap design for the collection and sedation of vervet monkeys (*Chlorocebus aethiops*). *South African Journal of Wildlife Research* 40(2): 163-168. [DOI: 10.10520/EJC117345](https://doi.org/10.10520/EJC117345)
 
-* Pampush, JD. 2010. Human food access and its effects on South African vervet body mass. M.S. Thesis, University of Wisconsin - Milwaukee.
+* Pampush JD. 2010. Human food access and its effects on South African vervet body mass. M.S. Thesis, University of Wisconsin - Milwaukee.
+
+* Coetzer WG. 2012. Patterns of genetic diversity in vervet monkeys (*Chlorocebus aethiops*) from the south-eastern regions of South Africa. M.Sc. Thesis, University of the Free State.
 
 * Danzy JL, Grobler JP, Freimer N, and Turner TR. 2012. Sunbathing: A behavioral response to seasonal climate change among South African vervet monkeys (*Chlorocebus aethiops*). *African Primates* 7(2): 230-237.
 
+* Fourie NH. 2012. Hair cortisol in wild and captive primates: Environmental effects and behavioral phenotypes. Ph.D. Thesis, The George Washington University.
+
 * Loudon JE, Grobler JP, Sponheimer M, Moyer K, Lorenz J, and Turner TR. 2014. Using the stable Carbon and Nitrogen isotope composition of vervet monkeys (*Chlorocebus pygerythrus*) to examine questions in ethnoprimatology. *PLoS One* 9(7): e100758. [DOI: 10.1371/journal.pone.0100758](https://doi.org/10.1371/journal.pone.0100758)
 
-* Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM. 2015. Variation in vervet (*Chlorocebus aethiops*) hair cortisol concentrations reflect ecological disturbance by humans. *Primates* 56: 365-373.
+* Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM. 2015. Variation in vervet (*Chlorocebus aethiops*) hair cortisol concentrations reflect ecological disturbance by humans. *Primates* 56: 365-373. [DOI: 10.1007/s10329-015-0486-y](https://doi.org/10.1007/s10329-015-0486-y)
 
 * Turner TR, Coetzer WG, Schmitt CA, Lorenz JG, Freimer NB, and Grobler JP. 2016. Localized population divergence of vervet monkeys (*Chlorocebus spp.*) in South Africa: Evidence from mtDNA. *American Journal of Physical Anthropology* 159: 17-30. [DOI: 10.1002/ajpa.22825](https://doi.org/10.1002/ajpa.22825)
 

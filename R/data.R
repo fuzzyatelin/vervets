@@ -115,3 +115,23 @@
 #' @source <https://doi.org/10.1371/journal.pone.0100758>
 #' @references \url{https://doi.org/10.1371/journal.pone.0100758}
 "loudon14isotopes"
+
+#' Vervet hair corticol data from Fourie et al. 2015
+#'
+#' A file with hair cortisol data derived from  from hair collected from 74 wild vervet monkeys from 17 sites in South Africa as part of IVRC collections, as analyzed in Fourie et al. 2015.
+#'
+#' Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.
+#'
+#' @format ## `fourie15haircort`
+#' A data frame with 73 rows and 6 columns:
+#' \describe{
+#'   \item{animal_id}{These are unique IDs given to each sampled savanna monkey. Monkeys sampled in South Africa prior to 2009 were given a prefix ("TT", for Trudy Turner). In those samples, population/group membership is delineated by the letter(s), with unique numbers for each individual within a given population/group.}
+#'   \item{group}{Name of the sampling site or group sampled - in this case these are the same.}
+#'   \item{hi_score}{'Human Impact Index', measured as added total of items 'agri', 'humfood', 'rubbish', 'provision', and 'humact'.}
+#'   \item{hi_group}{Binned values of item 'hi_index' into categories Low, Moderate, and High.}
+#'   \item{sex}{Sex as estimated by genital inspection and/or presence of secondary sexual characteristics.}
+#'   \item{hair_cort}{Hair cortisol content (measured in ng/mg) from hair follicles as measured by ELISA. Methods available in Fourie et al. 2015.}
+#' }
+#' @source <https://doi.org/10.1007/s10329-015-0486-y>
+#' @references \url{https://doi.org/10.1007/s10329-015-0486-y}
+"fourie15haircort"
