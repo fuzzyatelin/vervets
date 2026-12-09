@@ -37,7 +37,7 @@
 #'   \item{elevation}{Elevation of GPS-measured trapping location in meters above sea level.}
 #' }
 #' @source <https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss>
-#' @references \url{https://doi.org/10.1002/(SICI)1096-8644(199705)103:1%3C19::AID-AJPA3%3E3.0.CO;2-8} \url{https://doi.org/10.1002/ajpa.23459}
+#' @references \url{https://doi.org/10.1002/ajpa.23459}
 "vervmorph"
 
 #' Population panel for savanna monkeys included in the `gagnon22vcf` dataset
