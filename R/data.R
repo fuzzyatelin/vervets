@@ -187,7 +187,7 @@
 #'  The complete IVRC sample and data availability for over 2,500 wild and captive vervet monkeys.
 #'
 #'  @format ## `vervsource`
-#'  A data frame with 2532 observations on the following 84 variables.
+#'  A data frame with 2532 rows and 84 columns:
 #'  \describe{
 #'    \item{animal_id}{
 #'      Animal IDs are unique IDs given to each sampled savanna monkey.
@@ -282,9 +282,9 @@
 #'    \item{samples_available}{Indicator of whether any samples are availabile for an individual savanna monkey, where \code{0} indicates no availability, and \code{1} indicates the availability of at least one sample of any kind.}
 #'    \item{samples_accessioned}{Indicator of where known samples are accessioned. Confirmation of sample accession location is given in individual sample type columns. Note (dated 15DEC2026) that samples archived at `IVRCSA_UCLA` will not be confirmed until inventory occurs in 2027, and `VMSA_BUNWU` will not be confirmed until accessioning to SANBI.}
 #'}
-#'@source See `vignette("references_ivrc")` for a history of these collections and associated reference, and `vignette("vervets")` for details on how to use this dataset to ascertain sample availability for experimental design.
+#' @source See `vignette("references_ivrc")` for a history of these collections and associated reference, and `vignette("vervets")` for details on how to use this dataset to ascertain sample availability for experimental design.
 #'
-#'@references
+#' @references
 #' See `vignette("references_ivrc")` for a comprehensive list of references.
 #'
 #' Key references about sample collection, storage, and use overall, include:
