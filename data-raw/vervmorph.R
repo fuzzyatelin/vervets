@@ -6,6 +6,7 @@
 
 vervmorph<-
   vervmorph %>%
+  dplyr::filter(vervmorph == "1") %>%
   dplyr::select(animal_id,retrap,sex,dental_age,age_chron_est,taxon,collection,group,region,
          country,date,mass_kg,body_length,head_tape,tail,upper_arm,lower_arm,hand,
          upper_leg,lower_leg,foot,body_breadth,chest_girth,head_length,head_breadth,

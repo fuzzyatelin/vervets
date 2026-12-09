@@ -4,8 +4,7 @@
 #'
 #' The `turner18` and `turner97` datasets contain the same data but are subsetted to only contain those individual monkeys and columns unique to those analyses for replication purposes.
 #'
-#' @format ## `vervmorph`
-#' A data frame with 2,197 rows and 28 columns:
+#' @format A data frame with 2,532 rows and 60 variables:
 #' \describe{
 #'   \item{animal_id}{
 #'  Animal IDs are unique IDs given to each sampled savanna monkey.
@@ -94,8 +93,7 @@
 #'
 #' The larger population panel for 163 savanna monkeys generated for Svardal et al. 2017 is also available in this package as `svardal17pop`.
 #'
-#' @format ## `gagnon22pop`
-#' A data frame with 73 rows and 6 columns:
+#' @format A data frame with 73 rows and 6 variables:
 #' \describe{
 #'   \item{sample}{This is the equivalent to `animal_id`. These are unique IDs given to each sampled savanna monkey. To avoid replication of numbers, samples collected in Ethiopia in the 1970s and in South Africa prior to 2009 were given a prefix ("TT", for Trudy Turner). In those samples, population/group membership is delineated by the letter(s), with unique numbers for each individual within a given population/group. Subsequent collections in Kenya in the 1970s use the naming convention 'V' for vervet, 'K' for Kenya, 'A:D' for population, and then numbers 'XXXX', which are unique for each monkey. Collections by UCLA and afterwards use the naming convention 'V' for vervet, 'WW' a one-or-two-letter code indicating nation of origin, 'X' a one-letter code indicating a unique trapping location or population within country, and 'YZZZ' being a unique number assigned to each monkey wherein 'Y' is generally an indicator of a unique social group within a given trapping location. Monkey IDs from the St. Kitts Biomedical Research Foundation are prefaced with 'SKBRF' and followed by that monkey's colony ID from the Foundation, and wild-trapped monkeys from St. Kitts & Nevis are prefaced by 'VWP' and followed by a number '0:1' indicating island of origin, and then a unique number 'XXXX' assigned to each monkey.}
 #'   \item{pop}{A generic population distinction used in larger analyses.}
@@ -149,8 +147,7 @@
 #'
 #' Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.
 #'
-#' @format ## `loudon14isotopes`
-#' A data frame with 96 rows and 5 columns:
+#' @format A data frame with 96 rows and 5 variables:
 #' \describe{
 #'   \item{animal_id}{These are unique IDs given to each sampled savanna monkey. Monkeys sampled in South Africa prior to 2009 were given a prefix ("TT", for Trudy Turner). In those samples, population/group membership is delineated by the letter(s), with unique numbers for each individual within a given population/group.}
 #'   \item{site}{Name of the sampling site.}
@@ -168,8 +165,7 @@
 #'
 #' Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.
 #'
-#' @format ## `fourie15haircort`
-#' A data frame with 73 rows and 6 columns:
+#' @format A data frame with 73 rows and 6 variables:
 #' \describe{
 #'   \item{animal_id}{These are unique IDs given to each sampled savanna monkey. Monkeys sampled in South Africa prior to 2009 were given a prefix ("TT", for Trudy Turner). In those samples, population/group membership is delineated by the letter(s), with unique numbers for each individual within a given population/group.}
 #'   \item{group}{Name of the sampling site or group sampled - in this case these are the same.}
@@ -186,8 +182,7 @@
 #'
 #'  The complete IVRC sample and data availability for over 2,500 wild and captive vervet monkeys.
 #'
-#'  @format ## `vervsource`
-#'  A data frame with 2532 rows and 84 columns:
+#'  @format A data frame with 2532 rows and 84 variables:
 #'  \describe{
 #'    \item{animal_id}{
 #'      Animal IDs are unique IDs given to each sampled savanna monkey.
@@ -282,7 +277,7 @@
 #'    \item{samples_available}{Indicator of whether any samples are availabile for an individual savanna monkey, where \code{0} indicates no availability, and \code{1} indicates the availability of at least one sample of any kind.}
 #'    \item{samples_accessioned}{Indicator of where known samples are accessioned. Confirmation of sample accession location is given in individual sample type columns. Note (dated 15DEC2026) that samples archived at `IVRCSA_UCLA` will not be confirmed until inventory occurs in 2027, and `VMSA_BUNWU` will not be confirmed until accessioning to SANBI.}
 #'}
-#' @source See `vignette("references_ivrc")` for a history of these collections and associated reference, and `vignette("vervets")` for details on how to use this dataset to ascertain sample availability for experimental design.
+#' @source See `vignette("references_ivrc")` for a history of these collections and associated references, and `vignette("vervets")` for details on how to use this dataset to ascertain sample availability for experimental design.
 #'
 #' @references
 #' See `vignette("references_ivrc")` for a comprehensive list of source references.
