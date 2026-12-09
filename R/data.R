@@ -285,7 +285,7 @@
 #' @source See `vignette("references_ivrc")` for a history of these collections and associated reference, and `vignette("vervets")` for details on how to use this dataset to ascertain sample availability for experimental design.
 #'
 #' @references
-#' See `vignette("references_ivrc")` for a comprehensive list of references.
+#' See `vignette("references_ivrc")` for a comprehensive list of source references.
 #'
 #' Key references about sample collection, storage, and use overall, include:
 #'
