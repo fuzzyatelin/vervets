@@ -111,7 +111,7 @@ See `vignette("references_ivrc")` for a history of these collections and associa
 \references{
 See `vignette("references_ivrc")` for a comprehensive list of references.
 
-Key references about sample collection, storage, abd use overall, include:
+Key references about sample collection, storage, and use overall, include:
 
 Jasinska AJ, Schmitt CA, Service SK, Cantor RM, Dewar K, Jentsch DJ, Kaplan JR, Turner TR, Warren WC, Weinstock, GM, Woods RP, and Freimer NB. 2013. Systems biology of the vervet monkey. \emph{ILAR / Natl Res Council} 54: 122-143. \url{https://doi.org/10.1093/ilar/ilt049}
 
