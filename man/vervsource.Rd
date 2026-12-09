@@ -8,7 +8,7 @@
 An object of class \code{data.frame} with 2532 rows and 84 columns.
 }
 \source{
-See `vignette("references_ivrc")` for a history of these collections and associated reference, and `vignette("vervets")` for details on how to use this dataset to ascertain sample availability for experimental design.
+See `vignette("references_ivrc")` for a history of these collections and associated references, and `vignette("vervets")` for details on how to use this dataset to ascertain sample availability for experimental design.
 }
 \usage{
 vervsource
@@ -17,8 +17,7 @@ vervsource
 The complete IVRC sample and data availability for over 2,500 wild and captive vervet monkeys.
 }
 \details{
-@format ## `vervsource`
- A data frame with 2532 observations on the following 84 variables.
+@format A data frame with 2532 rows and 84 variables:
  \describe{
    \item{animal_id}{
      Animal IDs are unique IDs given to each sampled savanna monkey.
@@ -115,7 +114,7 @@ The complete IVRC sample and data availability for over 2,500 wild and captive v
 }
 }
 \references{
-See `vignette("references_ivrc")` for a comprehensive list of references.
+See `vignette("references_ivrc")` for a comprehensive list of source references.
 
 Key references about sample collection, storage, and use overall, include:
 

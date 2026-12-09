@@ -5,8 +5,7 @@
 \alias{loudon14isotopes}
 \title{Vervet stable isotope data from Loudon et al. 2014}
 \format{
-## `loudon14isotopes`
-A data frame with 96 rows and 5 columns:
+A data frame with 96 rows and 5 variables:
 \describe{
   \item{animal_id}{These are unique IDs given to each sampled savanna monkey. Monkeys sampled in South Africa prior to 2009 were given a prefix ("TT", for Trudy Turner). In those samples, population/group membership is delineated by the letter(s), with unique numbers for each individual within a given population/group.}
   \item{site}{Name of the sampling site.}

@@ -5,8 +5,7 @@
 \alias{fourie15haircort}
 \title{Vervet hair corticol data from Fourie et al. 2015}
 \format{
-## `fourie15haircort`
-A data frame with 73 rows and 6 columns:
+A data frame with 73 rows and 6 variables:
 \describe{
   \item{animal_id}{These are unique IDs given to each sampled savanna monkey. Monkeys sampled in South Africa prior to 2009 were given a prefix ("TT", for Trudy Turner). In those samples, population/group membership is delineated by the letter(s), with unique numbers for each individual within a given population/group.}
   \item{group}{Name of the sampling site or group sampled - in this case these are the same.}

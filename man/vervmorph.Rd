@@ -5,8 +5,7 @@
 \alias{vervmorph}
 \title{Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures}
 \format{
-## `vervmorph`
-A data frame with 2,197 rows and 28 columns:
+A data frame with 2,436 rows and 60 variables:
 \describe{
   \item{animal_id}{
  Animal IDs are unique IDs given to each sampled savanna monkey.

@@ -4,7 +4,7 @@
 #'
 #' The `turner18` and `turner97` datasets contain the same data but are subsetted to only contain those individual monkeys and columns unique to those analyses for replication purposes.
 #'
-#' @format A data frame with 2,532 rows and 60 variables:
+#' @format A data frame with 2,436 rows and 60 variables:
 #' \describe{
 #'   \item{animal_id}{
 #'  Animal IDs are unique IDs given to each sampled savanna monkey.
