@@ -1,6 +1,6 @@
 #' Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures
 #'
-#' A subset of the IVRC morphometic data documenting mass, body, and limb segment lengths for over 2,000 wild and captive vervet monkeys.
+#' A subset of the IVRC morphometic data documenting mass, body, and limb segment lengths for over 2,500 wild and captive vervet monkeys.
 #'
 #' The `turner18` and `turner97` datasets contain the same data but are subsetted to only contain those individual monkeys and columns unique to those analyses for replication purposes.
 #'

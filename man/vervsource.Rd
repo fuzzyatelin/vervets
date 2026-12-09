@@ -1,4 +1,4 @@
-\name{vervmain}
+\name{vervsource}
 \alias{vervets-data}
 \docType{data}
 \title{
@@ -7,7 +7,7 @@ Worldwide savanna monkey (\emph{Chlorocebus} spp.) sample and data availability
 \description{
 The complete IVRC sample and data availability for over 2,500 wild and captive vervet monkeys.
 }
-\usage{data("vervmain")}
+\usage{data("vervsource")}
 \format{
   A data frame with 2532 observations on the following 84 variables.
   \describe{
@@ -118,7 +118,7 @@ Jasinska AJ, Schmitt CA, Service SK, Cantor RM, Dewar K, Jentsch DJ, Kaplan JR, 
 Jasinska AJ. 2019. Biological resources for genomic investigation in the vervet monkey (\emph{Chlorocebus}). In Turner TR, Schmitt CA, Cramer JD (eds.), \emph{Savanna Monkeys: The Genus Chlorocebus}. Cambridge: Cambridge University Press. P16-30. \url{https://doi.org/10.1017/9781139019941}
 }
 \examples{
-data(vervmain)
-str(vervmain)
+data(vervsource)
+str(vervsource)
 }
 \keyword{datasets}
