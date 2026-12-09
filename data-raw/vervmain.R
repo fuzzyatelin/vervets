@@ -2,7 +2,7 @@
 
 #vervets_raw<- read.csv("~/Desktop/Vervet_Genomics/vervets_R/vervets_raw_06DEC26.csv", header = TRUE)
 
-vervets<-
+vervmain<-
   vervets_raw %>%
   dplyr::select(animal_id,retrap,sex,dental_age,age_chron_est,taxon,collection,group,region,
                 country,date,long,lat,elevation,mass_kg,body_length,vervmorph,turner18,
@@ -22,6 +22,6 @@ vervets<-
                 samples_accessioned) %>%
   dplyr::mutate_at(c(1:10,17:23,25:84),list(~factor(.)))
 
-vervets$date<-lubridate::mdy(vervets$date)
+vervmain$date<-lubridate::mdy(vervmain$date)
 
-usethis::use_data(vervets, overwrite = TRUE)
+usethis::use_data(vervmain, overwrite = TRUE)

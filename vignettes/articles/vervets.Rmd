@@ -63,37 +63,37 @@ These numerous datasets are linked by two important indexing columns:
 
 The distinction between these two identifiers is important given that *data from different collections may be subject to different constraints or methods*, even if collected on the same monkey at the same research site.
 
-Perhaps the most important dataset is called `vervets`, which is a curated list of the availability of samples and data for each individual savanna monkey sampled across all collections; see `?vervets` for more detailed information on each variable:
+Perhaps the most important dataset is called `vervmain`, which is a curated list of the availability of samples and data for each individual savanna monkey sampled across all collections; see `?vervmain` for more detailed information on each variable:
 ```{r, eval=F}
-glimpse(vervets)
+glimpse(vervmain)
 ```
 
 The most important organizing variable for all datasets associated with the **`vervets`** package is the `animal_id`, which allows you to associate all the various datasets through the individual savanna monkeys sampled.
 ```{r}
-length(unique(vervets$animal_id))
+length(unique(vervmain$animal_id))
 ```
 
 In all, **`vervets`** (v.0.1.0) contains information on sample and data availability for 2,501 savanna monkeys that have been trapped and potentially genotyped/phenotyped by IVRC members from across Africa and the Caribbean. This number will increase with future collections as IVRC sampling continues!
 
 An important modifying variable to be aware of with `animal_id` is `retrap`. This is a binary variable that indicates if an individual was sampled multiple times.
 ```{r}
-vervets %>% filter(retrap == "1") %>% group_by(animal_id) %>% summarize(n = n())
+vervmain %>% filter(retrap == "1") %>% group_by(animal_id) %>% summarize(n = n())
 ```
 
 Although clearly rare in the current dataset (most monkeys only have one or two datasets from subsequent retrappings), plans for longitudinal sampling are underway, and the number of retraps will increase with future package updates. For now, to avoid the potential pitfalls of having duplicate `animal_id` entries in analyses, unless your focus is on longitudinal sampling *we strongly recommend starting every analysis/query of the data by filtering out retraps* (i.e., `vervets %>% filter(retrap == "0")`).
 
 The second most important organizing variables is the `collection`, which identifies a particular research effort or field season that resulted in the collection of associated sets of measurements, biological samples, and downstream data. You can see the names of the different `collection` sets, and how many monkeys are associated with them, here:
 ```{r}
-summary(vervets$collection)
+summary(vervmain$collection)
 ```
 
 Again, *data from different collections may be subject to different constraints or methods*, even if collected on the same monkey at the same research site.
 
-## Using the `vervets` dataset to plan research
+## Using the `vervmain` dataset to plan research
 
 Our ultimate hope for this package is that you will use the **`vervets`** package to design experiments with the IVRC data (and not just *in silico* with the in-package datasets, although we hope you'll do that too). 
 
-The `vervets` dataset is here to help you design and generate potential research proposals that take advantage of our extensive sample archives.
+The `vervmain` dataset is here to help you design and generate potential research proposals that take advantage of our extensive sample archives.
 
 For example, let's say I'm interested in looking at genomic variation associated with immunodeficiency and body weight, but don't have any funding to sequence whole genomes... are there enough data for me to work with in what's already available?
 
@@ -102,7 +102,7 @@ With some small manipulations of the dataset, you can get a clear view of what k
 # We'll first narrow down our dataset a bit to just those variables we're interested in:
 
 experiment1<-
-  vervets %>%
+  vervmain %>%
   filter(retrap == 0) %>% # remember to filter out retraps!
   select(animal_id,collection,sex,dental_age,mass_kg,vervmorph,wgs,siv_status) %>%
   filter(vervmorph == "1") %>% #just take monkeys with morphological data
@@ -126,7 +126,7 @@ We can use the following code to generate an upset plot that will give us a (rel
 # We'll first narrow down our dataset a bit to just those variables we're interested in:
 
 experiment2<-
-  vervets %>%
+  vervmain %>%
   filter(retrap == 0) %>% # remember to filter out retraps!
   select(animal_id,sex,collection,vervmorph,wgs,dna_30ug,paxrna,serum,plasma,rectal_swab,vaginal_swab,fibroblast_cell_line) %>%
   mutate(serum = recode(serum,"0" = "0",
@@ -201,3 +201,5 @@ experiment2 %>%
 On first glance, the sample overall looks much smaller... but with a closer look it would appear that a full sample would include 17 monkeys if we truly needed all data/sample types for all individuals; cutting out microbiome would result in a sample size of 123!
 
 In this case, unless there were a compelling reason to conduct this experiment with the South African monkeys (for example, if you were interested in the greater genetic and ecological variance, or how natural SIV<sub>agm</sub> infections influence your variables), it would probably be best to take advantage of the much larger and more complete sample available from St. Kitts & Nevis.
+
+The `vervmain` dataset (along with other downstream datasets) will continue to be udpated as new collections occur and new datasets are generated or published!  
