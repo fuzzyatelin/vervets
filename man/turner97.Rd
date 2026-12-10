@@ -37,7 +37,7 @@ A data frame with 361 rows and 24 variables:
 }
 }
 \source{
-Schmitt, C. A., Turner, T. R., Cramer, J. D., Lorenz, J., Grobler, J. P., Jolly, C. J., & Freimer, N. B. (2021). Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
+Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
 }
 \usage{
 turner97
@@ -46,6 +46,6 @@ turner97
 A subset of the IVRC morphometic data documenting mass, body, and limb segment lengths for 361 wild Kenyan vervet monkeys. This dataset can be used to replicate analyses from Turner \emph{et al}. (1997).
 }
 \references{
-Turner, T. R., Anapol, F. & Jolly C. J. (1997). Growth, development, and sexual dimorphism in vervet monkeys (\emph{Cercopithecus aethiops}) at four sites in Kenya. \emph{American Journal of Physical Anthropology} 103: 19-35.
+Turner TR, Anapol F, & Jolly CJ. 1997. Growth, development, and sexual dimorphism in vervet monkeys (\emph{Cercopithecus aethiops}) at four sites in Kenya. \emph{American Journal of Physical Anthropology} 103: 19-35.
 }
 \keyword{datasets}

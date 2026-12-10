@@ -28,6 +28,6 @@ A file with hair cortisol data derived from  from hair collected from 74 wild ve
 Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.
 }
 \references{
-\url{https://doi.org/10.1007/s10329-015-0486-y}
+Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM. 2015. Variation in vervet (*Chlorocebus aethiops*) hair cortisol concentrations reflect ecological disturbance by humans. *Primates* 56: 365-373. \url{https://doi.org/10.1007/s10329-015-0486-y}
 }
 \keyword{datasets}

@@ -76,20 +76,20 @@
 #'    \item{hi_index}{'Human Impact Index', measured as added total of items 'agri', 'humfood', 'rubbish', 'provision', and 'humact'.}
 #'    \item{hi_group}{Binned values of item 'hi_index' into categories \code{High} \code{Low} \code{Moderate}, with external group \code{Captive}}
 #' }
-#' @source Schmitt, C. A., Turner, T. R., Cramer, J. D., Lorenz, J., Grobler, J. P., Jolly, C. J., & Freimer, N. B. (2021). Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
+#' @source Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
 #' @references
-#'  Turner, T. R., Schmitt, C. A., Cramer, J. D., Lorenz, J., Grobler, J. P., Jolly, C. J., & Freimer, N. B. (2018). Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \url{https://doi.org/10.1002/ajpa.23459}
+#'  Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2018. Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \url{https://doi.org/10.1002/ajpa.23459}
 #'
-#'  Turner, T. R., Anapol, F. & Jolly C. J. (1997). Growth, development, and sexual dimorphism in vervet monkeys (\emph{Cercopithecus aethiops}) at four sites in Kenya. \emph{American Journal of Physical Anthropology} 103: 19-35.
+#'  Turner TR, Anapol F, & Jolly CJ. 1997. Growth, development, and sexual dimorphism in vervet monkeys (\emph{Cercopithecus aethiops}) at four sites in Kenya. \emph{American Journal of Physical Anthropology} 103: 19-35.
 #'
-#'  Schmitt, C. A., Rich, A. M., Parke, S. R., Blaszczyk, M. B., Cramer J. D., Freimer, N. B., Grobler, J. P., & Turner, T. R. (2020). Anthropogenic food enhancement alters the timing of maturational landmarks among wild savanna monkeys (\emph{Chlorocebus pygerythrus}). \emph{bioRxiv} \url{https://doi.org/10.1101/2020.04.18.048314}
+#'  Schmitt CA, Rich AM, Parke SR, Blaszczyk MB, Cramer JD, Freimer NB, Grobler JP, & Turner TR. 2020. Anthropogenic food enhancement alters the timing of maturational landmarks among wild savanna monkeys (\emph{Chlorocebus pygerythrus}). \emph{bioRxiv} \url{https://doi.org/10.1101/2020.04.18.048314}
 "vervmorph"
 
 #' Population panel for savanna monkeys included in the `gagnon22vcf` dataset
 #'
 #' A file with population data associated with the IVRC SNP data for 73 savanna monkeys in the `gagnon22vcf` dataset.
 #'
-#' Instructions for using this population pane in association with the `gagnon22vcf` dataset for analyses in Gagnon et al. 2022 are available in the associated vignette and on Dryad.
+#' Instructions for using this population pane in association with the `gagnon22vcf` dataset for analyses in Gagnon \emph{et al}. 2022 are available in the associated vignette and on Dryad.
 #'
 #' The larger population panel for 163 savanna monkeys generated for Svardal et al. 2017 is also available in this package as `svardal17pop`.
 #'
@@ -100,7 +100,7 @@
 #'   \item{region}{This is a regional indicator midway between country and group. These may be based on geo-political divisions or rougher regional divisions based on local ecogeographic variation.}
 #'   \item{country}{Country in which each monkey was trapped.}
 #'   \item{taxon}{Currently accepted species or subspecies status, based on Groves 2001. These taxa are in dispute, and may be updated in subsequent package versions. For simplicity in graphical data representations, only the lowest-level taxonomic category - species or subspecies - is included here.}
-#'   \item{population}{Population designations for savanna monkeys in the southern expansion as used in Gagnon et al. 2022}
+#'   \item{population}{Population designations for savanna monkeys in the southern expansion as used in Gagnon \emph{et al}. 2022}
 #' }
 #' @source <https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z>
 #' @references \url{https://doi.org/10.1098/rspb.2022.1254} \url{https://doi.org/10.1038/ng.3980}
@@ -110,25 +110,26 @@
 #'
 #' A VCF file representing a subset of the IVRC SNP data around the \emph{UCP1} gene region for 73 savanna monkeys representing the southern expansion of the genus from Kenya through South Africa.
 #'
-#' The whole genome VCF data for 163 savanna monkeys generated for Svardal et al. 2017 are too large to be included in the package, but can be downloaded from the European Variation Archive under accession PRJEB22988 \url{https://www.ebi.ac.uk/eva/?eva-study=PRJEB22988}
+#' The whole genome VCF data for 163 savanna monkeys generated for Svardal \emph{et al}. 2017 are too large to be included in the package, but can be downloaded from the European Variation Archive under accession PRJEB22988 \url{https://www.ebi.ac.uk/eva/?eva-study=PRJEB22988}
 #'
-#' Instructions for using this VCF to isolate particular regions of the genome for analysis comparable to Gagnon et al. 2022 are available in the associated vignette and on Dryad.
+#' Instructions for using this VCF to isolate particular regions of the genome for analysis comparable to Gagnon \emph{et al}. 2022 are available in the associated vignette and on Dryad.
 #'
-#' @format ## `gagnon22vcf`
-#' A file containing 826 variants in the \emph{UCP1} gene region - 7:87482195-87512665 - for 73 savanna monkeys
+#' @format A file containing 826 variants in the \emph{UCP1} gene region - 7:87482195-87512665 - for 73 savanna monkeys
 #'
 #' @source <https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z>
-#' @references \url{https://doi.org/10.1098/rspb.2022.1254} \url{https://doi.org/10.1038/ng.3980}
+#' @references
+#' Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP, Turner TR, Schmitt CA. Evidence of selection in UCP1 gene region suggests local adaptation to irradiance rather than cold temperatures in savanna monkeys (Chlorocebus spp.). \emph{Proceedings of the Royal Society B} 289: 20221254. \url{https://doi.org/10.1098/rspb.2022.1254}
+#'
+#' Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \url{https://doi.org/10.1038/ng.3980}
 "gagnon22vcf"
 
-#' Population panel for whole genome savanna monkey sequences from Svardal et al. 2017
+#' Population panel for whole genome savanna monkey sequences from Svardal \emph{et al}. 2017
 #'
-#' A file with population data associated with the IVRC SNP data for 163 savanna monkeys whole genome sequenced analyzed in Svardal et al. 2017.
+#' A file with population data associated with the IVRC SNP data for 163 savanna monkeys whole genome sequenced analyzed in Svardal \emph{et al}. 2017.
 #'
 #' Instructions for using this population panel in association with the Svardal dataset for analyses are available in the vignette.
 #'
-#' @format ## `svardal17pop`
-#' A data frame with 163 rows and 6 columns:
+#' @format A data frame with 163 rows and 6 columns:
 #' \describe{
 #'   \item{sample}{This is the equivalent to `animal_id`. These are unique IDs given to each sampled savanna monkey. To avoid replication of numbers, samples collected in Ethiopia in the 1970s and in South Africa prior to 2009 were given a prefix ("TT", for Trudy Turner). In those samples, population/group membership is delineated by the letter(s), with unique numbers for each individual within a given population/group. Subsequent collections in Kenya in the 1970s use the naming convention 'V' for vervet, 'K' for Kenya, 'A:D' for population, and then numbers 'XXXX', which are unique for each monkey. Collections by UCLA and afterwards use the naming convention 'V' for vervet, 'WW' a one-or-two-letter code indicating nation of origin, 'X' a one-letter code indicating a unique trapping location or population within country, and 'YZZZ' being a unique number assigned to each monkey wherein 'Y' is generally an indicator of a unique social group within a given trapping location. Monkey IDs from the St. Kitts Biomedical Research Foundation are prefaced with 'SKBRF' and followed by that monkey's colony ID from the Foundation, and wild-trapped monkeys from St. Kitts & Nevis are prefaced by 'VWP' and followed by a number '0:1' indicating island of origin, and then a unique number 'XXXX' assigned to each monkey.}
 #'   \item{pop}{A generic population distinction used in larger analyses.}
@@ -138,7 +139,8 @@
 #'   \item{population}{Population designations for savanna monkeys in the southern expansion as used in Gagnon et al. 2022}
 #' }
 #' @source <https://www.ebi.ac.uk/eva/?eva-study=PRJEB22988>
-#' @references \url{https://doi.org/10.1038/ng.3980}
+#' @references
+#' Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \url{https://doi.org/10.1038/ng.3980}
 "svardal17pop"
 
 #' Vervet stable isotope data from Loudon et al. 2014
@@ -156,7 +158,8 @@
 #'   \item{N_d15}{Nitrogen-15/Nitrogen-14 ratio from hair expressed in parts per thousand relative to atmospheric N2 standards.}
 #' }
 #' @source <https://doi.org/10.1371/journal.pone.0100758>
-#' @references \url{https://doi.org/10.1371/journal.pone.0100758}
+#' @references
+#' Loudon JE, Grobler JP, Sponheimer M, Moyer K, Lorenz J, and Turner TR. 2014. Using the stable Carbon and Nitrogen isotope composition of vervet monkeys (*Chlorocebus pygerythrus*) to examine questions in ethnoprimatology. *PLoS One* 9(7): e100758. \url{https://doi.org/10.1371/journal.pone.0100758}
 "loudon14isotopes"
 
 #' Vervet hair corticol data from Fourie et al. 2015
@@ -175,7 +178,8 @@
 #'   \item{hair_cort}{Hair cortisol content (measured in ng/mg) from hair follicles as measured by ELISA. Methods available in Fourie et al. 2015.}
 #' }
 #' @source <https://doi.org/10.1007/s10329-015-0486-y>
-#' @references \url{https://doi.org/10.1007/s10329-015-0486-y}
+#' @references
+#' Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM. 2015. Variation in vervet (*Chlorocebus aethiops*) hair cortisol concentrations reflect ecological disturbance by humans. *Primates* 56: 365-373. \url{https://doi.org/10.1007/s10329-015-0486-y}
 "fourie15haircort"
 
 #'  Worldwide savanna monkey (\emph{Chlorocebus} spp.) sample and data availability
@@ -323,9 +327,9 @@
 #'    \item{lat}{Latitude of trapping location as measured in decimal degrees by GPS.}
 #'    \item{elevation}{Elevation of GPS-measured trapping location in meters above sea level.}
 #' }
-#' @source Schmitt, C. A., Turner, T. R., Cramer, J. D., Lorenz, J., Grobler, J. P., Jolly, C. J., & Freimer, N. B. (2021). Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
+#' @source Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
 #' @references
-#'  Turner, T. R., Anapol, F. & Jolly C. J. (1997). Growth, development, and sexual dimorphism in vervet monkeys (\emph{Cercopithecus aethiops}) at four sites in Kenya. \emph{American Journal of Physical Anthropology} 103: 19-35.
+#'  Turner TR, Anapol F, & Jolly CJ. 1997. Growth, development, and sexual dimorphism in vervet monkeys (\emph{Cercopithecus aethiops}) at four sites in Kenya. \emph{American Journal of Physical Anthropology} 103: 19-35.
 "turner97"
 
 #' Measurements of savanna monkeys (\emph{Chlorocebus} spp.) associated with Turner \emph{et al}. 2018.
@@ -372,7 +376,7 @@
 #'    \item{hi_group}{Binned values of item 'hi_index' into categories \code{High} \code{Low} \code{Moderate}, with external group \code{Captive}}
 #'    \item{elevation}{Elevation of GPS-measured trapping location in meters above sea level.}
 #' }
-#' @source Schmitt, C. A., Turner, T. R., Cramer, J. D., Lorenz, J., Grobler, J. P., Jolly, C. J., & Freimer, N. B. (2021). Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
+#' @source Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
 #' @references
-#'  Turner, T. R., Schmitt, C. A., Cramer, J. D., Lorenz, J., Grobler, J. P., Jolly, C. J., & Freimer, N. B. (2018). Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \url{https://doi.org/10.1002/ajpa.23459}
+#'  Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2018. Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \url{https://doi.org/10.1002/ajpa.23459}
 "turner18"

@@ -12,7 +12,7 @@ A data frame with 73 rows and 6 variables:
   \item{region}{This is a regional indicator midway between country and group. These may be based on geo-political divisions or rougher regional divisions based on local ecogeographic variation.}
   \item{country}{Country in which each monkey was trapped.}
   \item{taxon}{Currently accepted species or subspecies status, based on Groves 2001. These taxa are in dispute, and may be updated in subsequent package versions. For simplicity in graphical data representations, only the lowest-level taxonomic category - species or subspecies - is included here.}
-  \item{population}{Population designations for savanna monkeys in the southern expansion as used in Gagnon et al. 2022}
+  \item{population}{Population designations for savanna monkeys in the southern expansion as used in Gagnon \emph{et al}. 2022}
 }
 }
 \source{
@@ -25,7 +25,7 @@ gagnon22pop
 A file with population data associated with the IVRC SNP data for 73 savanna monkeys in the `gagnon22vcf` dataset.
 }
 \details{
-Instructions for using this population pane in association with the `gagnon22vcf` dataset for analyses in Gagnon et al. 2022 are available in the associated vignette and on Dryad.
+Instructions for using this population pane in association with the `gagnon22vcf` dataset for analyses in Gagnon \emph{et al}. 2022 are available in the associated vignette and on Dryad.
 
 The larger population panel for 163 savanna monkeys generated for Svardal et al. 2017 is also available in this package as `svardal17pop`.
 }

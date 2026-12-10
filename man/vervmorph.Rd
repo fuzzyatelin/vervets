@@ -79,7 +79,7 @@ A data frame with 2,436 rows and 60 variables:
 }
 }
 \source{
-Schmitt, C. A., Turner, T. R., Cramer, J. D., Lorenz, J., Grobler, J. P., Jolly, C. J., & Freimer, N. B. (2021). Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
+Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
 }
 \usage{
 vervmorph
@@ -91,10 +91,10 @@ A subset of the IVRC morphometic data documenting mass, body, and limb segment l
 The `turner18` and `turner97` datasets contain the same data but are subsetted to only contain those individual monkeys and columns unique to those analyses for replication purposes.
 }
 \references{
-Turner, T. R., Schmitt, C. A., Cramer, J. D., Lorenz, J., Grobler, J. P., Jolly, C. J., & Freimer, N. B. (2018). Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \url{https://doi.org/10.1002/ajpa.23459}
+Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2018. Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \url{https://doi.org/10.1002/ajpa.23459}
 
- Turner, T. R., Anapol, F. & Jolly C. J. (1997). Growth, development, and sexual dimorphism in vervet monkeys (\emph{Cercopithecus aethiops}) at four sites in Kenya. \emph{American Journal of Physical Anthropology} 103: 19-35.
+ Turner TR, Anapol F, & Jolly CJ. 1997. Growth, development, and sexual dimorphism in vervet monkeys (\emph{Cercopithecus aethiops}) at four sites in Kenya. \emph{American Journal of Physical Anthropology} 103: 19-35.
 
- Schmitt, C. A., Rich, A. M., Parke, S. R., Blaszczyk, M. B., Cramer J. D., Freimer, N. B., Grobler, J. P., & Turner, T. R. (2020). Anthropogenic food enhancement alters the timing of maturational landmarks among wild savanna monkeys (\emph{Chlorocebus pygerythrus}). \emph{bioRxiv} \url{https://doi.org/10.1101/2020.04.18.048314}
+ Schmitt CA, Rich AM, Parke SR, Blaszczyk MB, Cramer JD, Freimer NB, Grobler JP, & Turner TR. 2020. Anthropogenic food enhancement alters the timing of maturational landmarks among wild savanna monkeys (\emph{Chlorocebus pygerythrus}). \emph{bioRxiv} \url{https://doi.org/10.1101/2020.04.18.048314}
 }
 \keyword{datasets}
