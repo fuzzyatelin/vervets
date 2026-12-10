@@ -1,6 +1,6 @@
 #' Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures
 #'
-#' A subset of the IVRC morphometic data documenting mass, body, and limb segment lengths for over 2,500 wild and captive vervet monkeys.
+#' A subset of the IVRC morphometic data documenting mass, body, and limb segment lengths for over 2,400 wild and captive vervet monkeys.
 #'
 #' The `turner18` and `turner97` datasets contain the same data but are subsetted to only contain those individual monkeys and columns unique to those analyses for replication purposes.
 #'
@@ -143,9 +143,9 @@
 #' Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \url{https://doi.org/10.1038/ng.3980}
 "svardal17pop"
 
-#' Vervet stable isotope data from Loudon et al. 2014
+#' Vervet stable isotope data from Loudon \emph{et al}. 2014
 #'
-#' A file with stable isotope data from hair collected from 96 wild vervet monkeys from 8 sites in South Africa as part of IVRC collections, as analyzed in Loudon et al. 2014.
+#' A file with stable isotope data from hair collected from 96 wild vervet monkeys from 8 sites in South Africa as part of IVRC collections, as analyzed in Loudon \emph{et al}. 2014.
 #'
 #' Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.
 #'
@@ -159,12 +159,12 @@
 #' }
 #' @source <https://doi.org/10.1371/journal.pone.0100758>
 #' @references
-#' Loudon JE, Grobler JP, Sponheimer M, Moyer K, Lorenz J, and Turner TR. 2014. Using the stable Carbon and Nitrogen isotope composition of vervet monkeys (*Chlorocebus pygerythrus*) to examine questions in ethnoprimatology. *PLoS One* 9(7): e100758. \url{https://doi.org/10.1371/journal.pone.0100758}
+#' Loudon JE, Grobler JP, Sponheimer M, Moyer K, Lorenz J, and Turner TR. 2014. Using the stable Carbon and Nitrogen isotope composition of vervet monkeys (\emph{Chlorocebus pygerythrus}) to examine questions in ethnoprimatology. *PLoS One* 9(7): e100758. \url{https://doi.org/10.1371/journal.pone.0100758}
 "loudon14isotopes"
 
-#' Vervet hair corticol data from Fourie et al. 2015
+#' Vervet hair cortisol data from Fourie \emph{et al}. 2015
 #'
-#' A file with hair cortisol data derived from  from hair collected from 74 wild vervet monkeys from 17 sites in South Africa as part of IVRC collections, as analyzed in Fourie et al. 2015.
+#' A file with hair cortisol data derived from  from hair collected from 74 wild vervet monkeys from 17 sites in South Africa as part of IVRC collections, as analyzed in Fourie \emph{et al}. 2015.
 #'
 #' Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.
 #'
@@ -175,11 +175,11 @@
 #'   \item{hi_score}{'Human Impact Index', measured as added total of items 'agri', 'humfood', 'rubbish', 'provision', and 'humact'.}
 #'   \item{hi_group}{Binned values of item 'hi_index' into categories Low, Moderate, and High.}
 #'   \item{sex}{Sex as estimated by genital inspection and/or presence of secondary sexual characteristics.}
-#'   \item{hair_cort}{Hair cortisol content (measured in ng/mg) from hair follicles as measured by ELISA. Methods available in Fourie et al. 2015.}
+#'   \item{hair_cort}{Hair cortisol content (measured in ng/mg) from hair follicles as measured by ELISA. Methods available in Fourie \emph{et al}. 2015.}
 #' }
 #' @source <https://doi.org/10.1007/s10329-015-0486-y>
 #' @references
-#' Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM. 2015. Variation in vervet (*Chlorocebus aethiops*) hair cortisol concentrations reflect ecological disturbance by humans. *Primates* 56: 365-373. \url{https://doi.org/10.1007/s10329-015-0486-y}
+#' Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM. 2015. Variation in vervet (\emph{Chlorocebus aethiops}) hair cortisol concentrations reflect ecological disturbance by humans. *Primates* 56: 365-373. \url{https://doi.org/10.1007/s10329-015-0486-y}
 "fourie15haircort"
 
 #'  Worldwide savanna monkey (\emph{Chlorocebus} spp.) sample and data availability

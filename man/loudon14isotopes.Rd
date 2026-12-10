@@ -3,7 +3,7 @@
 \docType{data}
 \name{loudon14isotopes}
 \alias{loudon14isotopes}
-\title{Vervet stable isotope data from Loudon et al. 2014}
+\title{Vervet stable isotope data from Loudon \emph{et al}. 2014}
 \format{
 A data frame with 96 rows and 5 variables:
 \describe{
@@ -21,12 +21,12 @@ A data frame with 96 rows and 5 variables:
 loudon14isotopes
 }
 \description{
-A file with stable isotope data from hair collected from 96 wild vervet monkeys from 8 sites in South Africa as part of IVRC collections, as analyzed in Loudon et al. 2014.
+A file with stable isotope data from hair collected from 96 wild vervet monkeys from 8 sites in South Africa as part of IVRC collections, as analyzed in Loudon \emph{et al}. 2014.
 }
 \details{
 Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.
 }
 \references{
-Loudon JE, Grobler JP, Sponheimer M, Moyer K, Lorenz J, and Turner TR. 2014. Using the stable Carbon and Nitrogen isotope composition of vervet monkeys (*Chlorocebus pygerythrus*) to examine questions in ethnoprimatology. *PLoS One* 9(7): e100758. \url{https://doi.org/10.1371/journal.pone.0100758}
+Loudon JE, Grobler JP, Sponheimer M, Moyer K, Lorenz J, and Turner TR. 2014. Using the stable Carbon and Nitrogen isotope composition of vervet monkeys (\emph{Chlorocebus pygerythrus}) to examine questions in ethnoprimatology. *PLoS One* 9(7): e100758. \url{https://doi.org/10.1371/journal.pone.0100758}
 }
 \keyword{datasets}

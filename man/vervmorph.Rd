@@ -85,7 +85,7 @@ Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 
 vervmorph
 }
 \description{
-A subset of the IVRC morphometic data documenting mass, body, and limb segment lengths for over 2,500 wild and captive vervet monkeys.
+A subset of the IVRC morphometic data documenting mass, body, and limb segment lengths for over 2,400 wild and captive vervet monkeys.
 }
 \details{
 The `turner18` and `turner97` datasets contain the same data but are subsetted to only contain those individual monkeys and columns unique to those analyses for replication purposes.

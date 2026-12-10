@@ -3,7 +3,7 @@
 \docType{data}
 \name{fourie15haircort}
 \alias{fourie15haircort}
-\title{Vervet hair corticol data from Fourie et al. 2015}
+\title{Vervet hair cortisol data from Fourie \emph{et al}. 2015}
 \format{
 A data frame with 73 rows and 6 variables:
 \describe{
@@ -12,7 +12,7 @@ A data frame with 73 rows and 6 variables:
   \item{hi_score}{'Human Impact Index', measured as added total of items 'agri', 'humfood', 'rubbish', 'provision', and 'humact'.}
   \item{hi_group}{Binned values of item 'hi_index' into categories Low, Moderate, and High.}
   \item{sex}{Sex as estimated by genital inspection and/or presence of secondary sexual characteristics.}
-  \item{hair_cort}{Hair cortisol content (measured in ng/mg) from hair follicles as measured by ELISA. Methods available in Fourie et al. 2015.}
+  \item{hair_cort}{Hair cortisol content (measured in ng/mg) from hair follicles as measured by ELISA. Methods available in Fourie \emph{et al}. 2015.}
 }
 }
 \source{
@@ -22,12 +22,12 @@ A data frame with 73 rows and 6 variables:
 fourie15haircort
 }
 \description{
-A file with hair cortisol data derived from  from hair collected from 74 wild vervet monkeys from 17 sites in South Africa as part of IVRC collections, as analyzed in Fourie et al. 2015.
+A file with hair cortisol data derived from  from hair collected from 74 wild vervet monkeys from 17 sites in South Africa as part of IVRC collections, as analyzed in Fourie \emph{et al}. 2015.
 }
 \details{
 Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.
 }
 \references{
-Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM. 2015. Variation in vervet (*Chlorocebus aethiops*) hair cortisol concentrations reflect ecological disturbance by humans. *Primates* 56: 365-373. \url{https://doi.org/10.1007/s10329-015-0486-y}
+Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM. 2015. Variation in vervet (\emph{Chlorocebus aethiops}) hair cortisol concentrations reflect ecological disturbance by humans. *Primates* 56: 365-373. \url{https://doi.org/10.1007/s10329-015-0486-y}
 }
 \keyword{datasets}
