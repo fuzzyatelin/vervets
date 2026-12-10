@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# vervets <a href='https://fuzzyatelin.github.io/vervets/'><img src='man/figures/vervets_badge_bg.png' align="right" height="138.5" /></a>
+# vervets <a href="https://fuzzyatelin.github.io/vervets/"><img src="man/figures/logo.png" align="right" height="139" alt="vervets website" /></a>
 
 <!-- badges: start -->
 <!-- badges: end -->
