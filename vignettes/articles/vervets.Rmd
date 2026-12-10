@@ -37,7 +37,7 @@ You can learn more about how the data were collected, what was collected, and by
 
 <div style="clear: both;"></div>
 
-Perhaps more conveniently, we've also compiled a comprehensive summary, organized by `collection` in our [IVRC Collections and Reference List]() (which we strongly recommend to anyone hoping to use these data for research or publication purposes).
+Perhaps more conveniently, we've also compiled a comprehensive summary, organized by `collection` in our [IVRC Collections and Reference List](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html) (which we strongly recommend to anyone hoping to use these data for research or publication purposes).
 
 ## Installation
 
@@ -229,6 +229,6 @@ Remember, though: `sample_type == "1"` indicates that a particular savanna monke
 
 The `vervsource` dataset (along with other downstream datasets) will continue to be udpated as new collections occur, new datasets are generated or published, and as sample inventories are updated with regards to actual sample availability. Major uploads of novel datasets or modifications of sample availability or location will be noted in [News]() and indicated with updated package version numbers and associated documentation.
 
-Should you choose to use these data in your own analyses, or before submitting a formal request for samples, we *strongly* encourage you to reach out and discuss your project idea with us (the appropriate IVRC contact for various `collections` are noted [here]()! Although we've tried to include as much detail as we can here in the package, there are always potential details we might know about the collections or even individual monkeys that may be important covariates to consider for your analysis.
+Should you choose to use these data in your own analyses, or before submitting a formal request for samples, we *strongly* encourage you to reach out and discuss your project idea with us (the appropriate IVRC contact for various `collections` are noted [here](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html)! Although we've tried to include as much detail as we can here in the package, there are always potential details we might know about the collections or even individual monkeys that may be important covariates to consider for your analysis.
 
 We hope you'll appreciate the vervets as much as we have, and find the data both interesting and useful!
