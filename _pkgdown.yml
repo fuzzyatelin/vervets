@@ -19,6 +19,6 @@ template:
   bootswatch: lumen
   opengraph:
     image:
-      src: man/figures/verevts_badge_bg.png
+      src: man/figures/logo.png
       alt: vervets data package in R
 
