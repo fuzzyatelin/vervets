@@ -22,7 +22,7 @@ A data frame with 163 rows and 6 columns:
 svardal17pop
 }
 \description{
-A file with population data associated with the IVRC SNP data for 163 savanna monkeys whole genome sequenced analyzed in Svardal \emph{et al}. 2017.
+A dataset with population data associated with the IVRC SNP data for 163 savanna monkeys whole genome sequenced analyzed in Svardal \emph{et al}. 2017.
 }
 \details{
 Instructions for using this population panel in association with the Svardal dataset for analyses are available in the vignette.

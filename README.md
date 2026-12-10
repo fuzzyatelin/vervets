@@ -83,12 +83,12 @@ library(vervets)
 data(package = 'vervets')
 ```
 
-One is called `vervets`, and is a simplified version of the larger raw
-dataset showing the availability of samples and data for each individual
-across all collections; see `?vervets` for more info:
+One is called `vervsource`, and is a simplified version of our larger
+raw dataset showing the availability of samples and data for each
+individual across all collections; see `?vervsource` for more info:
 
 ``` r
-head(vervets)
+head(vervsource)
 ```
 
 This overarching dataset contains, in all, information on sample and
@@ -199,10 +199,10 @@ trait variation and the genetic variation that might underlie it.
 
 #### Captive Genetic/Genomic Data
 
-A second major bottleneck occurred when 67 of monkeys from St. Kitts
-were brought to the United States to create a captive research colony at
-the University of California - Los Angeles in the mid-1970’s. The
-[Vervet Research
+A second major bottleneck occurred when 67 monkeys from St. Kitts were
+brought to the United States to create a captive research colony at the
+University of California - Los Angeles in the mid-1970’s. The [Vervet
+Research
 Colony](https://school.wakehealth.edu/departments/pathology/comparative-medicine/vervet-research-colony)
 (now housed at the Wake Forest School of Medicine) is a captive breeding
 colony of ~250 green monkeys with an extensive pedigree dating back to
@@ -357,6 +357,19 @@ newly-generated data prior to adding them to the package. Once those
 collaborators publish, however, we plan to integrate them into the
 package so they will be similarly available and/or at least linked to
 the already-existing dataset.
+
+Additional currently available datasets include:
+
+- `loudon14isotopes`: A dataset that includes stable isotope data from
+  hair collected from 96 wild vervet monkeys (*Chlorocebus pygerythrus
+  pygerythrus*) from 8 sites in South Africa as part of IVRC
+  collections, as analyzed in [Loudon *et al*.
+  2014](https://doi.org/10.1371/journal.pone.0100758).
+- `fourie15haircort`: A dataset that includes cortisol data derived from
+  from hair collected from 74 wild vervet monkeys (*Chlorocebus
+  pygerythrus pygerythrus*) from 17 sites in South Africa as part of
+  IVRC collections, as analyzed in [Fourie *et al*.
+  2015](https://doi.org/10.1007/s10329-015-0486-y).
 
 Coming additions for future builds of this package may include or direct
 users to links to:

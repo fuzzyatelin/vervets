@@ -22,7 +22,7 @@ A data frame with 73 rows and 6 variables:
 fourie15haircort
 }
 \description{
-A file with hair cortisol data derived from  from hair collected from 74 wild vervet monkeys from 17 sites in South Africa as part of IVRC collections, as analyzed in Fourie \emph{et al}. 2015.
+A dataset with hair cortisol data derived from from hair collected from 74 wild vervet monkeys (\emph{Chlorocebus pygerythrus pygerythrus}) from 17 sites in South Africa as part of IVRC collections, as analyzed in Fourie \emph{et al}. 2015.
 }
 \details{
 Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.

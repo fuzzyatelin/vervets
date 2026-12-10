@@ -21,7 +21,7 @@ A data frame with 96 rows and 5 variables:
 loudon14isotopes
 }
 \description{
-A file with stable isotope data from hair collected from 96 wild vervet monkeys from 8 sites in South Africa as part of IVRC collections, as analyzed in Loudon \emph{et al}. 2014.
+A dataset with stable isotope data from hair collected from 96 wild vervet monkeys (\emph{Chlorocebus pygerythrus pygerythrus}) from 8 sites in South Africa as part of IVRC collections, as analyzed in Loudon \emph{et al}. 2014.
 }
 \details{
 Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.

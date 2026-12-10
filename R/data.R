@@ -87,7 +87,7 @@
 
 #' Population panel for savanna monkeys included in the `gagnon22vcf` dataset
 #'
-#' A file with population data associated with the IVRC SNP data for 73 savanna monkeys in the `gagnon22vcf` dataset.
+#' A dataset with population data associated with the IVRC SNP data for 73 savanna monkeys in the `gagnon22vcf` dataset.
 #'
 #' Instructions for using this population pane in association with the `gagnon22vcf` dataset for analyses in Gagnon \emph{et al}. 2022 are available in the associated vignette and on Dryad.
 #'
@@ -125,7 +125,7 @@
 
 #' Population panel for whole genome savanna monkey sequences from Svardal \emph{et al}. 2017
 #'
-#' A file with population data associated with the IVRC SNP data for 163 savanna monkeys whole genome sequenced analyzed in Svardal \emph{et al}. 2017.
+#' A dataset with population data associated with the IVRC SNP data for 163 savanna monkeys whole genome sequenced analyzed in Svardal \emph{et al}. 2017.
 #'
 #' Instructions for using this population panel in association with the Svardal dataset for analyses are available in the vignette.
 #'
@@ -145,7 +145,7 @@
 
 #' Vervet stable isotope data from Loudon \emph{et al}. 2014
 #'
-#' A file with stable isotope data from hair collected from 96 wild vervet monkeys from 8 sites in South Africa as part of IVRC collections, as analyzed in Loudon \emph{et al}. 2014.
+#' A dataset with stable isotope data from hair collected from 96 wild vervet monkeys (\emph{Chlorocebus pygerythrus pygerythrus}) from 8 sites in South Africa as part of IVRC collections, as analyzed in Loudon \emph{et al}. 2014.
 #'
 #' Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.
 #'
@@ -164,7 +164,7 @@
 
 #' Vervet hair cortisol data from Fourie \emph{et al}. 2015
 #'
-#' A file with hair cortisol data derived from  from hair collected from 74 wild vervet monkeys from 17 sites in South Africa as part of IVRC collections, as analyzed in Fourie \emph{et al}. 2015.
+#' A dataset with hair cortisol data derived from from hair collected from 74 wild vervet monkeys (\emph{Chlorocebus pygerythrus pygerythrus}) from 17 sites in South Africa as part of IVRC collections, as analyzed in Fourie \emph{et al}. 2015.
 #'
 #' Instructions for using these data to replicate aspects of the Loudon analysis are available in the vignette.
 #'

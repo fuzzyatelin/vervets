@@ -22,7 +22,7 @@ A data frame with 73 rows and 6 variables:
 gagnon22pop
 }
 \description{
-A file with population data associated with the IVRC SNP data for 73 savanna monkeys in the `gagnon22vcf` dataset.
+A dataset with population data associated with the IVRC SNP data for 73 savanna monkeys in the `gagnon22vcf` dataset.
 }
 \details{
 Instructions for using this population pane in association with the `gagnon22vcf` dataset for analyses in Gagnon \emph{et al}. 2022 are available in the associated vignette and on Dryad.
