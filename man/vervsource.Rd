@@ -110,7 +110,7 @@ The complete IVRC sample and data availability for over 2,500 wild and captive v
    \item{schmitt_hormones}{Indicator of availability of unpublished hormone data - including testosterone, cortisol, progesterone, and estradiol - dervied from hair for individual savanna monkeys, where \code{0} indicates no availability, and \code{1} indicates availability. Contact Dr. Christopher A. Schmitt for access; not available until publication.}
    \item{schmitt_msats}{Indicator of availability of unpublished nuclear microsatellite data dervied from plasma clots for individual savanna monkeys, where \code{0} indicates no availability, and \code{1} indicates availability. Contact Dr. Christopher A. Schmitt for access; not available until publication.}
    \item{samples_available}{Indicator of whether any samples are availabile for an individual savanna monkey, where \code{0} indicates no availability, and \code{1} indicates the availability of at least one sample of any kind.}
-   \item{samples_accessioned}{Indicator of where known samples are accessioned. Confirmation of sample accession location is given in individual sample type columns. Note (dated 15DEC2026) that samples archived at `IVRCSA_UCLA` will not be confirmed until inventory occurs in 2027, and `VMSA_BUNWU` will not be confirmed until accessioning to SANBI.}
+   \item{samples_accessioned}{Indicator of where known samples are accessioned. Confirmation of sample accession location is given in individual sample type columns. Note (dated 15DEC2026) that samples archived at `UCLA_SBSR` will not be confirmed until inventory occurs in 2027, and `VMSA_BUNWU` will not be confirmed until accessioning to SANBI.}
 }
 }
 \references{

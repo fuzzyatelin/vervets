@@ -5,7 +5,7 @@
 \alias{turner18}
 \title{Measurements of savanna monkeys (\emph{Chlorocebus} spp.) associated with Turner \emph{et al}. 2018.}
 \format{
-A data frame with 1,844 rows and 28 variables:
+A data frame with 1,824 rows and 28 variables:
 \describe{
   \item{animal_id}{
  Animal IDs are unique IDs given to each sampled savanna monkey.
