@@ -30,7 +30,7 @@ Publications that include data from multiple collections are indicated at the en
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include **`TT_V...`**.
 
-**Samples** Morphometrics, whole blood (later refined to plasma and PBMC) and saliva were originally collected.
+**Samples** Morphometrics (tape measure), whole blood (later refined to plasma and PBMC) and saliva were originally collected.
 
 **Other Details** Conditions at the time of trapping suggested population decline due to human-mediated habitat destruction and a food shortage due to a recent drought.
 
@@ -64,7 +64,7 @@ Three troops in the Samburu population were concurrently under close behavioral 
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VKA....`** (Samburu), **`VKB....`** (Mosiro), **`VKC....`** (Naivasha), and **`VKD....`** (Kimana). **`VKT....`** (Institute of Priamte Research, Tigoni) samples are from captive vervets at the Institute.
 
-**Samples** The collection included morphometrics, blood (later refined to plasma, serum, and PBMC), blood smears, saliva, dermatoglyphic prints, tooth casts, and full body photographs of these individuals; serum was later used to generate leptin, testosterone, estradiol, progesterone data. The blood and saliva were initially archived long-term at UCL, with the samples later shipped to Emory University from UCL with the aid of Frederick L. Brett.
+**Samples** The collection included morphometrics (tape measure), blood (later refined to plasma, serum, and PBMC), blood smears, saliva, dermatoglyphic prints, tooth casts, and full body photographs of these individuals; serum was later used to generate leptin, testosterone, estradiol, progesterone data. The blood and saliva were initially archived long-term at UCL, with the samples later shipped to Emory University from UCL with the aid of Frederick L. Brett.
 
 **Acknowledgements** Acknowledgement for the initial collection is made to the Ministry of Tourism and Wildlife and the Office of the President of the Government of Kenya for permissions, and Dr. Jim Else and the staff of the Institute of Primate Research in Togoni, Kenya for help on the ground. Acknowledgement for the hormonal work by Whitten & Turner is made to Frederick L. Brett for sending the serum samples from UCL.
 
@@ -116,7 +116,7 @@ The tail-end of these collections (in 2009) represent the first collections asso
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`TT_B...`** (Swadini/Blyde/Potholes, Mpumalanga), **`TT_BG...`** (Baviaanskloof/Geelhoutbos, Eastern Cape), **`TT_BR...`** (Baviaanskloof/Rooiplatt, Eastern Cape), **`TT_G...`** (Gariep Dam, Free State), **`TT_K...`** (Dronfield/Benfontein, Northern Cape), **`TT_L...`** (Londolozi, Mpumalanga), **`TT_M...`** (Rock/Londolozi2, Limpopo/Mpumalanga), **`TT_O...`** (Oribi Gorge, KZN), **`TT_P...`** (Pretoria, Gauteng), **`TT_PA...`** (Parys, Free State), **`TT_PK...`** (Polokwane, Limpopo), **`TT_SL...`** (Maurann Farm/Futululu, KZN), **`TT_SO...`** (Soetdoring Nature Reserve, Free State), **`TT_T...`** (Tslowana Nature Reserve, Eastern Cape), **`TT_U...`** (Druiswater/Kanoneiland, Northern Cape), **`TT_VE...`** (Venda, Limpopo), and **`TT_X...`** (Chalmers, KZN).
 
-**Samples** Morphometrics, whole blood (collected on ISOstix DNA preserver, and S & S dried blood spots), and some hair and urine were originally collected.
+**Samples** Morphometrics (tape measure), whole blood (collected on ISOstix DNA preserver, and S & S dried blood spots), and some hair and urine were originally collected.
 
 **Other Details** Please note that these are not concurrent collections done in one season, but rather over the course of a decade; check dates if seasonality/timing is important to analyses.
 
@@ -156,13 +156,11 @@ For the Loudon *et al.* 2014 paper, they additionally thank Daryl Codron for his
 
 These collections in 2009 represent the primary collections outside South Africa and St. Kitts & Nevis associated with the NIH funding (*Integrated Genetic and Genomic Resources for a Model System*: NIH R01 RR016300, 2009-2011) that formally connected Nelson Freimer's work with Anna J. Jasinska (among many others) building *Chlorocebus sabaeus* as a model genetic system at the Vervet Research Colony and on St. Kitt's & Nevis (this was the goal of the first ~10 years of the grant NIH R01 R016300 to Freimer, initially called *A Vervet Monkey (*Cercopithecus aethiops*) Genetic Map*, first awarded in 2001) with Trudy R. Turner's collections to create the International Vervet Research Consortium.
 
-Field assistants included: Micah Beller, David Beller, Willem G. Coetzer, Jennifer Danzy Cramer, Clement Malan, James D. Pampush, Nick Theron, and Elzet van Aswegen.
+Field assistants included: Micah Beller, David Beller, Willem G. Coetzer, Jennifer Danzy Cramer, Helene DeNys, Magali Jacquier, Clement Malan, James D. Pampush, Nick Theron, and Elzet van Aswegen.
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VBOA....`** (Kasane/Chobe National Park, Botswana), **`VEA....`** (Awash National Park, Ethiopia), **`VEB....`** (Awaasa, Ethiopia), **`VEC....`** (Lake Tana, Ethiopia), **`VGHA....`** (Damango, Ghana), **`VGHB....`** (Larabanga, Ghana), **`VGHC....`** (Kumasi, Ghana), **`VZA....`** (Kafue National Park, Zambia), **`VZC....`** (Livingstone, Zambia).
 
-**Samples**
-
-**Other Details**
+**Samples** Morphometrics, whole blood (collected in PAXgene DNA and PAXgene RNA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), tissue (ear punch) and derived fibroblast cell lines (only from Ghana), hair.
 
 **Acknowledgements** Acknowledgement is made to permitting provincial conservation authorities at the Botswana Ministry of Environment and Wildlife Tourism; Ethiopian Conservation and Wildlife Authority; Wildlife Division, Forestry Commissions, Republic of Ghana; and the Zambia Wildlife Authority. Veterinarians Chisoni Mumba, Richard Suu-Ire, Ben Kigbu, and Toye Adegboye aided in trapping and processing. 
 
@@ -180,21 +178,21 @@ See publications list for `UCLA South Africa 2010`.
 
 **Associated Datasets in `vervets`**: `vervsource`, `vervmorph`, `turner18`, `gagnon22vcf`/`gagnon22pop`, `svardal17pop`
 
-**Summary** This collection sampled 500 wild vervets (*Chlorocebus pygerythrus*) living in multiple sites across South Africa, and ranged from May 2010 through December 2010. The collection team was led in the field by Trudy R. Turner and J. Paul Grobler, with UCLA postdoc Christopher A. Schmitt taking over in September 2010; Yoon Jung coordinated at UCLA, with Anna J. Jasinska and Nelson B. Freimer supervising. These collections also produced a few theses, including the M.A. thesis of Tegan Gaetano and Ph.D. thesis of Jennifer Danzy Cramer under the advisement of Trudy R. Turner at University of Wisconsin, Milwaukee.
+**Summary** This collection sampled 500 wild vervets (*Chlorocebus pygerythrus*) living in multiple sites across South Africa, and ranged from May 2010 through December 2010. The collection team was led in the field by Trudy R. Turner and J. Paul Grobler, with UCLA postdoc Christopher A. Schmitt leading the field team in September 2010; Yoon Jung coordinated at UCLA, with Anna J. Jasinska and Nelson B. Freimer supervising. These collections also produced quite a few theses, including the M.A. thesis of Tegan Gaetano and Ph.D. thesis of Jennifer Danzy Cramer under the advisement of Trudy R. Turner at University of Wisconsin, Milwaukee; the M.S. theses of Max Dippel, Yinuo Mao, and Erica Sun and Ph.D. thesis of Christian M. Gagnon under the advisement of Christopher A. Schmitt at Boston University.
 
 These collections in 2010 represent (along with St. Kitts & Nevis 2011) the primary collections associated with the NIH funding (*Integrated Genetic and Genomic Resources for a Model System*: NIH R01 RR016300, 2009-2011) that formally connected Nelson Freimer's work with Anna J. Jasinska (among many others) building *Chlorocebus sabaeus* as a model genetic system at the Vervet Research Colony and on St. Kitt's & Nevis (this was the goal of the first ~10 years of the grant NIH R01 R016300 to Freimer, initially called *A Vervet Monkey (*Cercopithecus aethiops*) Genetic Map*, first awarded in 2001) with Trudy R. Turner's collections to create the International Vervet Research Consortium.
 
 Field assistants included: Elzet van Answagen, Maryjka B. Blaszczyk, Willem G. Coetzer, Jennifer Danzy Cramer, Dewald DuPlessis, Tegan Gaetano, Oliver "Pess" Morton, Nick Theron.
 
-**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VSAA....`** (Soetdoring Nature Reserve, Free State), **`VSAB....`** (Private farms near Gariep Dam, Free State/Northern Cape), **`VSAC....`** (Sandveld Nature Reserve, Free State), **`VSAD....`** (Parys, Free State), **`VSAE....`** (), **`VSAF....`** (), **`VSAG....`** (), **`VSAH....`** (), **`VSAI....`** (), **`VSAJ....`** (), **`VSAK....`** (), **`VSAL....`** (), **`VSAM....`** (),
+**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VSAA....`** (Soetdoring Nature Reserve, Free State), **`VSAB....`** (Private farms near Gariep Dam, Free State/Northern Cape), **`VSAC....`** (Sandveld Nature Reserve, Free State), **`VSAD....`** (Parys, Free State), **`VSAE....`** (Zinkwazi, KZN), **`VSAF....`** (Blythedale Beach, KZN), **`VSAG....`** (Kwela Lodge, Pietermaritzburg, KZN), **`VSAH....`** (Camp Anerley, KZN), **`VSAI....`** (Riverside Wildlife Rehabilitation Centre, Limpopo), **`VSAJ....`** (Riverside Wildlife Rehabilitation Centre, Limpopo), **`VSAK....`** (Shamwari Game Reserve, Eastern Cape), **`VSAL....`** (Shamwari and Bushman Sands Game Reserves, Eastern Cape), **`VSAM....`** (Amakhala Game Reserve and Stellenhof, Eastern Cape),
 
-**Samples**
+**Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, orchidometer), whole blood (collected in PAXgene DNA, PAXgene RNA tubes, red-top serum tubes, purple-top EDTA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), serum and plasma aliquots with associated remaining blood clots, tissue (ear punch and ear notches) and derived fibroblast cell lines, microbiome swabs (rectal, vaginal, penile, and sterile feces extracted from rectum), hair (stored in foil for hormones, and paper envelopes), digital videos of in-trap behavior, and digital photographs of the body.
 
-**Other Details**
+**Other Details** Many of the publications involving these data also include data from other concurrent and prior collections in St. Kitts & Nevis, The Gambia, Kenya, and Ethiopia. The `UCLA South Africa 2011` collection was conducted to replace samples lost from Eastern Cape (plasma, serum, and microbiome swabs from **`VSAK....`**, **`VSAL....`**, and **`VSAM....`**) due to a shipping/cold chain error.
 
-**Acknowledgements**
+**Acknowledgements** Acknowledgements are made to the many people who have worked with them over the years to obtain these data. They acknowledge assistance in the field by numerous field assistants in South Africa including especially Gabriel Coetzer, Elzet Answegen, Tegan Gaetano, Dewald DuPlessis, Micah Beller, and Pess Morton; and the University of the Free State. All techniques for trapping, sedation, and sampling were been approved by the Institutional Animal Care and Use Committee at the University of Wisconsin-Milwaukee and the Animal Research Committee at the University of California Los Angeles. Collections were conducted under permits and permissions issued by the following: the Department of Economic Development and Environmental Affairs, Eastern Cape; Department of Tourism, Environmental and Economic Affairs, Free State Prov- ince; Ezemvelo KZN Wildlife; Department of Economic Development, Environment and Tourism, Limpopo; the Department of Agriculture, Conservation and Environment, Mpumalanga and the Department of Environment and Nature Conservation, Northern Cape, as well as the South African National Department of Environmental Affairs. They also acknowledge their appreciation to all the veterinarians who worked with them to safely obtain samples, especially Lizanne Meiring and Murray Stokoe.
 
-**Funding Details** NIH R01 RR016300.
+**Funding Details** NIH R01 RR016300 (PI Freimer), the University of Wisconsin- Milwaukee, and the University of the Free State.
 
 **Current Best Contact** For details about this collection, contact [Dr. Trudy R. Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/) or [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
 
@@ -203,6 +201,44 @@ Field assistants included: Elzet van Answagen, Maryjka B. Blaszczyk, Willem G. C
 * Danzy JL. 2012. Scrotal color and signal content among South African vervet monkeys (*Chlorocebus aethiops pygerythrus*). Ph.D. Thesis, University of Wisconsin - Milwaukee.
 
 * Gaetano TJ. 2012. Hormonal and morphological aspects of growth and sexual maturation in wild-caught male vervet monekys (*Chlorocebus aethiops pygerythrus*). M.S. Thesis, University of Wisconsin - Milwaukee.
+
+* Cramer JD, Gaetano TJ, Gray JP, Grobler JP, Lorenz J, Freimer NB, Schmitt CA, and Turner TR. 2013. Variation in scrotal color among widely distributed vervet monkey populations (*C. a. pygerythrus* and *C. a. sabaeus*). *American Journal of Primatology* 75: 752-762. [DOI: 10.1002/ajp.22156](https://doi.org/10.1002/ajp.22156)
+
+* Jasinska AJ, Schmitt CA, Service SK, Cantor RM, Dewar K, Jentsch DJ, Kaplan JR, Turner TR, Warren WC, Weinstock, GM, Woods RP, Freimer NB. 2013. Systems biology of the vervet monkey. *ILAR Journal / National Research Council* 54: 122-143. [DOI: 10.1093/ilar/ilt049](https://doi.org/10.1093/ilar/ilt049)
+
+* Ma D, Jasinska A, Kristoff J, Grobler P, Turner T, Jung Y, Schmitt C, Raehtz K, Martinez N, Wijewardana V, Tracy R, Pandrea I, Freimer N, and Apetrei C. 2013. SIVagm infection in wild African green monkeys from South Africa: epidemiology, natural history, and evolutionary considerations. *PLoS Pathogens* 9(1): 1-18. [DOI: 10.1371/journal.ppat.1003011](https://doi.org/10.1371/journal.ppat.1003011)
+
+* Gaetano TJ, Danzy J, Mtshali MS, Theron N, Schmitt CA, Grobler JP, Freimer N, and Turner TR. 2014. Mapping correlates of parasitism in wild South African vervet monkeys (*Chlorocebus aethiops*). *South African Journal of Wildlife Research* 44(1): 56-70. [DOI: 10.3957/056.044.0105](https://doi.org/10.3957/056.044.0105)
+
+* Amato KR, Yeoman CJ, Cerda G, Schmitt CA, Cramer JD, Berg Miller MB, Gomez A, Turner TR, Wilson BA, Stumpf RM, Nelson KE, White BA, Knight R and Leigh SR. 2015. Variable responses of human and non-human primate gut microbiomes to a Western diet. *Microbiome* 3: 53. [DOI: 10.1186/s40168-015-0120-7](https://doi.org/10.1186/s40168-015-0120-7)
+
+* Rodriguez RL, Cramer JD, Schmitt CA, Gaetano TJ, Grobler JP, Freimer NB, and Turner TR. The static allometry of sexual and non-sexual traits in vervet monkeys. *Biological Journal of the Linneanean Society*, 114: 527-537. [DOI: 10.1111/bij.12440](https://doi.org/10.1111/bij.12440)
+
+* Rodriguez RL, Cramer JD, Schmitt CA, Gaetano TJ, Grobler JP, Freimer NB, and Turner TR. Adult age confounds estimates of static allometric slopes in a vertebrate. *Ethology, Ecology, and  Evolution* 27: 412-421. [DOI: 10.1080/03949370.2014.986767](https://doi.org/10.1080/03949370.2014.986767)
+
+* Warren WC, Jasinska AJ, Garcia-Perez R, Svardel H, Tomlinson C, Rocchi M, Archidiacono N, Capozzi O, Minx P, Montague MJ, Kyung K, Hillier LW, Kremitzki M, Graves T, Chiang C, Hughes J, Tran N, Wang Y, Ramensky V, Choi O, Jung YJ, Schmitt CA, Juretic N, Wasserscheid J, Turner TR, Wiseman RW, Tuscher JJ, Karl JA, Schmitz JE, Zahn R, O’Connor DH, Redmond E, Nisbett A, Jacquelin B, Müller-Trutwin MC, Brenchley JM, Dione M, Antonio A, Schroth GP, Kaplan JR, Jorgensen MJ, Thomas GWC, Hahn MW, Raney B, Aken B, Schmitz J, Churakov G, Noll A, Stanyon R, Webb D, Thibaud-Nissen F, Nordborg M, Marques-Bonet T, Dewar K, Weinstock GM, Wilson RK, and Freimer NB. The genome of the vervet (*Chlorocebus aethiops sabaeus*). *Genome Research* 25: 1921-1933. [DOI: 10.1101/gr.192922.115](https://doi.org/10.1101/gr.192922.115)
+
+* Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, and Nordborg M. Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. *Nature Genetics* 49: 1705–1713. [DOI: 10.1038/ng.3980](https://doi.org/10.1038/ng.3980)
+
+* Coetzer WG, Turner TR, Schmitt CA, and Grobler JP. 2018. Adaptive genetic variation at three loci in South African vervet monkeys (*Chlorocebus pygerythrus*) and the role of selection within Primates. *PeerJ* 6: e4953. [DOI: 10.7717/peerj.4953](https://doi.org/10.7717/peerj.4953)
+
+* Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2018. Morphological variation in the genus Chlorocebus: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. *American Journal of Physical Anthropology* 166: 682-707. [DOI: 10.1002/ajpa.23459](https://doi.org/10.1002/ajpa.23459)
+
+* Jasinska AJ, Dong TS, Lagishetty V, Katzka W, Jacobs JP, Schmitt CA, Cramer J, Coetzer WG, Grobler JP, Turner TR, Ma D, Freimer N, Pandrea I, and Apetrei C. 2020. Shifts in microbial diversity, composition and functionality in the gut and genital microbiome during a natural SIV infection in vervet monkeys. *Microbiome* 8: 154. [DOI: 10.1186/s40168-020-00928-4](https://doi.org/10.1186/s40168-020-00928-4)
+
+* Schmitt CA, Bergey CM, Jasinska AJ, Ramensky V, Burt F, Svardal H, Jorgensen MJJ, Freimer NB, Grobler JP, and Turner TR. 2020. *ACE2* and *TMPRSS2* receptor variation in savanna monkeys (*Chlorocebus* spp.): Potential risk for zoonotic/anthroponotic transmission of SARS-CoV-2 and a potential model for functional studies. *PLoS ONE* 15(6): e0235106. [DOI: 10.1371/journal.pone.0235106](https://doi.org/10.1371/journal.pone.0235106)
+
+* Sun E. 2021. Selection in the *PLIN2* (Perilipin-2) gene among wild savanna monkeys (*Chlorocebus* spp.). M.S. Thesis, Boston University.
+
+* Dippel M. 2023. Genetic variation in heat shock protein *HSPA1L* in savanna monkeys: Implications for heat resilience. M.S. Thesis, Boston University.
+
+* Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP, Turner TR, and Schmitt CA. 2022. Evidence of selection in *UCP1* gene region suggests local adaptation to irradiance rather than cold temperatures in savanna monkeys (*Chlorocebus* spp.). *Proceedings of the Royal Society B* 289: 20221254. [DOI: 10.1098/rspb.2022.1254](https://doi.org/10.1098/rspb.2022.1254)
+
+* Gagnon CM. 2024. The Evolutionary history and adaptive significance of *UCP1*-mediated thermogenesis in primates. Ph.D. Thesis, Boston University.
+
+* Dippel M, Gagnon CM, Svardal H, Jasinska AJ, Freimer NB, Grobler JP, Turner TR, and Schmitt CA. Genetic variation in heat shock protein HSPA1L in wild savanna monkeys: Implications for heat resilience. Special Issue: Genetic Insights into Species Evolution: From Phylogeny to Adaptation. *Genes* 17(12): 1492. [DOI: 10.3390/genes17121492](https://doi.org/10.3390/genes17121492)
+
+* Mao, Y. 2027. Evidence of selection in the *ADIPOQ* gene region in savanna monkeys (*Chlorocebus* spp.). M.S. Thesis, Boston University.
 
 
 ***
@@ -223,12 +259,13 @@ Field assistants included:
 
 **Acknowledgements**
 
-**Funding Details** NIH R01 RR016300.
+**Funding Details** NIH R01 RR016300 (PI Freimer).
 
 **Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
 
 **References**
 
+* Yildirim S, Yeoman CJ, Janga SC, Thomas SM, Ho M, Leigh SR, Primate Microbiome, White BA, Wilson BA, and Stumpf RM. 2014. Primate vaginal microbiomes exhibit species specificity without universal *Lactobacillus* dominance. *The ISME Journal* 8(12): 2431-2444. [DOI: 10.1038.ismej.2014.90](https://doi.org/10.1038/ismej.2014.90)
 
 ***
 # `UCLA St. Kitts & Nevis 2011`
@@ -248,7 +285,7 @@ Field assistants included:
 
 **Acknowledgements**
 
-**Funding Details** NIH R01 RR016300.
+**Funding Details** NIH R01 RR016300 (PI Freimer).
 
 **Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
 
@@ -267,13 +304,13 @@ Field assistants included: Willem G. Coetzer, Jennifer Danzy Cramer.
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VSAM....`**.
 
-**Samples**
+**Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, orchidometer), whole blood (collected in PAXgene DNA, PAXgene RNA tubes, red-top serum tubes, purple-top EDTA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), serum and plasma aliquots with associated remaining blood clots, tissue (ear punch and ear notches) and derived fibroblast cell lines, microbiome swabs (rectal, vaginal, penile, and sterile feces extracted from rectum), hair (stored in foil for hormones, and paper envelopes), digital videos of in-trap behavior, and digital photographs of the body.
 
-**Other Details** This collection occurred, in part, to replace Eastern Cape microbiome samples lost when the dry shipper containing samples from the prior collections in Eastern Cape was missed in shipment. 
+**Other Details** This collection occurred, in part, to replace Eastern Cape samples lost from the `UCLA South Africa 2010` collection due to a shipping/cold chain error. 
 
 **Acknowledgements**
 
-**Funding Details** NIH R01 RR016300.
+**Funding Details** NIH R01 RR016300 (PI Freimer).
 
 **Current Best Contact** For details about this collection, contact [Dr. Trudy R. Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
 
