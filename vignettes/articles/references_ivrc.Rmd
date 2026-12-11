@@ -271,15 +271,15 @@ Field assistants included:
 # `UCLA St. Kitts & Nevis 2011`
 ***
 
-**Associated Datasets in `vervets`**: `vervsource`, `vervmorph`, `turner18`, `gagnon22vcf`/`gagnon22pop`, `svardal17pop`
+**Associated Datasets in `vervets`**: `vervsource`, `vervmorph`, `turner18`, `svardal17pop`
 
 **Summary** 
 
 Field assistants included:
 
-**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VSAM....`**.
+**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VWP....`**.
 
-**Samples**
+**Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, orchidometer), whole blood (collected in PAXgene DNA, PAXgene RNA tubes, red-top serum tubes, purple-top EDTA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), serum and plasma aliquots with associated remaining blood clots, cerebrospinal fluid, tissue (ear punch and ear notches) and derived fibroblast cell lines, microbiome swabs (rectal, vaginal, penile, and sterile feces extracted from rectum), hair (stored in foil for hormones, and paper envelopes), and digital photographs of the body.
 
 **Other Details**
 
@@ -304,7 +304,7 @@ Field assistants included: Willem G. Coetzer, Jennifer Danzy Cramer.
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VSAM....`**.
 
-**Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, orchidometer), whole blood (collected in PAXgene DNA, PAXgene RNA tubes, red-top serum tubes, purple-top EDTA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), serum and plasma aliquots with associated remaining blood clots, tissue (ear punch and ear notches) and derived fibroblast cell lines, microbiome swabs (rectal, vaginal, penile, and sterile feces extracted from rectum), hair (stored in foil for hormones, and paper envelopes), digital videos of in-trap behavior, and digital photographs of the body.
+**Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, orchidometer), whole blood (collected in PAXgene DNA, PAXgene RNA tubes, red-top serum tubes, purple-top EDTA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), serum and plasma aliquots with associated remaining blood clots, tissue (ear punch and ear notches) and derived fibroblast cell lines, microbiome swabs (rectal, vaginal, penile, and sterile feces extracted from rectum), hair (stored in foil for hormones, and paper envelopes), and digital photographs of the body.
 
 **Other Details** This collection occurred, in part, to replace Eastern Cape samples lost from the `UCLA South Africa 2010` collection due to a shipping/cold chain error. 
 
@@ -328,15 +328,15 @@ See publications list for `UCLA South Africa 2010`.
 
 Field assistants included:
 
-**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VSAM....`**.
+**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VGA....`**.
 
-**Samples**
+**Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, orchidometer), whole blood (collected in PAXgene DNA, PAXgene RNA tubes, red-top serum tubes, purple-top EDTA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), serum and plasma aliquots with associated remaining blood clots, tissue (ear punch and ear notches) and derived fibroblast cell lines, microbiome swabs (rectal, vaginal, penile, and sterile feces extracted from rectum), hair (stored in foil for hormones, and paper envelopes), digital videos of in-trap behavior, and digital photographs of the body.
 
 **Other Details**
 
 **Acknowledgements**
 
-**Funding Details** NIH R01 RR016300.
+**Funding Details** NIH R01 RR016300 (PI Freimer).
 
 **Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
 
