@@ -65,7 +65,7 @@ These numerous datasets are linked by two important indexing columns:
 The distinction between these two identifiers is important given that *data from different collections may be subject to different constraints or methods*, even if collected on the same monkey at the same research site.
 
 Perhaps the most important dataset is called `vervsource`, which is a curated list of the availability of samples and data for each individual savanna monkey sampled across all collections; see `?vervsource` for more detailed information on each variable:
-```{r}
+```{r, collapse = TRUE}
 glimpse(vervsource)
 ```
 
