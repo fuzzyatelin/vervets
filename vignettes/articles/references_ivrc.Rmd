@@ -192,7 +192,7 @@ Field assistants included: Elzet van Answagen, Maryjka B. Blaszczyk, Willem G. C
 
 **Acknowledgements** Acknowledgements are made to the many people who have worked with them over the years to obtain these data. They acknowledge assistance in the field by numerous field assistants in South Africa including especially Gabriel Coetzer, Elzet Answegen, Tegan Gaetano, Dewald DuPlessis, Micah Beller, and Pess Morton; and the University of the Free State. All techniques for trapping, sedation, and sampling were been approved by the Institutional Animal Care and Use Committee at the University of Wisconsin-Milwaukee and the Animal Research Committee at the University of California Los Angeles. Collections were conducted under permits and permissions issued by the following: the Department of Economic Development and Environmental Affairs, Eastern Cape; Department of Tourism, Environmental and Economic Affairs, Free State Prov- ince; Ezemvelo KZN Wildlife; Department of Economic Development, Environment and Tourism, Limpopo; the Department of Agriculture, Conservation and Environment, Mpumalanga and the Department of Environment and Nature Conservation, Northern Cape, as well as the South African National Department of Environmental Affairs. They also acknowledge their appreciation to all the veterinarians who worked with them to safely obtain samples, especially Lizanne Meiring and Murray Stokoe.
 
-**Funding Details** NIH R01 RR016300 (PI Freimer), the University of Wisconsin- Milwaukee, and the University of the Free State.
+**Funding Details** NIH R01 RR016300 (PI Freimer), the University of Wisconsin-Milwaukee, and the University of the Free State.
 
 **Current Best Contact** For details about this collection, contact [Dr. Trudy R. Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/) or [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
 
@@ -247,25 +247,31 @@ Field assistants included: Elzet van Answagen, Maryjka B. Blaszczyk, Willem G. C
 
 **Associated Datasets in `vervets`**: `vervsource`, `vervmorph`, `turner18`, `gagnon22vcf`/`gagnon22pop`, `svardal17pop`
 
-**Summary** 
+**Summary** This first IVRC collection on St. Kitts lasted one week and involved sampling 301 green monkeys (*Chlorocebus sabaeus) at both the captive facility at the St. Kitts Biomedical Research Foundation (n = 152), then led by and with the coorperation of Dr. Eugene Redmond, and wild animals across the island of St. Kitts (n = 149) under the supervision of Dr. Trudy R. Turner. Yoon Jung at UCLA provided logistical support.
 
-Field assistants included:
+Field assistants included: Jennifer Danzy Cramer, Oliver "Pess" Morton, and Alex Nisbett
 
-**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VSAM....`**.
+**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VWP0....`** (wild), **`SKBRF_....`** (captive).
 
-**Samples**
+**Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, orchidometer), whole blood (collected in PAXgene DNA and PAXgene RNA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), tissue (ear punch) and derived fibroblast cell lines, cerebrospinal fluid, microbiome swabs (rectal, vaginal), hair (stored in paper envelopes), and digital photographs of the body.
 
-**Other Details**
+**Other Details** Aside from morphometrics and PAXgene DNA tubes, other sampling for this collection was limited to a small number of monkeys.
 
-**Acknowledgements**
+Unlike in African collections, trapping on St. Kitts & Nevis involves the hiring of local commercial trappers who set up and bait large wire-mesh traps are set up in forested locations. When vervets are needed, trappers manually close the traps and sedate the animals. Entire groups of animals are trapped at once.
 
-**Funding Details** NIH R01 RR016300 (PI Freimer).
+The St. Kitts Biomedical Research Foundation houses vervets in group cages. Females are housed separately from males, except for breeding groups. In breeding groups, one male is isolated from, but adjacent to, a group of females. Group cages are located outside and are 8 ft. high and made of chain-link fencing with a cement foundation. They have drains, automatic watering, chow dispensers, sight barriers, per- ches, and swings. The cage sizes range from 10 to 24 9 15 to 24 ft. Males, if housed separately, are in stainless steel squeeze cages that 33 9 30 9 30 in. If the facility is in need of infants, the animals are allowed to breed. The animals are fed Harlan Teklad 8773 NIB primate diet in biscuit form, with enrichment supplements of local fruits and vegetables. Only animals that had been housed in the research facility for more than 2 years were included in this collection as part of the captive sample. None of the animals were born in captivity; some entered the facility as juveniles, others as subadults or young adults.
+
+**Acknowledgements** Acknowledgements are made to Dr. Eugene Redmond and the staff of the St. Kitts Biomedical Research Foundation who worked with the team while conducting this research. Gratitude to Yoon Jung, project manager for this collection. Protocols were approved by the Animal Research Committee at UCLA (Protocol 2009-053-02A) and the IACUC of the St. Kitts Research Foundation.
+
+Turner *et al*. (2016) additionally acknowledge with gratitude the help of and discussion with Dr. Rafael Rodriguez of the University of Wisconsin—Milwaukee.
+
+**Funding Details** NIH R01 RR016300/OD010980 (PI Freimer).
 
 **Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
 
 **References**
 
-* Yildirim S, Yeoman CJ, Janga SC, Thomas SM, Ho M, Leigh SR, Primate Microbiome, White BA, Wilson BA, and Stumpf RM. 2014. Primate vaginal microbiomes exhibit species specificity without universal *Lactobacillus* dominance. *The ISME Journal* 8(12): 2431-2444. [DOI: 10.1038.ismej.2014.90](https://doi.org/10.1038/ismej.2014.90)
+Turner TR, Cramer JD, Nisbett A, and Gray JP. 2016. A comparison of adult body size between captive and wild vervet monkeys (*Chlorocebus aethiops sabaeus*) on the island of St. Kitts. *Primates* 57: 211-220. [DOI: 10.1007/s10329-015-0509-8](https://doi.org/10.1007/s10329-015-0509-8)
 
 ***
 # `UCLA St. Kitts & Nevis 2011`
@@ -273,15 +279,15 @@ Field assistants included:
 
 **Associated Datasets in `vervets`**: `vervsource`, `vervmorph`, `turner18`, `svardal17pop`
 
-**Summary** 
+**Summary** The collection team was led by Dr. David Jentsch and consisted of then-Ph.D. student Dr. Stephanie Groman and postdoc Dr. Christopher A. Schmitt with Oliver "Pess" Morton.
 
-Field assistants included:
+Field assistants included: Stephanie Gorman, Oliver "Pess" Morton.
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VWP....`**.
 
 **Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, orchidometer), whole blood (collected in PAXgene DNA, PAXgene RNA tubes, red-top serum tubes, purple-top EDTA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), serum and plasma aliquots with associated remaining blood clots, cerebrospinal fluid, tissue (ear punch and ear notches) and derived fibroblast cell lines, microbiome swabs (rectal, vaginal, penile, and sterile feces extracted from rectum), hair (stored in foil for hormones, and paper envelopes), and digital photographs of the body.
 
-**Other Details**
+**Other Details** Unlike in African collections, trapping on St. Kitts & Nevis involves the hiring of local professional trappers who bait trapping sites year-round.
 
 **Acknowledgements**
 
@@ -291,6 +297,7 @@ Field assistants included:
 
 **References**
 
+* Yildirim S, Yeoman CJ, Janga SC, Thomas SM, Ho M, Leigh SR, Primate Microbiome, White BA, Wilson BA, and Stumpf RM. 2014. Primate vaginal microbiomes exhibit species specificity without universal *Lactobacillus* dominance. *The ISME Journal* 8(12): 2431-2444. [DOI: 10.1038.ismej.2014.90](https://doi.org/10.1038/ismej.2014.90)
 
 ***
 # `UCLA South Africa 2011`
