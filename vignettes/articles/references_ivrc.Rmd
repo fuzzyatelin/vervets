@@ -52,6 +52,8 @@ Publications that include data from multiple collections are indicated at the en
 
 * Jolly CJ, Phillips-Conroy JE, Turner TR, Broussard S, and Allan J. 1996. SIVagm incidence over two decades in a natural population of Ethiopian grivet monkeys (*Cercopithecus aethiops aethiops*). *Journal of Medical Primatology* 25: 78-83.
 
+* Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2018. Morphological variation in the genus Chlorocebus: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. *American Journal of Physical Anthropology* 166: 682-707. [DOI: 10.1002/ajpa.23459](https://doi.org/10.1002/ajpa.23459)
+
 ***
 # `TT Kenya 1978`
 ***
@@ -104,6 +106,8 @@ Three troops in the Samburu population were concurrently under close behavioral 
 
 * Whitten PL, and Turner TR. 2009. Endocrine mechanisms of primate life history trade-offs: Growth and reproductive maturation in vervet monkeys. *American Journal of Human Biology* 21: 754-761. [DOI: 10.1002/ajhb.20939](https://doi.org/10.1002/ajhb.20939)
 
+* Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2018. Morphological variation in the genus Chlorocebus: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. *American Journal of Physical Anthropology* 166: 682-707. [DOI: 10.1002/ajpa.23459](https://doi.org/10.1002/ajpa.23459)
+
 ***
 # `TT South Africa`
 ***
@@ -145,6 +149,8 @@ For the Loudon *et al.* 2014 paper, they additionally thank Daryl Codron for his
 * Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM. 2015. Variation in vervet (*Chlorocebus aethiops*) hair cortisol concentrations reflect ecological disturbance by humans. *Primates* 56: 365-373. [DOI: 10.1007/s10329-015-0486-y](https://doi.org/10.1007/s10329-015-0486-y)
 
 * Turner TR, Coetzer WG, Schmitt CA, Lorenz JG, Freimer NB, and Grobler JP. 2016. Localized population divergence of vervet monkeys (*Chlorocebus spp.*) in South Africa: Evidence from mtDNA. *American Journal of Physical Anthropology* 159: 17-30. [DOI: 10.1002/ajpa.22825](https://doi.org/10.1002/ajpa.22825)
+
+* Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2018. Morphological variation in the genus Chlorocebus: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. *American Journal of Physical Anthropology* 166: 682-707. [DOI: 10.1002/ajpa.23459](https://doi.org/10.1002/ajpa.23459)
 
 ***
 # `UCLA Africa 2009`
@@ -212,7 +218,7 @@ Field assistants included: Elzet van Answagen, Maryjka B. Blaszczyk, Willem G. C
 
 * Amato KR, Yeoman CJ, Cerda G, Schmitt CA, Cramer JD, Berg Miller MB, Gomez A, Turner TR, Wilson BA, Stumpf RM, Nelson KE, White BA, Knight R and Leigh SR. 2015. Variable responses of human and non-human primate gut microbiomes to a Western diet. *Microbiome* 3: 53. [DOI: 10.1186/s40168-015-0120-7](https://doi.org/10.1186/s40168-015-0120-7)
 
-* Rodriguez RL, Cramer JD, Schmitt CA, Gaetano TJ, Grobler JP, Freimer NB, and Turner TR. The static allometry of sexual and non-sexual traits in vervet monkeys. *Biological Journal of the Linneanean Society*, 114: 527-537. [DOI: 10.1111/bij.12440](https://doi.org/10.1111/bij.12440)
+* Rodriguez RL, Cramer JD, Schmitt CA, Gaetano TJ, Grobler JP, Freimer NB, and Turner TR. The static allometry of sexual and non-sexual traits in vervet monkeys. *Biological Journal of the Linnean Society*, 114: 527-537. [DOI: 10.1111/bij.12440](https://doi.org/10.1111/bij.12440)
 
 * Rodriguez RL, Cramer JD, Schmitt CA, Gaetano TJ, Grobler JP, Freimer NB, and Turner TR. Adult age confounds estimates of static allometric slopes in a vertebrate. *Ethology, Ecology, and  Evolution* 27: 412-421. [DOI: 10.1080/03949370.2014.986767](https://doi.org/10.1080/03949370.2014.986767)
 
@@ -245,13 +251,13 @@ Field assistants included: Elzet van Answagen, Maryjka B. Blaszczyk, Willem G. C
 # `UCLA St. Kitts 2010`
 ***
 
-**Associated Datasets in `vervets`**: `vervsource`, `vervmorph`, `turner18`, `gagnon22vcf`/`gagnon22pop`, `svardal17pop`
+**Associated Datasets in `vervets`**: `vervsource`, `vervmorph`, `turner18`, `svardal17pop`
 
 **Summary** This first IVRC collection on St. Kitts lasted one week and involved sampling 301 green monkeys (*Chlorocebus sabaeus) at both the captive facility at the St. Kitts Biomedical Research Foundation (n = 152), then led by and with the coorperation of Dr. Eugene Redmond, and wild animals across the island of St. Kitts (n = 149) under the supervision of Dr. Trudy R. Turner. Yoon Jung at UCLA provided logistical support.
 
-Field assistants included: Jennifer Danzy Cramer, Oliver "Pess" Morton, and Alex Nisbett
+Field assistants included: Jennifer Danzy Cramer, Oliver "Pess" Morton, and Alexis Nisbett
 
-**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VWP0....`** (wild), **`SKBRF_....`** (captive).
+**Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VWP00001-VWP00118`** (wild), **`SKBRF_....`** (captive).
 
 **Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, orchidometer), whole blood (collected in PAXgene DNA and PAXgene RNA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), tissue (ear punch) and derived fibroblast cell lines, cerebrospinal fluid, microbiome swabs (rectal, vaginal), hair (stored in paper envelopes), and digital photographs of the body.
 
@@ -271,7 +277,15 @@ Turner *et al*. (2016) additionally acknowledge with gratitude the help of and d
 
 **References**
 
-Turner TR, Cramer JD, Nisbett A, and Gray JP. 2016. A comparison of adult body size between captive and wild vervet monkeys (*Chlorocebus aethiops sabaeus*) on the island of St. Kitts. *Primates* 57: 211-220. [DOI: 10.1007/s10329-015-0509-8](https://doi.org/10.1007/s10329-015-0509-8)
+* Yildirim S, Yeoman CJ, Janga SC, Thomas SM, Ho M, Leigh SR, Primate Microbiome, White BA, Wilson BA, and Stumpf RM. 2014. Primate vaginal microbiomes exhibit species specificity without universal *Lactobacillus* dominance. *The ISME Journal* 8(12): 2431-2444. [DOI: 10.1038.ismej.2014.90](https://doi.org/10.1038/ismej.2014.90)
+
+* Turner TR, Cramer JD, Nisbett A, and Gray JP. 2016. A comparison of adult body size between captive and wild vervet monkeys (*Chlorocebus aethiops sabaeus*) on the island of St. Kitts. *Primates* 57: 211-220. [DOI: 10.1007/s10329-015-0509-8](https://doi.org/10.1007/s10329-015-0509-8)
+
+* Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, and Nordborg M. Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. *Nature Genetics* 49: 1705–1713. [DOI: 10.1038/ng.3980](https://doi.org/10.1038/ng.3980)
+
+* Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2018. Morphological variation in the genus Chlorocebus: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. *American Journal of Physical Anthropology* 166: 682-707. [DOI: 10.1002/ajpa.23459](https://doi.org/10.1002/ajpa.23459)
+
+* Schmitt CA, Bergey CM, Jasinska AJ, Ramensky V, Burt F, Svardal H, Jorgensen MJJ, Freimer NB, Grobler JP, and Turner TR. 2020. *ACE2* and *TMPRSS2* receptor variation in savanna monkeys (*Chlorocebus* spp.): Potential risk for zoonotic/anthroponotic transmission of SARS-CoV-2 and a potential model for functional studies. *PLoS ONE* 15(6): e0235106. [DOI: 10.1371/journal.pone.0235106](https://doi.org/10.1371/journal.pone.0235106)
 
 ***
 # `UCLA St. Kitts & Nevis 2011`
@@ -293,11 +307,15 @@ Field assistants included: Stephanie Gorman, Oliver "Pess" Morton.
 
 **Funding Details** NIH R01 RR016300 (PI Freimer).
 
-**Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
+**Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
 
 **References**
 
-* Yildirim S, Yeoman CJ, Janga SC, Thomas SM, Ho M, Leigh SR, Primate Microbiome, White BA, Wilson BA, and Stumpf RM. 2014. Primate vaginal microbiomes exhibit species specificity without universal *Lactobacillus* dominance. *The ISME Journal* 8(12): 2431-2444. [DOI: 10.1038.ismej.2014.90](https://doi.org/10.1038/ismej.2014.90)
+* Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, and Nordborg M. Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. *Nature Genetics* 49: 1705–1713. [DOI: 10.1038/ng.3980](https://doi.org/10.1038/ng.3980)
+
+* Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2018. Morphological variation in the genus Chlorocebus: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. *American Journal of Physical Anthropology* 166: 682-707. [DOI: 10.1002/ajpa.23459](https://doi.org/10.1002/ajpa.23459)
+
+* Schmitt CA, Bergey CM, Jasinska AJ, Ramensky V, Burt F, Svardal H, Jorgensen MJJ, Freimer NB, Grobler JP, and Turner TR. 2020. *ACE2* and *TMPRSS2* receptor variation in savanna monkeys (*Chlorocebus* spp.): Potential risk for zoonotic/anthroponotic transmission of SARS-CoV-2 and a potential model for functional studies. *PLoS ONE* 15(6): e0235106. [DOI: 10.1371/journal.pone.0235106](https://doi.org/10.1371/journal.pone.0235106)
 
 ***
 # `UCLA South Africa 2011`
@@ -345,10 +363,15 @@ Field assistants included:
 
 **Funding Details** NIH R01 RR016300 (PI Freimer).
 
-**Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
+**Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
 
 **References**
 
+* Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, and Nordborg M. Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. *Nature Genetics* 49: 1705–1713. [DOI: 10.1038/ng.3980](https://doi.org/10.1038/ng.3980)
+
+* Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2018. Morphological variation in the genus Chlorocebus: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. *American Journal of Physical Anthropology* 166: 682-707. [DOI: 10.1002/ajpa.23459](https://doi.org/10.1002/ajpa.23459)
+
+* Schmitt CA, Bergey CM, Jasinska AJ, Ramensky V, Burt F, Svardal H, Jorgensen MJJ, Freimer NB, Grobler JP, and Turner TR. 2020. *ACE2* and *TMPRSS2* receptor variation in savanna monkeys (*Chlorocebus* spp.): Potential risk for zoonotic/anthroponotic transmission of SARS-CoV-2 and a potential model for functional studies. *PLoS ONE* 15(6): e0235106. [DOI: 10.1371/journal.pone.0235106](https://doi.org/10.1371/journal.pone.0235106)
 
 ***
 # `BU South Africa 2016-2018`
