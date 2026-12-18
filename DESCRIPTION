@@ -1,7 +1,7 @@
 Package: vervets
 Type: Package
 Title: International Vervet Research Consortium Samples and Datasets
-Date: 2026-12-15
+Date: 2027-01-01
 Version: 0.1.0
 Authors@R: c(
     person(given = "Christopher", 
