@@ -293,15 +293,15 @@ Turner *et al*. (2016) additionally acknowledge with gratitude the help of and d
 
 **Associated Datasets in `vervets`**: `vervsource`, `vervmorph`, `turner18`, `svardal17pop`
 
-**Summary** The collection team was led by Dr. David Jentsch and consisted of then-Ph.D. student Dr. Stephanie Groman and postdoc Dr. Christopher A. Schmitt with Oliver "Pess" Morton.
+**Summary** The collection team was led by Dr. David Jentsch, Dr. Trudy R. Turner, and Dr. Nelson B. Freimer, and consisted of then-Ph.D. student Dr. Stephanie Groman and postdoc Dr. Christopher A. Schmitt with Oliver "Pess" Morton.
 
-Field assistants included: Stephanie Gorman, Oliver "Pess" Morton.
+Field assistants included: Stephanie Groman, Oliver "Pess" Morton.
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VWP....`**.
 
 **Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, orchidometer), whole blood (collected in PAXgene DNA, PAXgene RNA tubes, red-top serum tubes, purple-top EDTA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), serum and plasma aliquots with associated remaining blood clots, cerebrospinal fluid, tissue (ear punch and ear notches) and derived fibroblast cell lines, microbiome swabs (rectal, vaginal, penile, and sterile feces extracted from rectum), hair (stored in foil for hormones, and paper envelopes), and digital photographs of the body.
 
-**Other Details** Unlike in African collections, trapping on St. Kitts & Nevis involves the hiring of local professional trappers who bait trapping sites year-round.
+**Other Details** Unlike in African collections, trapping on St. Kitts & Nevis involves the hiring of local commercial trappers who set up and bait large wire-mesh traps are set up in forested locations. When vervets are needed, trappers manually close the traps and sedate the animals. Entire groups of animals are trapped at once.
 
 **Acknowledgements**
 
