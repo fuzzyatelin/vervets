@@ -13,7 +13,13 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup, include=FALSE}
-library(tidyverse)
+library(dplyr)
+library(forcats)
+library(ggplot2)
+library(ggtext)
+library(colorspace)
+library(ragg)
+library(ggdist)
 library(vervets)
 theme_set(theme_minimal())
 ```
