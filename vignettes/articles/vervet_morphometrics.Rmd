@@ -90,6 +90,11 @@ vervpalette<-c("deepskyblue","gold2","burlywood4","gray20","gray97","firebrick1"
 
 # This beautiful plot structure is thanks to Cédric Scherer, and the source code can be found here: https://www.cedricscherer.com/2021/06/06/visualizing-distributions-with-raincloud-plots-and-how-to-create-them-with-ggplot2/
 
+add_sample <- function(x) {
+  return(c(y = max(x) + .025, 
+           label = length(x)))
+}
+
 vervmorph |>
   dplyr::filter(country == "South Africa" & dental_age == "2") |>
   dplyr::select(body_breadth,measurer) |>
