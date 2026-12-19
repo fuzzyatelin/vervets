@@ -85,7 +85,7 @@ An important modifying variable to be aware of with `animal_id` is `retrap`. Thi
 vervsource %>% filter(retrap == "1") %>% group_by(animal_id) %>% summarize(n = n())
 ```
 
-Although clearly rare in the current dataset (most monkeys only have one or two datasets from subsequent retrappings), plans for longitudinal sampling are underway, and the number of retraps will (hopefully) increase with future package updates. For now, to avoid the potential pitfalls of having duplicate `animal_id` entries in analyses, unless your focus is on longitudinal sampling *we strongly recommend starting every analysis/query of the data by filtering out retraps* (i.e., `vervets %>% filter(retrap == "0")`).
+Although clearly rare in the current dataset (most monkeys only have one or two datasets from subsequent retrappings), plans for longitudinal sampling are underway, and the number of retraps will (hopefully) increase with future package updates. For now, to avoid the potential pitfalls of having duplicate `animal_id` entries in analyses, unless your focus is on longitudinal sampling *we strongly recommend starting every analysis/query of the data by filtering out retraps* (i.e., `vervsource %>% filter(retrap == "0")`).
 
 ### `collection`
 

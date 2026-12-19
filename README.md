@@ -126,7 +126,7 @@ that, in addition to addressing novel research questions, may be used to
 teach and/or replicate key analyses from papers published by IVRC
 members.
 
-<img src="man/figures/vervet_measures.png" alt="IVRC morphometic measures, from Turner et al. (1997)" align="left" style="margin-right: 15px; margin-top: 15px; width: 250px;">
+<img src="man/figures/vervet_measures.png" alt="IVRC morphometric measures, from Turner et al. (1997)" align="left" style="margin-right: 15px; margin-top: 15px; width: 250px;">
 
 These include `vervmorph`, a comprehensive morphological dataset, of
 which our published dataset on

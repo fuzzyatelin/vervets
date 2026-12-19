@@ -1,0 +1,295 @@
+---
+title: "Vervet Morphometrics"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  warning = FALSE,
+  message = FALSE,
+  out.width = "100%"
+)
+```
+
+```{r setup, include=FALSE}
+library(tidyverse)
+library(vervets)
+theme_set(theme_minimal())
+```
+
+[Trudy Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/)'s work, which intiated the collections included here as part of the International Vervet Research Consortium, began in 1973 with a focus on two data types: morphometrics and genetics. Our cleaned morphometric dataset, `vervmorph` is perhaps our most comprehensive (and the most fun and productive to play with without reaching across data types; although that's also great fun).
+
+For the collection of savanna monkey morphological data, we follow the protocol recommendations of the [Bones and Behavior Working Group](https://wp.nyu.edu/csho/research/bones-and-behavior-working-group/) for standardized anthropometric body measurements on living non-human primates. For more details, you can also see the methods outlined by Turner *et al.* (1997), and further described by Turner *et al.* (2018). 
+
+Here, we'll help you to learn more about the `vervmorph` dataset by highlighting a few key columns/variables, and running through a few data demonstrations with `vervmorph` and two of its subsidiary datasets, `turner97` and `turner18` (which may be used to teach and/or replicate key analyses from papers published by IVRC members).
+
+## `vervmorph`
+
+Let's start with `vervmorph`. This curated dataset contains 60 variables (n = 2,436 savanna monkeys):
+```{r}
+library(vervets)
+glimpse(vervmorph)
+```
+
+As highlighted in all documentation for the **`vervets`** package, `vervmorph` is linked to all other datasets in the package by two important indexing columns:
+
+### `animal_id`
+
+The most important organizing variable for all datasets associated with `vervmorph` is the `animal_id`, which allows you to associate all the various datasets through the individual savanna monkeys sampled.
+
+In all, `vervmorph` in **`vervets`** `r packageVersion("vervets")` contains information on sample and data availability for `r length(unique(vervets::vervmorph$animal_id))` savanna monkeys that have been trapped and measured by IVRC members from across Africa and the Caribbean. This number will increase with future collections as IVRC sampling continues!
+
+### `retrap`
+
+An important modifying variable to be aware of with `animal_id` is `retrap`. This is a binary variable that indicates if an individual was sampled multiple times. In all cases, the first incident of a monkey being trapped will be assigned `retrap == "0"`, with subsequent trappings assigned `retrap == "1"`:
+```{r}
+vervmorph %>% filter(retrap == "1") %>% group_by(animal_id) %>% summarize(n = n())
+```
+
+Although clearly rare in the current dataset (most monkeys only have one or two measurement datasets from subsequent retrappings), plans for longitudinal sampling are underway, and the number of retraps will (hopefully) increase with future package updates. For now, to avoid the potential pitfalls of having duplicate `animal_id` entries in analyses, unless your focus is on longitudinal sampling *we strongly recommend starting every analysis/query of the data by filtering out retraps* (i.e., `vervmorph %>% filter(retrap == "0")`).
+
+### `collection`
+
+The second most important organizing variables is the `collection`, which identifies a particular research effort or field season that resulted in the collection of associated sets of measurements, biological samples, and downstream data. You can see the names of the different `collection` sets, and how many monkeys are associated with them, here:
+```{r}
+summary(vervmorph$collection)
+```
+
+Again, *data from different collections may be subject to different constraints or methods*, even if collected on the same monkey at the same research site.
+
+The distinction between these two identifiers is important given that *data from different collections may be subject to different constraints or methods*, even if collected on the same monkey at the same research site.
+
+The different nature of each `collection` can also make quantifying complete cases for `vervmorph` a bit tricky, as some collections either had not yet or chose not to collect certain variables:
+```{r,height=3.5,width=12}
+visdat::vis_dat(vervmorph,sort_type = FALSE)
+```
+
+Given this, your best bet for answering a morphometric question of interest is to either come in with an idea of what you'd like to look at *a priori* and parse the data from there, or pare down the dataset on the fly piecemeal to make sure you're not dumping a potential data point.
+
+### `measurer`
+
+As you can see above, different collections in the `vervmorph` data may include differing sets of measurements, and, perhaps more importantly, sometimes a different `measurer`:
+```{r}
+summary(vervmorph$measurer)
+```
+
+The `measurer` provides the initials of the IVRC team member who collected the body measurements. The most prominent will be `TT` for Trudy R. Turner, `CAS` for Christopher A. Schmitt, and `JDC` for Jennifer Danzy Cramer (although there are several others, as well).
+
+Although IVRC members strove for strong inter-observer reliability - both by following the 2009 measuring protocol of the [Bones & Behavior Working Group Protocol (2009)](https://wp.nyu.edu/csho/research/bones-and-behavior-working-group/) (see `?vervmorph` for descriptions of each measure aligned with that protocol for each variable) and by being trained directly by and conducting initial inter-observer reliability assessments with Dr. Turner herself - we've noticed that some measures that are less constrained by bony landmarks (like `body_breadth` and `sternal_notch_to_pubic_symphysis`) may be more difficult to align than others, in part due to the monkeys' own flexibility (i.e., both these measures involve stretching our the monkey to collect them, and it's possible some measurers stretch more or less than others).
+
+Checking the reliability for your variables of interest by `measurer` should be a first step in checking to make sure that the data are without observer bias... for example, let's see what happens if we investigate the inter-`measurer` variation in `body_breadth`, a measurement we know to have some wiggle by `measurer`, among just weanling (`dental age == "2"`) South African vervets:
+```{r, collapse = TRUE}
+vervpalette<-c("deepskyblue","gold2","burlywood4","gray20","gray97","firebrick1")
+
+# This beautiful plot structure is thanks to Cédric Scherer, and the source code can be found here: https://www.cedricscherer.com/2021/06/06/visualizing-distributions-with-raincloud-plots-and-how-to-create-them-with-ggplot2/
+
+vervmorph |>
+  dplyr::filter(country == "South Africa" & dental_age == "2") |>
+  dplyr::select(body_breadth,measurer) |>
+  na.omit() |>
+  droplevels() |>
+  ggplot(aes(y = body_breadth, x = measurer)) +
+   ggdist::stat_halfeye(aes(color = measurer,
+    fill = after_scale(lighten(color, .5))),
+    adjust = 0.5, width = 0.6, .width = 0, justification = -.3, 
+    point_colour = NA) +
+  geom_boxplot(width = 0.25, aes(color = measurer, fill = after_scale(lighten(color, .5))),outlier.color = NA) +
+  geom_point(size = 2, alpha = .3, aes(color = measurer), position = position_jitter(seed = 1, width = .2)) + 
+  stat_summary(geom = "text", fun = "median",
+    aes(label = round(after_stat(y), 1),
+    color = stage(measurer, after_scale = darken(color, .1, space = "HLS"))),
+    family = "Helvetica", fontface = "bold", size = 4.5, vjust = -1.5) +
+  stat_summary(geom = "text", fun.data = add_sample,
+    aes(label = paste("n =", after_stat(label)),
+    color = stage(measurer, after_scale = darken(color, .1, space = "HLS"))),
+    family = "Helvetica", size = 4, hjust = 0, vjust = 0) +
+  scale_color_manual(values = vervpalette, guide = "none") +
+  scale_fill_manual(values = vervpalette, guide = "none") +
+  labs(x = "Measurer", y = "Body Breadth (cm)", title = "Variation in body breadth among weanling<br>South African vervets by IVRC measurer") +
+  theme(plot.title = ggtext::element_markdown()) +
+  theme(axis.text.y = element_text(color = darken(vervpalette, .1, space = "HLS"), size = 12, face = "bold")) +
+  coord_flip(xlim = c(1.2, NA), clip = "off") +
+  theme(plot.margin = margin(15, 20, 10, 15))
+```
+
+`?vervmorph` tells us that `body_breadth`, as defined in the Bones & Behavior protocol, is the distance "in centimeters as measured using a tape measure from the tip of the right third digit to tip of the left third digit with arms fully extended while supine". 
+
+Looking at the distribution of measurements above, most IVRC measurers look like they're more or less in line with each other. However...
+
+```{r}
+vervmorph |>
+  dplyr::filter(country == "South Africa" & dental_age == "2") |>
+  dplyr::select(body_breadth,measurer) |>
+  na.omit() |>
+  droplevels() |>
+  lm(formula=body_breadth~measurer) |>
+  anova()
+```
+
+A quick ANOVA shows us that the measurements taken by `CAS` are significantly longer than those by `TT`. This could be an artifact of how the measurement is collected - how firmly you pull apart the arms to measure body breadth might influence the measurement by as much as a centimeter (which could account for the difference); or this could be an artifact of where these measurements are from in South Africa (`CAS` measurements are biased towards Soetdoring Nature Reserve and the Gariep Dam area due to the BU collections), or bias towards a particular sex (although there isn't much sexual dimorphism at this age among vervets); or this could be an artifact of sample size - `CAS` measured twice as many individuals in this age class than `TT`.
+
+The point of this exercise is to convince you to do your due diligence in identifying potential confounding variables before running any serious analysis, which includes checking to account for potential bias by `measurer`!
+
+### Measurement Types
+
+Within `vervmorph` are a number of different variables related to vervet morphology, each collected in various ways using various tools. We'll briefly go over some of them here (and make some pretty graphs while we're at it just to demonstrate some of the variation we see in them).
+
+For greater detail about these measurements, please consult the [Bones & Behavior Working Group protocol](https://bpb-us-e1.wpmucdn.com/wp.nyu.edu/dist/b/2067/files/2023/12/protocolJune2009.pdf), see [Turner *et al*. (1997)](https://doi.org/10.1002/(SICI)1096-8644(199705)103:1%3C19::AID-AJPA3%3E3.0.CO;2-8) and [Turner *et al*. (2018)](https://doi.org/10.1002/ajpa.23459).
+
+#### Body mass
+
+One of the most important measurements is body mass (`mass_kg`), which we collect using a digital hanging scale, withe monkey placed in a weigh bag.
+
+#### Tape measures
+
+#### Sliding caliper measures
+
+#### Digital caliper measures
+
+####
+
+
+
+
+
+<img src="man/figures/vervet_measures.png" alt="IVRC morphometric measures, from Turner et al. (1997)" align="left" style="margin-right: 15px; margin-top: 15px; width: 250px;"> 
+
+<div style="clear: both;"></div>
+
+
+This amazing plot structure (thanks to [Cédric Scherer](https://www.cedricscherer.com/2021/06/06/visualizing-distributions-with-raincloud-plots-and-how-to-create-them-with-ggplot2/))
+```{r}
+library(dplyr)
+library(forcats)
+library(ggplot2)
+library(ggtext)
+library(colorspace)
+library(ragg)
+
+#img <- magick::image_read("man/figures/logo.png")
+pic <- grid::rasterGrob(img, interpolate = TRUE)
+
+pal <- c("#FF8C00", "#A034F0", "#159090","gold")
+
+add_sample <- function(x) {
+  return(c(y = max(x) + .025, 
+           label = length(x)))
+}
+
+vervmorph |>
+  dplyr::filter(dental_age == "2") |>
+  dplyr::select(body_breadth,measurer) |>
+  na.omit() |>
+  droplevels() |>
+  ggplot(aes(y = body_breadth, x = measurer)) +
+  ggdist::stat_halfeye(
+    aes(color = measurer,
+        fill = after_scale(lighten(color, .5))),
+    adjust = .5, 
+    width = .75, 
+    .width = 0,
+    justification = -.4, 
+    point_color = NA
+  ) + 
+  geom_boxplot(
+    aes(color = stage(measurer, after_scale = colorspace::darken(color, .1, space = "HLS")),
+        fill = after_scale(desaturate(lighten(color, .8), .4))),
+    width = .42, 
+    outlier.shape = NA
+  ) +
+  geom_point(
+    aes(color = stage(measurer, after_scale = darken(color, .1, space = "HLS"))),
+    fill = "white",
+    shape = 21,
+    stroke = .4,
+    size = 2,
+    position = position_jitter(seed = 1, width = .12)
+  ) + 
+  geom_point(
+    aes(fill = measurer),
+    color = "transparent",
+    shape = 21,
+    stroke = .4,
+    size = 2,
+    alpha = .3,
+    position = position_jitter(seed = 1, width = .12)
+  ) + 
+  stat_summary(
+    geom = "text",
+    fun = "median",
+    aes(label = round(after_stat(y), 2),
+        color = stage(measurer, after_scale = darken(color, .1, space = "HLS"))),
+    family = "Helvetica",
+    fontface = "bold",
+    size = 4.5,
+    vjust = -3.5
+  ) +
+  stat_summary(
+    geom = "text",
+    fun.data = add_sample,
+    aes(label = paste("n =", after_stat(label)),
+        color = stage(measurer, after_scale = darken(color, .1, space = "HLS"))),
+    family = "Helvetica",
+    size = 4,
+    hjust = 0
+  ) +
+  coord_flip(xlim = c(1.2, NA), clip = "off") +
+  annotation_custom(pic, ymin = 2.9, ymax = 3.85, xmin = 2.7, xmax = 4.7) +
+  scale_y_continuous(
+    limits = c(38, 61),
+    breaks = seq(40, 60, by = 5),
+    expand = c(.001, .001)
+  ) +
+  scale_color_manual(values = pal, guide = "none") +
+  scale_fill_manual(values = pal, guide = "none") +
+  labs(
+    x = NULL,
+    y = "Body Breadth",
+    title = "Variation in Body Breadth by Measurer",
+    subtitle = "In weanling (dental age 2) female South African *Chlorocebus pygerythrus pygerythrus*",
+    caption = "Schmitt et al. (2027) *American Journal of Biological Anthropology* DOI: TBD.<br>Visualization: Christopher A. Schmitt"
+  ) +
+  theme_minimal(base_family = "Helvetica", base_size = 15) +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major.y = element_blank(),
+    axis.ticks = element_blank(),
+    axis.text.x = element_text(
+      family = "Helvetica"
+    ),
+    axis.text.y = element_text(
+      color = darken(pal, .1, space = "HLS"), 
+      size = 18
+    ),
+    axis.title.x = element_text(
+      margin = margin(t = 10), size = 16
+    ),
+    plot.title = element_markdown(
+      face = "bold", size = 21
+    ),
+    plot.subtitle = element_text(
+      color = "grey40", hjust = 0,
+      margin = margin(0, 0, 20, 0)
+    ),
+    plot.title.position = "plot",
+    plot.caption = element_markdown(
+      color = "grey40", lineheight = 1.2,
+      margin = margin(20, 0, 0, 0)
+    ),
+    plot.margin = margin(15, 15, 10, 15)
+  )
+```
+
+
+
+`vervmorph` also includes two subsidiary datasets derived from published IVRC analyses that can be used for teaching and replication:
+
+* `turner97`, representing a subset of 361 vervet monkeys (*Chlorocebus pygerythrus hilgerti*) from four sites in Kenya, which can be used to replicate the [Turner *et al.* (1997)](https://doi.org/10.1002/(SICI)1096-8644(199705)103:1%3C19::AID-AJPA3%3E3.0.CO;2-8) paper on vervet monkey body size and growth.
+
+<img src="man/figures/turner_massmorph.png" alt="Growth modeled for body pass from IVRC morphometic measures, from Turner et al. (2018)" align="right" style="margin-left: 10px; margin-top: 10px; width: 400px;"> 
+
+* `turner18`, representing a subset of 1,824 savanna monkeys from four taxa (*C. aethiops* in Ethiopia, *C. pygerythrus hilgerti* in Kenya, *C. pygerythrus pygerythrus* in South Africa, and *C. sabaeus* in St. Kitts & Nevis), which can be used to replicate results from the [Turner *et al.* (2018)](https://doi.org/10.1002/ajpa.23459) paper on variation in savanna monkey body size and growth.
+
+
+

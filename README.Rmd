@@ -80,7 +80,7 @@ The metadata available within *vervets* will guide you towards whom to contact a
 
 We've included potentially helpful subsets of cleaned morphometic data that, in addition to addressing novel research questions, may be used to teach and/or replicate key analyses from papers published by IVRC members.
 
-<img src="man/figures/vervet_measures.png" alt="IVRC morphometic measures, from Turner et al. (1997)" align="left" style="margin-right: 15px; margin-top: 15px; width: 250px;"> 
+<img src="man/figures/vervet_measures.png" alt="IVRC morphometric measures, from Turner et al. (1997)" align="left" style="margin-right: 15px; margin-top: 15px; width: 250px;"> 
 
 These include `vervmorph`, a comprehensive morphological dataset, of which our published dataset on [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss) is a subset, which will be updated with comparable morphological data from future collections:
 ```{r, eval=F}
