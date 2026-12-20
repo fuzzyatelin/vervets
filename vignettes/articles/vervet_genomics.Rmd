@@ -1,0 +1,51 @@
+---
+title: "Vervet Genetics/Genomics"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  comment = "#>",
+  warning = FALSE,
+  message = FALSE,
+  out.width = "100%"
+)
+```
+
+```{r, include=FALSE}
+local({
+  hook_output <- knitr::knit_hooks$get('output')
+  knitr::knit_hooks$set(output = function(x, options) {
+    if (!is.null(options$max.height)) options$attr.output <- c(
+      options$attr.output,
+      sprintf('style="max-height: %s;"', options$max.height)
+    )
+    hook_output(x, options)
+  })
+})
+```
+
+```{css, echo=FALSE}
+pre {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+pre[class] {
+  max-height: 300px;
+}
+```
+
+```{css,echo=F}
+.sccCode {
+background-color: black;
+  color: white;
+}
+```
+
+```{r setup, include=FALSE}
+library(dplyr)
+library(vcfR)
+library(ggplot2)
+library(vervets)
+theme_set(theme_minimal())
+```

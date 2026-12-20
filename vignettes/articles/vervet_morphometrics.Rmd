@@ -4,7 +4,6 @@ title: "Vervet Morphometrics"
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
-  collapse = TRUE,
   comment = "#>",
   warning = FALSE,
   message = FALSE,
@@ -25,16 +24,20 @@ local({
 })
 ```
 
-```{css, include=FALSE}
-.scroll-300 {
+```{css, echo=FALSE}
+pre {
   max-height: 300px;
   overflow-y: auto;
-  background-color: inherit;
+}
+
+pre[class] {
+  max-height: 300px;
 }
 ```
 
 ```{r setup, include=FALSE}
 library(dplyr)
+library(visdat)
 library(forcats)
 library(ggplot2)
 library(ggtext)
@@ -63,30 +66,31 @@ library(vervets)
 glimpse(vervmorph)
 ```
 
+Details describing each of the variables, along with definitions for each of the measurements, are available at `?vervmorph`, but we'll go over a few key variables for understanding and working with the dataset here.
+
 As highlighted in all documentation for the **`vervets`** package, `vervmorph` is linked to all other datasets in the package by two important indexing columns:
 
-<details>
-
-  <summary>`animal_id`</summary>
+<br>
   
 ### `animal_id`
 
+<details>
+  <summary>Details</summary>
+  
 The most important organizing variable for all datasets associated with `vervmorph` is the `animal_id`, which allows you to associate all the various datasets through the individual savanna monkeys sampled.
+
+Most of the `animal_id` variables actually convey some basic information about the monkeys, themselves (country of origin, location within the country, and group). See `?vervmorph` and scroll to the `animal_id` details to learn more.
 
 In all, `vervmorph` in **`vervets`** v.`r packageVersion("vervets")` contains information on sample and data availability for `r length(unique(vervets::vervmorph$animal_id))` savanna monkeys that have been trapped and measured by IVRC members from across Africa and the Caribbean. This number will increase with future collections as IVRC sampling continues!
 
 </details>
 
-### `retrap`
-
-An important modifying variable to be aware of with `animal_id` is `retrap`. This is a binary variable that indicates if an individual was sampled multiple times. In all cases, the first incident of a monkey being trapped will be assigned `retrap == "0"`, with subsequent trappings assigned `retrap == "1"`:
-```{r}
-vervmorph %>% filter(retrap == "1") %>% group_by(animal_id) %>% summarize(n = n())
-```
-
-Although clearly rare in the current dataset (most monkeys only have one or two measurement datasets from subsequent retrappings), plans for longitudinal sampling are underway, and the number of retraps will (hopefully) increase with future package updates. For now, to avoid the potential pitfalls of having duplicate `animal_id` entries in analyses, unless your focus is on longitudinal sampling *we strongly recommend starting every analysis/query of the data by filtering out retraps* (i.e., `vervmorph %>% filter(retrap == "0")`).
+<br>
 
 ### `collection`
+
+<details>
+  <summary>Details</summary>
 
 The second most important organizing variables is the `collection`, which identifies a particular research effort or field season that resulted in the collection of associated sets of measurements, biological samples, and downstream data. You can see the names of the different `collection` sets, and how many monkeys are associated with them, here:
 ```{r}
@@ -98,13 +102,40 @@ Again, *data from different collections may be subject to different constraints 
 The distinction between these two identifiers is important given that *data from different collections may be subject to different constraints or methods*, even if collected on the same monkey at the same research site.
 
 The different nature of each `collection` can also make quantifying complete cases for `vervmorph` a bit tricky, as some collections either had not yet or chose not to collect certain variables:
-```{r,height=3.5,width=12}
+```{r,height=3.5,width=14,echo=F}
 visdat::vis_dat(vervmorph,sort_type = FALSE)
 ```
 
 Given this, your best bet for answering a morphometric question of interest is to either come in with an idea of what you'd like to look at *a priori* and parse the data from there, or pare down the dataset on the fly piecemeal to make sure you're not dumping a potential data point.
+
+</details>  
+
+<br>
+
+Aside from these indexing columns, there are a few other key variables that are imporant for working effectively with the `vervmorph` dataset, in particular:
+
+<br>
+
+### `retrap`
+
+<details>
+  <summary>Details</summary>
+
+An important modifying variable to be aware of with `animal_id` is `retrap`. This is a binary variable that indicates if an individual was sampled multiple times. In all cases, the first incident of a monkey being trapped will be assigned `retrap == "0"`, with subsequent trappings assigned `retrap == "1"`:
+```{r}
+vervmorph %>% filter(retrap == "1") %>% group_by(animal_id) %>% summarize(n = n()) %>% print(n = 30)
+```
+
+Although clearly rare in the current dataset (most monkeys only have one or two measurement datasets from subsequent retrappings), plans for longitudinal sampling are underway, and the number of retraps will (hopefully) increase with future package updates. For now, to avoid the potential pitfalls of having duplicate `animal_id` entries in analyses, unless your focus is on longitudinal sampling *we strongly recommend starting every analysis/query of the data by filtering out retraps* (i.e., `vervmorph %>% filter(retrap == "0")`).
+
+</details>
   
+<br>
+
 ### `measurer`
+
+<details>
+  <summary>Details</summary>
 
 As you can see above, different collections in the `vervmorph` data may include differing sets of measurements, and, perhaps more importantly, sometimes a different `measurer`:
 ```{r}
@@ -116,7 +147,7 @@ The `measurer` provides the initials of the IVRC team member who collected the b
 Although IVRC members strove for strong inter-observer reliability - both by following the 2009 measuring protocol of the [Bones & Behavior Working Group Protocol (2009)](https://wp.nyu.edu/csho/research/bones-and-behavior-working-group/) (see `?vervmorph` for descriptions of each measure aligned with that protocol for each variable) and by being trained directly by and conducting initial inter-observer reliability assessments with Dr. Turner herself - we've noticed that some measures that are less constrained by bony landmarks (like `body_breadth` and `sternal_notch_to_pubic_symphysis`) may be more difficult to align than others, in part due to the monkeys' own flexibility (i.e., both these measures involve stretching our the monkey to collect them, and it's possible some measurers stretch more or less than others).
 
 Checking the reliability for your variables of interest by `measurer` should be a first step in checking to make sure that the data are without observer bias... for example, let's see what happens if we investigate the inter-`measurer` variation in `body_breadth`, a measurement we know to have some wiggle by `measurer`, among just weanling (`dental age == "2"`) South African vervets:
-```{r, class.output="scroll-300"}
+```{r}
 vervpalette<-c("deepskyblue","gold2","burlywood4","gray20","gray97","firebrick1")
 
 # This beautiful plot structure is thanks to Cédric Scherer, and the source code can be found here: https://www.cedricscherer.com/2021/06/06/visualizing-distributions-with-raincloud-plots-and-how-to-create-them-with-ggplot2/
@@ -169,9 +200,18 @@ vervmorph |>
   anova()
 ```
 
-A quick ANOVA shows us that the measurements taken by `CAS` are significantly longer than those by `TT`. This could be an artifact of how the measurement is collected - how firmly you pull apart the arms to measure body breadth might influence the measurement by as much as a centimeter (which could account for the difference); or this could be an artifact of where these measurements are from in South Africa (`CAS` measurements are biased towards Soetdoring Nature Reserve and the Gariep Dam area due to the BU collections), or bias towards a particular sex (although there isn't much sexual dimorphism at this age among vervets); or this could be an artifact of sample size - `CAS` measured twice as many individuals in this age class than `TT`.
+A quick ANOVA shows us that the measurements taken by `CAS` are significantly longer than those by `TT`. This could be... 
+
+* An artifact of how the measurement is collected - how firmly you pull apart the arms to measure body breadth might influence the measurement by as much as a centimeter (which could account for the difference).
+* Bias due to regional morphological variation for particular measurers and the collections they've worked on (i.e., `CAS` measurements are biased towards Soetdoring Nature Reserve and the Gariep Dam area due to the BU collections).
+* Bias towards a particular sex (although there isn't much sexual dimorphism at this age among vervets), but bears consideration.
+* An artifact of sample size - `CAS` measured twice as many individuals in this age class than `TT`, after all...
 
 The point of this exercise is to convince you to do your due diligence in identifying potential confounding variables before running any serious analysis, which includes checking to account for potential bias by `measurer`!
+
+</details> 
+
+<br>
 
 ### Measurement Types
 
@@ -181,16 +221,27 @@ For greater detail about these measurements, please consult `?vervmorph`, the [B
 
 #### Body mass
 
-One of the most important measurements is body mass (`mass_kg`), which we collect using a digital hanging scale, withe monkey placed in a weigh bag.
+One of the most important measurements is body mass (`mass_kg`), which we collect using a digital hanging scale, with the monkey placed in a weigh bag.
 
 #### Tape measures
 
-#### Sliding caliper measures
+#### Spreading caliper measures
 
 #### Digital caliper measures
 
-####
+#### Lange caliper measures
 
+#### Orchidometer
+
+### Other variables
+
+#### `parity_status`
+
+#### `morph_comments`
+
+#### Human impact variables
+
+####
 
 ## Teaching/Replication datasets
 

@@ -4,7 +4,6 @@ title: "vervets"
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
-  collapse = TRUE,
   comment = "#>",
   warning = FALSE,
   message = FALSE,
@@ -25,11 +24,14 @@ local({
 })
 ```
 
-```{css, include=FALSE}
-.scroll-300 {
+```{css, echo=FALSE}
+pre {
   max-height: 300px;
   overflow-y: auto;
-  background-color: inherit;
+}
+
+pre[class] {
+  max-height: 300px;
 }
 ```
 
@@ -75,7 +77,7 @@ remotes::install_github("fuzzyatelin/vervets")
 ## The **`vervets`** package
 
 Within the **`vervets`** package itself, there are several datasets, from which we've derived several helpful subsets to walk you through the utility of the IVRC data:
-```{r, eval=F}
+```{r}
 library(vervets)
 data(package = 'vervets')
 ```
@@ -106,7 +108,7 @@ In all, **`vervets`** v.`r packageVersion("vervets")` contains information on sa
 
 An important modifying variable to be aware of with `animal_id` is `retrap`. This is a binary variable that indicates if an individual was sampled multiple times. In all cases, the first incident of a monkey being trapped will be assigned `retrap == "0"`, with subsequent trappings assigned `retrap == "1"`:
 ```{r}
-vervsource %>% filter(retrap == "1") %>% group_by(animal_id) %>% summarize(n = n())
+vervsource %>% filter(retrap == "1") %>% group_by(animal_id) %>% summarize(n = n()) %>% print(n = 30)
 ```
 
 Although clearly rare in the current dataset (most monkeys only have one or two datasets from subsequent retrappings), plans for longitudinal sampling are underway, and the number of retraps will (hopefully) increase with future package updates. For now, to avoid the potential pitfalls of having duplicate `animal_id` entries in analyses, unless your focus is on longitudinal sampling *we strongly recommend starting every analysis/query of the data by filtering out retraps* (i.e., `vervsource %>% filter(retrap == "0")`).
@@ -205,7 +207,6 @@ experiment2<-
 
 Ok, now we take a look at what's available... maybe our best luck at getting an appropriate sample size will be to check on the most extensive `collection` effort first, which was `UCLA South Africa 2010` (at 482 savanna monkeys sampled).To do that, we can filter by that `collection` before constructing our upset plot:
 ```{r,fig.width=8,fig.height=5,warning=F}
-# South Africa 2010 upset --------------------------------------------
 
 experiment2 %>%
   filter(collection == "UCLA South Africa 2010") %>%
@@ -227,7 +228,6 @@ In this case, we'd have a prospective sample size of 15 if we truly needed all d
 
 We can also check within the next most populous `collection`, which is `UCLA St.Kitts & Nevis 2011`:
 ```{r,fig.width=8,fig.height=5,warning=F}
-# St.Kitts & Nevis 2011 upset --------------------------------------------
 
 experiment2 %>%
   filter(collection == "UCLA St.Kitts & Nevis 2011") %>%
