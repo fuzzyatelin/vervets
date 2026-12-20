@@ -12,11 +12,35 @@ knitr::opts_chunk$set(
 )
 ```
 
+```{r, include=FALSE}
+local({
+  hook_output <- knitr::knit_hooks$get('output')
+  knitr::knit_hooks$set(output = function(x, options) {
+    if (!is.null(options$max.height)) options$attr.output <- c(
+      options$attr.output,
+      sprintf('style="max-height: %s;"', options$max.height)
+    )
+    hook_output(x, options)
+  })
+})
+```
+
+```{css, include=FALSE}
+.scroll-300 {
+  max-height: 300px;
+  overflow-y: auto;
+  background-color: inherit;
+}
+```
+
 ```{r setup, include=FALSE}
 library(tidyverse)
 library(ggupset)
 library(vervets)
 theme_set(theme_minimal())
+
+#img <- magick::image_read("https://fuzzyatelin.github.io/vervets/man/figures/logo.png")
+#logo <- grid::rasterGrob(img, interpolate = TRUE)
 ```
 
 Welcome to the **`vervets`** R package!
@@ -65,7 +89,7 @@ These numerous datasets are linked by two important indexing columns:
 The distinction between these two identifiers is important given that *data from different collections may be subject to different constraints or methods*, even if collected on the same monkey at the same research site.
 
 Perhaps the most important dataset is called `vervsource`, which is a curated list of the availability of samples and data for each individual savanna monkey sampled across all collections; see `?vervsource` for more detailed information on each variable:
-```{r, collapse = TRUE}
+```{r, max.height='300px'}
 glimpse(vervsource)
 ```
 
@@ -76,7 +100,7 @@ The most important organizing variable for all datasets associated with the **`v
 length(unique(vervsource$animal_id))
 ```
 
-In all, **`vervets`** `r packageVersion("vervets")` contains information on sample and data availability for `r length(unique(vervets::vervsource$animal_id))` savanna monkeys that have been trapped and potentially genotyped/phenotyped by IVRC members from across Africa and the Caribbean. This number will increase with future collections as IVRC sampling continues!
+In all, **`vervets`** v.`r packageVersion("vervets")` contains information on sample and data availability for `r length(unique(vervets::vervsource$animal_id))` savanna monkeys that have been trapped and potentially genotyped/phenotyped by IVRC members from across Africa and the Caribbean. This number will increase with future collections as IVRC sampling continues!
 
 ### `retrap`
 
@@ -143,7 +167,7 @@ We can also think much bigger, and design a larger experiment for which we might
 Let's say that I was interested in looking for a sample on which to conduct a multi-omics study of body mass, regardless of age. In such a case, I'd be interested in knowing if the amount of monkeys available that had the data needed (associated morphological data), in addition to sample availability for the characterization of genomic (sufficient DNA; either `wgs` data already available or `dna_30ug` indicating sufficient DNA available to generate it), transcriptomic (preserved RNA; available via PaxGene RNA tubes, or `paxrna`), metabolomic (`plasma`/`serum`), and microbiomic (`rectal_swab` and `vaginal_swab`) variation, and an available cell line (`fibroblast_cell_line`) in which to run validation experiments for any interesting outcomes.
 
 We can use the following code to generate a helpful upset plot (thanks to [{ggupset}](https://github.com/const-ae/ggupset)) that will give us a relatively quick and easy view of what might be available:
-```{r, eval=TRUE}
+```{r, class.output="scroll-300"}
 # We'll first narrow down our dataset a bit to just those variables we're interested in, convert serum to 0/1 status, convert all our 0/1/ indicators to numerics, and then convert all our 0/1 indicators to logicals (TRUE/FALSE):
 
 experiment2<-
@@ -181,6 +205,8 @@ experiment2<-
 
 Ok, now we take a look at what's available... maybe our best luck at getting an appropriate sample size will be to check on the most extensive `collection` effort first, which was `UCLA South Africa 2010` (at 482 savanna monkeys sampled).To do that, we can filter by that `collection` before constructing our upset plot:
 ```{r,fig.width=8,fig.height=5,warning=F}
+# South Africa 2010 upset --------------------------------------------
+
 experiment2 %>%
   filter(collection == "UCLA South Africa 2010") %>%
   distinct(animal_id,sex,collection, .keep_all=TRUE) %>%
@@ -195,13 +221,14 @@ experiment2 %>%
   theme_combmatrix(combmatrix.panel.point.color.fill = "black",
                   combmatrix.panel.line.size = 0.5,
                   combmatrix.panel.striped_background.color.two = "#FFF1BF")
-
 ```
 
 In this case, we'd have a prospective sample size of 15 if we truly needed all data/sample types for all individuals; but if we could cut out the microbiome sample we'd be able to increase our prospective sample size to 59.
 
 We can also check within the next most populous `collection`, which is `UCLA St.Kitts & Nevis 2011`:
 ```{r,fig.width=8,fig.height=5,warning=F}
+# St.Kitts & Nevis 2011 upset --------------------------------------------
+
 experiment2 %>%
   filter(collection == "UCLA St.Kitts & Nevis 2011") %>%
   distinct(animal_id,sex,collection, .keep_all=TRUE) %>%
@@ -216,7 +243,6 @@ experiment2 %>%
   theme_combmatrix(combmatrix.panel.point.color.fill = "black",
                   combmatrix.panel.line.size = 0.5,
                   combmatrix.panel.striped_background.color.two = "#E0FFFF")
-
 ```
 
 On first glance it doesn't look promising... but with a closer look it appears that a full sample would include 17 monkeys if we truly needed all data/sample types for all individuals; cutting out microbiome would result in a sample size of 123!
