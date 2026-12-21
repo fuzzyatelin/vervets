@@ -147,14 +147,14 @@ Let's say I'm interested in looking cross-sectionally at genomic variation assoc
 With some small manipulations of the dataset, you can get a clear view of what kind of sample might be available for this analysis... pulling in `vervmorph` will let you know which have body measurements, `mass_kg` will ensure weight data are available, `wgs` will indicate those monkeys that already have whole genome sequence data publicly available, and `siv_status` will indicate those monkeys that have already been serotyped for SIV<sub>agm</sub>:
 ```{r}
 experiment1<-
-  vervsource %>%
-  filter(retrap == 0) %>% # remember to filter out retraps!
-  select(animal_id,collection,sex,dental_age,mass_kg,vervmorph,wgs,siv_status) %>% # let's narrow down our dataset to just the variables of interest
-  filter(vervmorph == "1") %>% # only monkeys with morphological data
-  filter(wgs == "1") %>% # only monkeys with whole genome data
-  filter(dental_age == "7") %>% # only adults
-  na.omit() %>% # exclude monkeys with missing phenotypes
-  group_by(collection,sex,siv_status) %>%
+  vervsource |>
+  filter(retrap == 0) |> # remember to filter out retraps!
+  select(animal_id,collection,sex,dental_age,mass_kg,vervmorph,wgs,siv_status) |> # let's narrow down our dataset to just the variables of interest
+  filter(vervmorph == "1") |> # only monkeys with morphological data
+  filter(wgs == "1") |> # only monkeys with whole genome data
+  filter(dental_age == "7") |> # only adults
+  na.omit() |> # exclude monkeys with missing phenotypes
+  group_by(collection,sex,siv_status) |>
   summarize(n=n(),mean_mass = mean(mass_kg),sd_mass = sd(mass_kg))
 
 experiment1
@@ -173,44 +173,44 @@ We can use the following code to generate a helpful upset plot (thanks to [{ggup
 # We'll first narrow down our dataset a bit to just those variables we're interested in, convert serum to 0/1 status, convert all our 0/1/ indicators to numerics, and then convert all our 0/1 indicators to logicals (TRUE/FALSE):
 
 experiment2<-
-  vervsource %>%
-  filter(retrap == 0) %>% # remember to filter out retraps!
-  select(animal_id,sex,collection,vervmorph,wgs,dna_30ug,paxrna,serum,plasma,rectal_swab,vaginal_swab,fibroblast_cell_line) %>%
+  vervsource |>
+  filter(retrap == 0) |> # remember to filter out retraps!
+  select(animal_id,sex,collection,vervmorph,wgs,dna_30ug,paxrna,serum,plasma,rectal_swab,vaginal_swab,fibroblast_cell_line) |>
   mutate(serum = recode(serum,"0" = "0",
                         "1" = "1",
-                        TTVMSA_BU = "1")) %>%
-  mutate_at(c(4:12),list(~as.numeric(levels(.))[.])) %>%
+                        TTVMSA_BU = "1")) |>
+  mutate_at(c(4:12),list(~as.numeric(levels(.))[.])) |>
   mutate_at(4:12,as.logical)
 
 # Let's isolate our samples available by animal_id
 
 experiment2a<-
-  experiment2 %>%
-  select(animal_id,4:12) %>%
-  gather(sample_type,member,-animal_id) %>%
-  filter(member) %>%
+  experiment2 |>
+  select(animal_id,4:12) |>
+  gather(sample_type,member,-animal_id) |>
+  filter(member) |>
   select(-member)
 
 #And let's now integrate the data by animal_id to create a list-column with the names of all available samples per monkey:
 
 experiment2a <-
-  experiment2a %>%
-  group_by(animal_id) %>%
+  experiment2a |>
+  group_by(animal_id) |>
   summarize(sample_types = list(sample_type))
 
 #Now we can integrate our 'sample_types' list-column into our original dataset:
 
 experiment2<-
-  experiment2 %>%
+  experiment2 |>
   left_join(experiment2a,by="animal_id")
 ```
 
 Ok, now we take a look at what's available... maybe our best luck at getting an appropriate sample size will be to check on the most extensive `collection` effort first, which was `UCLA South Africa 2010` (at 482 savanna monkeys sampled).To do that, we can filter by that `collection` before constructing our upset plot:
 ```{r,fig.width=8,fig.height=5,warning=F}
 
-experiment2 %>%
-  filter(collection == "UCLA South Africa 2010") %>%
-  distinct(animal_id,sex,collection, .keep_all=TRUE) %>%
+experiment2 |>
+  filter(collection == "UCLA South Africa 2010") |>
+  distinct(animal_id,sex,collection, .keep_all=TRUE) |>
   ggplot(aes(x=sample_types)) +
   geom_bar(fill="gold",color="black") +
   geom_text(stat='count', aes(label=after_stat(count)), vjust=-1, fontface = "bold") +
@@ -229,9 +229,9 @@ In this case, we'd have a prospective sample size of 15 if we truly needed all d
 We can also check within the next most populous `collection`, which is `UCLA St.Kitts & Nevis 2011`:
 ```{r,fig.width=8,fig.height=5,warning=F}
 
-experiment2 %>%
-  filter(collection == "UCLA St.Kitts & Nevis 2011") %>%
-  distinct(animal_id,sex,collection, .keep_all=TRUE) %>%
+experiment2 |>
+  filter(collection == "UCLA St.Kitts & Nevis 2011") |>
+  distinct(animal_id,sex,collection, .keep_all=TRUE) |>
   ggplot(aes(x=sample_types)) +
   geom_bar(fill="dodgerblue",color="black") +
   geom_text(stat='count', aes(label=after_stat(count)), vjust=-1, fontface = "bold") +
@@ -255,6 +255,6 @@ Remember, though: `sample_type == "1"` indicates that a particular savanna monke
 
 The `vervsource` dataset (along with other downstream datasets) will continue to be udpated as new collections occur, new datasets are generated or published, and as sample inventories are updated with regards to actual sample availability. Major uploads of novel datasets or modifications of sample availability or location will be noted in [News]() and indicated with updated package version numbers and associated documentation.
 
-Should you choose to use these data in your own analyses, or before submitting a formal request for samples, we *strongly* encourage you to reach out and discuss your project idea with us (the appropriate IVRC contact for various `collections` are noted [here](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html)! Although we've tried to include as much detail as we can here in the package, there are always potential details we might know about the collections or even individual monkeys that may be important covariates to consider for your analysis.
+Should you choose to use these data in your own analyses, or before submitting a formal request for samples, we *strongly* encourage you to reach out and discuss your project idea with us (the appropriate IVRC contact for sample types associated with each different `collection` are noted [here](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html))! Although we've tried to include as much detail as we can here in the package, there are always potential details we might know about the collections or even individual monkeys that may be important covariates to consider for your analysis.
 
 We hope you'll appreciate the vervets as much as we have, and find the data both interesting and useful!

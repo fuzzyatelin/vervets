@@ -49,3 +49,195 @@ library(ggplot2)
 library(vervets)
 theme_set(theme_minimal())
 ```
+
+![](figs/svardal_genomics.png)
+
+[Trudy Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/)'s work, which intiated the collections included here as part of the International Vervet Research Consortium (IVRC), began in 1973 with a focus on two data types: morphometrics and genetics. When Dr. Turner joined forces with [Nelson Freimer](https://profiles.ucla.edu/nelson.freimer) on his NIH-funded efforts developing savanna monkeys as a biomedical genomics resource, the IVRC was officially begun.
+
+Since the beginning of their collaboration in 2009, we have developed genetics/genomics datasets that run the gamut of methods available for assessing genetic variation - various amplicons, mitogenomic data, microsatellites, microbiome data, and whole genome data in various formats.
+
+## Genomic Data
+
+One of the major goals of the IVRC has been to develop savanna monkeys as a strong genomic model organism. This is built into the design of our sampling, which includes the wild data included here from across the African distribution of savanna monkeys, data from a historical bottleneck that brought green monkeys (*Chlorocebus sabaeus*) to the Caribbean islands of St. Kitts & Nevis, and the subsequent development of a captive, pedigreed colony of green monkeys from St. Kitts & Nevis at the [Vervet Research Colony (VRC)](https://school.wakehealth.edu/departments/pathology/comparative-medicine/vervet-research-colony) at Wake Forest School of Medicine. We believe this design can gives us the statistical power to detect important health-related variants in captivity (where genomic variation is low but discoverability is high for links between genotype and phenotype), test those variants in a wild and still-inbred population (St. Kitts & Nevis), and see how those variants fare under natural and highly variable ecological conditions (in Africa).
+
+### *ChlSab1.1* reference genome
+
+<details>
+  <summary>Details</summary>
+
+<img src="figs/warren_genomes.png" alt="Phylogenetic relationships and population histories of savanna monkeys from whole genome data, from Warren et al. (2015)" align="right" style="margin-left: 15px; margin-top: 15px; width: 250px;"> 
+
+One of the first steps of developing savanna monkeys as a genomic resource was our publication of the first savanna monkey reference genome assembly, [*Chl.Sab1.1*](https://mart.ensembl.org/Chlorocebus_sabaeus/Info/Index) ([GCF_000409795.2](https://ncbi.nlm.nih.gov/datasets/genome/GCF_000409795.2/)), which was sequenced at the Washington University Genome Sequencing Center from a captive green monkey (1994021; [BioSample ID SAMN01760484](https://www.ncbi.nlm.nih.gov/biosample/SAMN01760484/); [BioProject PRJNA168621](https://www.ncbi.nlm.nih.gov/bioproject/168621)) in the VRC, and published by [Warren et al. (2015)](https://doi.org/10.1101/gr.192922.115).
+
+All of the genomic and transcriptomic data referenced, linked to, and contained in the **`vervets`** package are aligned to *ChlSab1.1*. Knowing this is especially important as a new savanna monkey reference assembly is expected to be published in 2027. Keep in mind: *genomic data aligned to different references may not be validly compared*.
+
+We will not download or otherwise work directly with the reference in this vignette, but you can explore it easily through [the *Ensembl* interface for *ChlSab1.1*](https://mart.ensembl.org/Chlorocebus_sabaeus/Info/Index).
+
+<div style="clear: both;"></div>
+</details>
+
+<br>
+
+### Raw whole genome data
+
+<details>
+  <summary>Details</summary>
+
+The IVRC, so far, has generated whole genome sequence data for 163 savanna monkeys from our wild collections (see the figure at the top of this vignette for a view of from where these individuals are sampled). These data, published by [Svardal et al. (2017)](https://doi.org/10.1038/ng.3980), are all publicly available for download (they are too large to be included in the **`vervets`** package). 
+
+For those who are interested in working with the raw whole genome data and interfacing them with other phenotypes available the **`vervets`** package (via the `animal_id`), we recommend using either the [**`SRAdb`**](https://www.bioconductor.org/packages/release/bioc/html/SRAdb.html) package, which provides quite a few helpful functions for querying and downloading sequencing data in ***R***, or the [**`sra-toolkit`**](https://github.com/ncbi/sra-tools/wiki) (which you would use in your system's Terminal or bash interface).
+
+In the case of the **`vervets`** data, most identifiers necessary for download from SRA are available in the **`vervets`** dataset `vervsource`:
+```{r}
+vervsource |>
+  dplyr::filter(wgs == "1") |>
+  dplyr::select(animal_id,wgs_coverage,svardal17_sra_bioproject,svardal17_sra_sampleid,svardal17_srr_accession)
+```
+
+You can then choose a single sequence to download and work with, like for vervet `VSAA2010`:
+```{r, eval = FALSE}
+vsaa2010run<-
+  vervsource |>
+  dplyr::filter(animal_id == "VSAA2010") |>
+  dplyr::select(svardal17_srr_accession)
+  
+SRAdb::getSRAfile(vsaa2010run, sra_con, fileType ='sra', srcType = "ftp" )
+```
+
+Or download and work with all of them:
+```{r, eval = FALSE}
+vervruns<-
+  vervsource |>
+  dplyr::filter(wgs == "1") |>
+  dplyr::select(svardal17_srr_accession)
+
+SRAdb::getSRAfile(vervruns, sra_con, fileType ='sra', srcType = "ftp" )
+```
+
+</details>
+
+<br>
+
+### VCF genomic data
+
+<details>
+  <summary>Details</summary>
+
+Of course, the most economical way to work with our whole genome sequencing data is to use our available [variant call formatted (VCF)](https://www.internationalgenome.org/wiki/Analysis/vcf4.0/) file. This format only contains the variant calls (in other words all the letters of the genome that are different within our sample), and so it much more compact.
+
+Even so, the full VCF for all 163 whole genome sequenced savanna monkeys is still too large to keep in the **`vervets`** package. It is, however, freely available for download on the European Variant Archive ([PRJEB22988](https://www.ebi.ac.uk/eva/?eva-study=PRJEB22988)).
+
+A population panel, `svardal17pop`, is included in this package, which can be paired with this whole genome VCF file to facilitate phenotype matching to the genomic data.
+
+</details>
+
+<br>
+
+## Teaching/Replication datasets
+
+### `Gagnon22vcf`/`Gagnon22pop`
+
+We also include in the **`vervets`** package a published VCF dataset representing population resequencing data in the *UCP1* gene region for 73 savanna monkeys representing the southern expansion of the genus into colder southern Africa, published by [Gagnon *et al.*, 2022](https://royalsocietypublishing.org/doi/10.1098/rspb.2022.1254). This dataset, called `Gagnon22vcf`, along with an associated vervet population panel file, called `Gagnon22pop` (to link sex and population assignments to the VCF data) can be used for teaching, to replicate the analyses from Gagnon *et al*. (2022), and to develop your own study of a gene region of your choice within the savanna monkey genomic data.
+
+This tutorial was developed both by [Christian M. Gagnon](https://www.christianmgagnon.com) (as part of his dissertation), and [Christopher A. Schmitt](https://www.evopropinquitous.net) (his advisor) at Boston University, and published in an earlier and more comprehensive form on [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z) and [Zenodo](https://zenodo.org/records/6672756). Some modifications have been made thanks to updates made by [Jimmy Erkens](https://www.bu.edu/anthrop/profile/jimmy-erkens/) at Boston University.
+
+There are also many sections of code below that rely on [UNIX/LINUX](http://www.ee.surrey.ac.uk/Teaching/Unix/), and a very small section that relies on [python](https://www.python.org/). These blocks of code must be run in a bash/Terminal interface, *not* in ***R***.
+
+To differentiate between platforms, all sections of code below are entered in *chunks* of two different colors:
+
+```{bash define-black-chunks, eval=F, echo=T, class.source="sccCode"}
+Black code chunks like this are either UNIX or python code, and are meant to be executed in a bash/Terminal interface.
+```
+
+```{r define-grey-chunks, echo=T,eval=F}
+Grey code chunks like this are meant to be executed in *R/Rstudio*
+```
+
+#### *UCP1*
+
+This tutorial focuses on the analysis of *UCP1*, or mitochondrial Uncoupling Protein 1, using the [Schmitt Lab](htts://www.evopropinquitous.net) (a member of the Boston University [Sensory Morophology and Anthropological Genomics Lab (SMAGL)](https://www.bu.edu/anthrop/research/laboratories/sensory-morphology-and-genomic-anthropology-lab-smgal/)) bioinformatics pipeline.
+
+Uncoupling proteins (UCPs) are all activated by fatty acids, and are known to perform important metabolic functions in humans. *UCP1*, also called thermogenin, is the most widely studied of the UCPs, and contributes to both non-shivering thermogenesis (literally burning fatty acids to make heat) and metabolic promotion of healthy body weight. The functions of the other UCP genes (2-5) are less well known, but are hypothesized to have a role in resting energy expenditure, contributing more to the use lipid regulation to fuel maintenance functions rather than thermoregulation.
+
+This tutorial analyzes variation in the gene region of *UCP1* among various populations of wild vervet monkeys. In particular, it focuses on changes in the gene region across a metapopulation we call the "southern expansion", representing the migration of vervets from their presumed ancestral home in East Africa into colder and more seasonal South Africa.
+
+Using an array of population genetic methods, we will investigate potential signs of selection within the *UCP1* region of the three vervet taxa that make up the southern expansion in the IVRC dataset: [*Chlorocebus pygerythrus pygerythrus*](https://www.iucnredlist.org/species/92252770/92252777), [*Chlorocebus cynosuros*](https://www.iucnredlist.org/species/136291/17957592), and [*Chlorocebus pygerythrus hilgerti*](https://www.iucnredlist.org/species/92252725/92252731).
+
+Given the IVRC's dense population sampling in South Africa, we further separate the *C. p. pygerythrus* taxon into four sub-populations according to the regions from which the individuals were sampled: Free State North, Free State South, KwaZulu-Natal (KZN), and the Eastern Cape (note: recent research by Jimmy Erkens at Boston University suggests that these latter two subpopulations in fact represent the subspecies *C. p. cloeti*).
+
+We hypothesize that there will be strong differentiation between populations sampled from areas geographically far from one another, and that there will be signs of selection in the *UCP1* region of populations sampled from South Africa, where it's coldest.
+
+At the most basic level, to translate this tutorial into an analysis of your gene of choice, you can simply find/replace your gene name in the place of *UCP1*, and change the positions (chromosome and base pair numbers identifying its location in the vervet genome) in the original VCF subsetting code. Areas of the code that require further change should be obvious and are also noted in the tutorial.
+
+#### Functional Regions of *UCP1*
+
+Now, for a little more information on this genomic region, we can look to *Ensembl*. We can get the positions of the exonic regions from the vervet reference genome on *Ensembl* by clicking on the *6 exons* hyperlink in the *About this transcript* subsection of the *Transcript UCP1-201* tab; they're in red on the sequence output, and positions are listed if you look at the transcript table. For your own gene, you may need to do some of your own research to find the positions of the TSS (Transcription Start Site), enhancers, and promotor regions. *UCP1*'s functional regions include the following positions.
+
+<img src="figs/gagnon_linkage.png" alt="LD in the UCP1 gene region of vervets with loci under selection noted, Figure 2 from Gagnon et al. (2022)" align="right" style="margin-left: 15px; margin-top: 15px; margin-bottom: 15px; width: 400px;"> 
+
+-   ENHANCER: \~2 to 5 kb upstream from the TSS
+-   PROMOTOR: \~CAE7:8752704-87503754
+-   TSS: CAE7:87502665
+-   EXON1: CAE7:87502451-87502329 (not including 3' UTR)
+-   EXON2: CAE7:87501718-87501520
+-   EXON3: CAE7:87496233-87496033
+-   EXON4: CAE7:87495927-87495826
+-   EXON5: CAE7:87495081-87494901
+-   EXON6: CAE7:87492718-87492611 (not including 5' UTR)
+
+These will come in handy later in the pipeline, when we're trying to decide if any of the regions you've identified as being under selection are likely to have any functional relevance. Eventually, you'll be able to incorporate them into a gene diagram, like in Figure 2 of Gagnon et al. 2022 (which also includes LD data you'll generate, below).
+
+In this figure, the introns are yellow, the exons blue, the UTRs orange, and known regulatory regions are pink. It's helpful to see where loci of interest fall in relation to these regions to better understand what their function might be. For example, variants at loci 87506414 and 87505287 clearly fall in or near upstream regulatory regions, which means they might actually have a functional effect on gene expression of *UCP1*. For more detail, see the figure legend in Gagnon et al. (2022).
+
+<div style="clear: both;"></div>
+
+#### Isolating a gene of *your* choice
+
+To isolate a gene of choice from the whole genome savanna monkey data, you can use *tabix* (found in the non-***R*** program *htslib*) in tandem with the data archived in *Ensembl*. The easiest way to download *htslib* and many other bioinformatics programs is via [homebrew](https://brew.sh/). We'll demonstrate here using the code we used to generate our *UCP1* VCF file, `gagnon22vcf`.
+
+Our resource of choice for vervet genomic data has been the [*Ensembl Genome Browser*](https://mart.ensembl.org/Chlorocebus_sabaeus/Info/Index).  *Emsembl* recently updated their servers and webpage in a way that makes this a much less useful resource; thankfully, the old version of *Ensembl* is still available and will be linked here. 
+
+Always remember to double check the *version* of the reference genome you're using for coordinates. Here, we use the ChlSab1.1 reference genome, in which  the *UCP1* gene region is on chromosome 7, with the following positions: **7:87,492,195-87,502,665**. For the analyses in Gagnon *et al*. (2022), we added 10k base pairs to each end of the gene in order to capture any up or downstream cis-regulatory regions.
+
+In the code below, we first isolate the *UCP1* gene from the whole genome data. Then, we subset the data to include just the three southern expansion populations. In our analyses, we also isolate the data separately for analyses of specific taxa or subpopulations, but these will not be explicitly included in the code below (as they replicate the code presented with no changes other than population name). Finally, we get a list of variants from our isolated region that we can use for all downstream analyses.
+
+We use *tabix* to first separate out the gene region from the whole genome VCF, along with potential regulatory regions 10kb up and downstream of the gene. Note, here, that in the vervet dataset chromosome name is not simply a number, but has the prefix 'CAE' appended (i.e., for chromosome 7, instead of '7' it's 'CAE7'):
+
+Here is the code to download the VCF file from the EVA online repository. Beware: this file is large (a little over 396 MB):
+```{bash download-vcf, eval = F, echo = T, class.source="sccCode"}
+wget https://ftp.ebi.ac.uk/pub/databases/eva/PRJEB22988/Svardal_et_al_2017_vervet_monkey_SNPs_imputed_phased.vcf.gz
+```
+
+Next, we have to index the VCF file (this will create a file called `Svardal_et_al_2017_vervet_monkey_SNPs_imputed_phased.vcf.gz.tbi`). This is comparatively easy (you can also download the index provided by EVA):
+```{bash index-vcf, eval = F, echo = T, class.source="sccCode"}
+tabix -p vcf Svardal_et_al_2017_vervet_monkey_SNPs_imputed_phased.vcf.gz
+```
+
+Finally, this code cuts from the original VCF file only the positions you define, and saves them into a new, smaller VCF file called `vervUCP1.full.vcf`:
+```{bash vcf-positions, eval = F, echo = T, class.source="sccCode"}
+tabix -h Svardal_et_al_2017_vervet_monkey_SNPs_imputed_phased.vcf.gz CAE7:87482195-87512665 > vervUCP1.full.vcf
+```
+
+**NOTE**: If your vcf file has a `.gz` at the end, it means that it's a compressed, or *gunzipped*, VCF file. Compressing a VCF file can save a lot of memory. To learn more about this format, how to work with it, and how to zip and unzip, see [here](https://www.geeksforgeeks.org/gunzip-command-in-linux-with-examples/). This tutorial primarily works with non-zipped VCFs, but if your gene region is large, you may want to work with the gunzipped version.
+
+Let's take a look and make sure everything downloaded ok, using the `less` command:
+```{bash view-full-vcf,eval=F,echo=T, class.source="sccCode"}
+less vervUCP1.full.vcf
+```
+
+If your file is gunzipped, here's how you use the `less` command:
+```{bash view-gz-vcf,eval=F,echo=T, class.source="sccCode"}
+gunzip -c vervUCP1.full.vcf.gz | less
+```
+
+Remember: to exit the `less` view of a file in Terminal, simply press the `q` key (for "quit").
+
+Let's also take a quick look at how many variant calls we have in this gene region:
+```{bash variant-call-count-vcf, eval = F, echo = T, class.source="sccCode"}
+wc -l vervUCP1.full.vcf
+grep -c "^##" vervUCP1.full.vcf
+```
+
+If running this code to replicate our analyses from the manuscript on *UCP1* should see 865 lines in the VCF file (in response to the first command), only 38 of which are metadata headlines (in response to the second command). That means there are 826 lines representing individual variant calls in the *UCP1* gene region, for 163 individual vervets in the full dataset. Humans have about 208 variants in the gene alone, so we've got a lot of variation to work with.
+
+Now, if you wanted to, for example, run this analytical pipeline on another gene, you'd simply note the positions on *Ensembl* (again adding some additional flanking regions to capture cis-regulatory variation), and enter them in the appropriate line of code! 
