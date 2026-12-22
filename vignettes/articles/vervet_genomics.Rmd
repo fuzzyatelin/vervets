@@ -49,6 +49,7 @@ library(ggplot2)
 library(vervets)
 library(adegenet)
 library(pegas)
+library(VariantAnnotation)
 theme_set(theme_minimal())
 ```
 
@@ -96,7 +97,7 @@ vervsource |>
   dplyr::select(animal_id,wgs_coverage,svardal17_sra_bioproject,svardal17_sra_sampleid,svardal17_srr_accession)
 ```
 
-You can then choose a single sequence to download and work with, like for vervet `VSAA2010`:
+Once you've loaded all requirements for **`SRAdb`**, you can then choose a single sequence to download and work with, like for vervet `VSAA2010`:
 ```{r, eval = FALSE}
 vsaa2010run<-
   vervsource |>
@@ -142,9 +143,9 @@ A population panel, `svardal17pop`, is included in this package, which can be pa
 <details>
   <summary>Details</summary>
 
-We also include in the **`vervets`** package a published VCF dataset representing population resequencing data in the *UCP1* gene region for 73 savanna monkeys representing the southern expansion of the genus into colder southern Africa, published by [Gagnon *et al.*, 2022](https://royalsocietypublishing.org/doi/10.1098/rspb.2022.1254). This dataset, called `Gagnon22vcf`, along with an associated vervet population panel file, called `Gagnon22pop` (to link sex and population assignments to the VCF data) can be used for teaching, to replicate the analyses from Gagnon *et al*. (2022), and to develop your own study of a gene region of your choice within the savanna monkey genomic data.
+We also include in the **`vervets`** package a published VCF dataset representing population resequencing data in the *UCP1* gene region for 73 savanna monkeys representing the southern expansion of the genus into colder southern Africa, published by [Gagnon *et al.*, 2022](https://royalsocietypublishing.org/doi/10.1098/rspb.2022.1254). This dataset, called `Gagnon22vcf`, along with an associated vervet population panel file, called `Gagnon22pop` (to link sex and population assignments to the VCF data) can be used for teaching, to replicate the analyses from Gagnon *et al*. (2022), and potentially to develop your own study of a gene region of your choice within the savanna monkey genomic data (as done by [Dippel *et al*. (2026)](https://doi.org/10.3390/genes17121492) with the gene region around heat shock protein gene *HSPA1L.*).
 
-This tutorial was developed both by [Christian M. Gagnon](https://www.christianmgagnon.com) (as part of his dissertation), and [Christopher A. Schmitt](https://www.evopropinquitous.net) (his advisor) at Boston University, and published in an earlier and more comprehensive form on [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z) and [Zenodo](https://zenodo.org/records/6672756). Some modifications have been made thanks to updates made by [Jimmy Erkens](https://www.bu.edu/anthrop/profile/jimmy-erkens/) at Boston University.
+This pipeline was developed both by [Christian M. Gagnon](https://www.christianmgagnon.com) (as part of his dissertation), and [Christopher A. Schmitt](https://www.evopropinquitous.net) (his advisor) at Boston University, and is published in an earlier and more comprehensive form on [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z) and [Zenodo](https://zenodo.org/records/6672756). Some modifications have been made thanks to updates made by Christopher A. Schmitt and his Ph.D. student [Jimmy Erkens](https://www.bu.edu/anthrop/profile/jimmy-erkens/) at Boston University.
 
 There are also many sections of code below that rely on [UNIX/LINUX](http://www.ee.surrey.ac.uk/Teaching/Unix/), and a very small section that relies on [python](https://www.python.org/). These blocks of code must be run in a bash/Terminal interface, *not* in ***R***.
 
@@ -212,6 +213,9 @@ In this figure, the introns are yellow, the exons blue, the UTRs orange, and kno
 
 #### Hardy-Weinburg Equilibrium (HWE)
 
+<details>
+  <summary>Details</summary>
+
 Let's look at variation in the whole *UCP1* gene region for the southern expansion of vervets, starting with Hardy-Weinberg Equilibrium. This is a quick and easy way of understanding whether or not a particular locus has been subject to any number of population-based processes that might alter allele frequency.
 
 Note that a test like this isn't enough to say selection might be happening, but it can be a valuable first step (read more about HWE, check out [this paper](https://link.springer.com/article/10.1007/s11515-010-0580-x)).
@@ -223,6 +227,9 @@ gagnon22.genind<-vcfR::vcfR2genind(gagnon22vcf,sep = "[|/]")
 
 Then, we assess and filter to show just those loci in the *UCP1* region that, in the southern expansion, fall outside of Hardy-Weinburg equilibrium:
 ```{r}
+library(adegenet)
+library(pegas)
+
 HWE<- pegas::hw.test(gagnon22.genind,B = 1000)
 HWE |> as_tibble(rownames = "snp") |> filter(Pr.exact <= 0.05) |> print(n = 89)
 ```
@@ -231,7 +238,14 @@ As you can see, we have significant deviations from HWE for 89 variants in the s
 
 Remember that this sample represents multiple populations separated by thousands of kilometers and rather extensive mating barriers, before jumping to conclusions! As Gagnon *et al*. (2022) did, to come to reasonable conclusions you should rerun the test on datasets subsetted to local populations.
 
-# Linkage Disequilibrium (LD)
+</details>
+
+<br>
+
+#### Linkage Disequilibrium (LD)
+
+<details>
+  <summary>Details</summary>
 
 Linkage Disequilibrium (LD) is the non-random association of alleles at different loci across the genome. Linked alleles will travel with each other during crossover (recombination) events during meiosis more frequently than expected by chance, and if we know that LD is high between two alleles present in a population we can use the frequency of one allele to predict the frequency of the other. You can learn more about LD and how it's used in [this paper](https://www.nature.com/articles/nrg2361).
 
@@ -240,17 +254,11 @@ We will be using one particular statistic to measure LD in our southern expansio
 The r<sup>2</sup> statistic takes into account the frequency of the allele *in the population* when calculating LD. If an allele at one SNP is linked to another, but the linked allele is the minor allele (less common than the other), the r<sup>2</sup> value will be lower. This does not make the SNPs any less linked, but rather takes into account the (lower) allele frequency in the population.
 
 To calculate and visualize LD, we first need a list of all positions in our VCF file:
-```{bash vcf-positions-lists, eval = F, echo = T, class.source="sccCode"}
-grep -v "^##" pygUCP1.vcf | cut -f1-3 > pygUCP1_loci.txt #Get list of variant sites for LD in pygerythrus
-grep -v "^##" seUCP1.vcf | cut -f1-3 > seUCP1_loci.txt #Get list of variant sites for LD in SE
-```
-
 ```{r}
 pos<-
   gagnon22vcf |>
   vcfR::vcfR2tidy() |>
-  purrr::pluck("fix","POS",)
-pos
+  purrr::pluck("fix","POS")
 ```
 
 Next, you'll need to download some specialty packages for *R* (if you don't have them already):
@@ -267,254 +275,51 @@ BiocManager::install("GenomicFeatures")
 BiocManager::install("gpart")
 ```
 
-Let's convert our list of positions into vectors of position numbers in *R*:
-```{r vcf-positions-as-vectors}
-positions_pygUCP1<-read.table("pygUCP1_loci.txt")
-positions_pygUCP1<-positions_pygUCP1$V2
-positions_seUCP1<-read.table("seUCP1_loci.txt")
-positions_seUCP1<-positions_seUCP1$V2
-```
-
-## LD in *pygerythrus*
-
-Now, let's convert our South African *pygerythrus* VCF file into a SNP matrix:
-```{r pyg-vcf-to-snpmatrix,warning=F,message=F}
-library(tidyverse)
-library(snpStats)
-library(VariantAnnotation)
-library(LDheatmap)
-
-pygUCP1vcf<-readVcf("pygUCP1.vcf")
-pygUCP1matrix<-genotypeToSnpMatrix(pygUCP1vcf)
-pygUCP1vcf
-```
-
-Ok, now we can get an LD matrix and heatmap for our loci, which will tell us which SNPs are in LD with each other. Those SNPs with LD closer to 1, with a redder color at their intersection in our heatmap, have high LD; those with LD closer to 0, with yellower color, have low LD. We want to know this because SNPs in high LD with each other (\>85%) are essentially segregating together, and so two SNPs in high LD will always have matched alleles in our population. What this means, is that we DO NOT want to analyze two loci separately that are in high LD, because we would get the exact same result for each SNP in high LD with each other.
-
-Let's take a look at that LD matrix (your `depth` will be the number of variants available minus 1, in this case `825`):
-
-```{r basic-ld-pyg,warning=F}
-pygUCP1_LD<-ld(pygUCP1matrix$genotypes,depth=825,stats="R.squared")
-head(pygUCP1_LD)
-```
-
-We can visualize the matrix with a heatmap using this code. Because it often shows greater visual differentiation, we'll demonstrate using r<sup>2</sup>:
-```{r basic-ldheatmap-pyg}
-cols=colorRampPalette(c("yellow","red"))(10)
-image(pygUCP1_LD,lwd=0,cuts=9,col.regions=cols,colorkey=TRUE)
-```
-
-Can you see any large chunks of high LD across the heatmap area (big blocks of red)? These are called *linkage blocks*, and can potentially be indicators of selection on that region of the gene. In *UCP1* we can see a rather large linkage block from roughly positions 400-600 (in sequential order).
-
-To get a more specific heatmap that incorporates genetic distance into the map itself, you can align your SNPs to the vervet reference and incorporate those distances into the heatmap:
-```{r greyscale-ldheatmap-pyg,warning=F,message=F}
-library(GenomicFeatures)
-library(RMariaDB)
-
-txdb <- makeTxDbFromEnsembl(organism="Chlorocebus sabaeus", server="useastdb.ensembl.org") #Create txdb for chlSab2
-vcfbig <- readVcf("pygUCP1.vcf", "txdb") #align data with vervet reference genome
-ALLmatrix <- genotypeToSnpMatrix(vcfbig)
-ALLmatrix
-
-allheatmapr <- LDheatmap(ALLmatrix$genotypes,
-                           genetic.distances=positions_pygUCP1,
-                           distances="physical",
-                           LDmeasure="r",
-                           title="Pairwise LD with R^2",
-                           add.map=TRUE, add.key=TRUE,
-                           geneMapLocation=0.15,
-                           SNP.name=c("CAE7:87483454_G/A","CAE7:87483771_A/G","CAE7:87483956_C/T","CAE7:87492384_T/C",
-                              "CAE7:87492801_G/C","CAE7:87492842_A/G","CAE7:87493023_G/A","CAE7:87496971_A/G",
-                              "CAE7:87497024_A/C","CAE7:87497539_A/G","CAE7:87497809_C/G","CAE7:87497815_G/T",
-                              "CAE7:87500651_G/A"),
-                           color=NULL, newpage=TRUE,
-                           name="ldheatmap")
-
-#You can also see the LD matrix using the code here (without the hash in front):
-#View(allheatmapr$LDmatrix)
-```
-
-In this case, we can see that none of the SNPs we chose to visualize in this figure fall within the LD block we identified at positions 400-600.
-
-There's an easier way to characterize and visualize these linkage blocks, using the {gpart} package. Let's work with this now, again using r<sup>2</sup>:
-```{r gpart-r2ld-pyg,warning=F,message=F}
-library(gpart)
-pyg_ucp1_res1 = BigLD(genofile = "pygUCP1.vcf",LD="r2")
-pyg_ucp1_res1
-```
-
-Here, we can see that the *BigLD* algorithm has divided the *pygerythrus* genomic region into 5 distinct linkage blocks, giving us both starting and ending positions for each.
-
-Now, let's visualize these linkage blocks produced by {gpart}. This code will create a helpful LD heatmap figure in your working directory called `heatmap_pyg_ucp1_r2.png`. Note that even though we're required to mark this as being part of a human assembly (GRCh38) for the function to work, since the chromosome number is unrecognized it will simply give us a generic, non-assembly mapped LD heatmap, which works for our purposes. Let's take a look:
-```{r gpart-r2ldheatmap-pyg,message=F,warning=F}
-nowcex=0.5
-LDblockHeatmap(genofile = "pygUCP1.vcf", chrN = "CAE7", geneDB = "ensembl", geneid = "hgnc_symbol", assembly = "GRCh38", blocktype="bigld", LD="r2", type="png", filename = "heatmap_pyg_ucp1_r2", CLQmode = "density", res = 600)
-```
-
-![](heatmap_pyg_ucp1_r2.png)
-
-Once we have our SNPs of interest, we can create a manageable LD matrix by naming our SNPs directly. Here's a reduced LD matrix doing just that with our *pygerythrus* SNPs of interest for *UCP1*:
-```{r pyg-r2ldmatrix}
-#for R squared LD heatmap: 
-R2LD<-as.data.frame(allheatmapr$LDmatrix)
-snp<-rownames(R2LD)
-
-R2LD<-
-  R2LD %>%
-  mutate(snp = snp) %>%
-  dplyr::select(snp,"CAE7:87483454_G/A","CAE7:87483771_A/G","CAE7:87483956_C/T","CAE7:87492384_T/C","CAE7:87492801_G/C","CAE7:87492842_A/G","CAE7:87493023_G/A","CAE7:87496971_A/G","CAE7:87497024_A/C","CAE7:87497539_A/G","CAE7:87497809_C/G","CAE7:87497815_G/T","CAE7:87500651_G/A") %>%
-  filter(snp == "CAE7:87483454_G/A" |
-         snp == "CAE7:87483771_A/G" |
-         snp == "CAE7:87483956_C/T" |
-         snp == "CAE7:87492384_T/C" |
-         snp == "CAE7:87492801_G/C" |
-         snp == "CAE7:87492842_A/G" |
-         snp == "CAE7:87493023_G/A" |
-         snp == "CAE7:87496971_A/G" |
-         snp == "CAE7:87497024_A/C" |
-         snp == "CAE7:87497539_A/G" |
-         snp == "CAE7:87497809_C/G" |
-         snp == "CAE7:87497815_G/T" |
-         snp == "CAE7:87500651_G/A")
-R2LD
-```
-
-The LD figures are showing us a few linkage blocks in South African *pygerythrus*, including most of the upstream sequence (including the promotor region) and, it looks like, most of the first few exons (and the {gpart} output gives us the positions that delineate these blocks). There are also some smaller linkage blocks further downstream. Looking at the final table, here, we can also see which SNPs of interest (insofar as we've defined them in this example) are in high or low LD with each other. This is particularly helpful, because if two SNPs are in high LD (like, say, 7:87483454 and 7:87483771, which have a D' of 1), we can essentially treat them as if they are the same SNP in all of our analyses. In this case, we would just choose one to focus on, and drop the other.
-
 ## LD in Southern Expansion
 
 Now, let's convert our southern expansion VCF file into a SNP matrix:
 ```{r se-vcf-to-snpmatrix,warning=F,message=F}
-library(snpStats)
-library(VariantAnnotation)
 library(LDheatmap)
+library(snpStats)
 
-seUCP1vcf<-readVcf("seUCP1.vcf")
-seUCP1matrix<-genotypeToSnpMatrix(seUCP1vcf)
-seUCP1vcf
+seUCP1matrix<-vcfR2SnpMatrix(gagnon22vcf)
+colnames(seUCP1matrix$data)<-pos
 ```
 
-Ok, now we can get an LD matrix and heatmap for our loci, which will tell us which SNPs are in LD with each other. Again, those SNPs with LD closer to 1, with a redder color at their intersection in our heatmap, have high LD; those with LD closer to 0, with yellower color, have low LD.
+Ok, with that in place we can create an LD matrix and heatmap for our loci, which will show us which SNPs are in LD with each other. Again, those SNPs with LD closer to 1 (with a redder color at their intersection in our heatmap) have high LD; those with LD closer to 0 (with yellower color) have low LD.
 
-Let's take a look at that r<sub>2</sub> LD matrix:
+Here we can create a simple LD matrix:
 ```{r basic-ld-se}
-seUCP1_LD<-ld(seUCP1matrix$genotypes,depth=825,stats="R.squared") #depth may need to be changed to the number of SNPs (minus 1) for your gene of interest
-#head(seUCP1_LD)
+#depth should be set to the number of SNPs *minus 1* in your matrix
+
+seUCP1_LD<-ld(seUCP1matrix$data,depth=825,stats="R.squared") 
+rownames(seUCP1_LD) <- pos
+colnames(seUCP1_LD) <- pos
 ```
 
-We can visualize the matrix with a heatmap using this code:
-```{r basic-ldheatmap-se}
-cols=colorRampPalette(c("yellow","red"))(10)
-image(seUCP1_LD,lwd=0,cuts=9,col.regions=cols,colorkey=TRUE)
-```
-
-This should look pretty much the same as the figure above, although if you're using D' you'll see a lot more red (since that statistic no longer takes allele frequency into account).
-
-Let's incorporate genetic distance into the map and specify the location of specific SNPs (in this case, I've included the names of the SNPs out of HWE in South African *Ch. pygerythrus*, just to demonstrate):
+And here we visualize the matrix with a heatmap, and to make it easier to compare to Figure 2 from Gagnon *et al*. (2022) (above), we'll label the positions of the significant SNPs from that paper:
 ```{r greyscale-ldheatmap-se,warning=F,message=F}
-library(GenomicFeatures)
-library(RMariaDB)
+my_palette <- colorRampPalette(c("dodgerblue","lightblue", "white"))(n = 100)
 
-txdb <- makeTxDbFromEnsembl(organism="Chlorocebus sabaeus", server="useastdb.ensembl.org") #Create txdb for chlSab2
-vcfbig <- readVcf("seUCP1.vcf", "txdb") #align data with vervet reference genome
-ALLmatrix <- genotypeToSnpMatrix(vcfbig)
-ALLmatrix
+gagnon22_snps<-c(87493023,87493613,87494157,87499382,87505287,87506414,87507536,87508112,87509248)
 
-allheatmapr <- LDheatmap(ALLmatrix$genotypes,
-                           genetic.distances=positions_seUCP1,
-                           distances="physical",
-                           LDmeasure="r",
-                           title="Pairwise LD with r2'",
-                           add.map=TRUE, add.key=TRUE,
-                           geneMapLocation=0.15,
-                           SNP.name=c("CAE7:87483454_G/A","CAE7:87483771_A/G","CAE7:87483956_C/T","CAE7:87492384_T/C",
-                              "CAE7:87492801_G/C","CAE7:87492842_A/G","CAE7:87493023_G/A","CAE7:87496971_A/G",
-                              "CAE7:87497024_A/C","CAE7:87497539_A/G","CAE7:87497809_C/G","CAE7:87497815_G/T",
-                              "CAE7:87500651_G/A"),
-                           color=NULL, newpage=TRUE,
+seUCP1_heatmap <- LDheatmap(seUCP1matrix$data,
+                           genetic.distances = seUCP1matrix$genetic.distances,
+                           distances = "physical",
+                           LDmeasure = "r",
+                           title = "LD (r2) in vervet UCP1",
+                           add.map = TRUE, add.key = TRUE,
+                           geneMapLocation = 0.15,
+                           color = my_palette, newpage = TRUE,
+                           SNP.name = gagnon22_snps,
                            name="ldheatmap")
-
-#You can also see the LD matrix using the code here (without the hash in front):
-#View(allheatmapr$LDmatrix)
 ```
 
-Again, there's an easier way to characterize and visualize these linkage blocks, using the {gpart} package:
-```{r gpart-r2ld-se,warning=F,message=F}
-library(gpart)
-se_ucp1_res1 = BigLD(genofile = "seUCP1.vcf",LD="r2")
-se_ucp1_res1
-```
+With this information, you can potentially rule out SNPs with high LD for downstream analysis. But we'll get to that eventually... there are a few more analyses to do to identify more potentially interesting SNPs.
 
-Here, we can see that the *BigLD* algorithm has divided the southern expansion *UCP1* genomic region into 19 distinct linkage blocks, giving us both starting and ending positions for each; much more than what we saw in the *pygerythrus* sample alone.
+</details>
 
-Now, let's visualize these linkage blocks produced by {gpart}. This code will create a helpful LD heatmap figure file in your working directory called `heatmap_se_ucp1_r2.png`:
-```{r gpart-r2ldheatmap-se,message=F,warning=F}
-nowcex=0.5
-LDblockHeatmap(genofile = "seUCP1.vcf", chrN = "CAE7", geneDB = "ensembl", geneid = "hgnc_symbol", assembly = "GRCh38", blocktype="bigld", LD="r2", type="png", filename = "heatmap_se_ucp1_r2", CLQmode = "density", res = 600)
-```
-
-![](heatmap_se_ucp1_r2.png)
-
-You may notice that the heatblocks for the southern expansion cling much more tightly to the visual blocks of high LD in the figure. This may be because we've got a better sample size for the southern expansion.
-
-Now, here's the reduced LD matrix that simplifies this with our *pygerythrus* SNPs of interest for *UCP1*:
-```{r se-r2ldmatrix}
-#for R squared LD heatmap: 
-R2LD<-as.data.frame(allheatmapr$LDmatrix)
-snp<-rownames(R2LD)
-
-R2LD<-
-  R2LD %>%
-  mutate(snp = snp) %>%
-  dplyr::select(snp,"CAE7:87483454_G/A","CAE7:87483771_A/G","CAE7:87483956_C/T","CAE7:87492384_T/C","CAE7:87492801_G/C","CAE7:87492842_A/G","CAE7:87493023_G/A","CAE7:87496971_A/G","CAE7:87497024_A/C","CAE7:87497539_A/G","CAE7:87497809_C/G","CAE7:87497815_G/T","CAE7:87500651_G/A") %>%
-  filter(snp == "CAE7:87483454_G/A" |
-         snp == "CAE7:87483771_A/G" |
-         snp == "CAE7:87483956_C/T" |
-         snp == "CAE7:87492384_T/C" |
-         snp == "CAE7:87492801_G/C" |
-         snp == "CAE7:87492842_A/G" |
-         snp == "CAE7:87493023_G/A" |
-         snp == "CAE7:87496971_A/G" |
-         snp == "CAE7:87497024_A/C" |
-         snp == "CAE7:87497539_A/G" |
-         snp == "CAE7:87497809_C/G" |
-         snp == "CAE7:87497815_G/T" |
-         snp == "CAE7:87500651_G/A")
-R2LD
-```
-
-Finally, let's make a handy LD heatmap visualization just from our SNPs of interest:
-```{r se-r2ldmatrix-fig,fig.show="hide",warning=F,message=F}
-#First, we need to convert our LD table into a matrix:
-R2LDc<-dplyr::select(R2LD,-snp)
-mR2LD<-as.matrix(R2LDc)
-seUCP1_dist<-c(87483454,87483771,87483956,87492384, 87492801,87492842,87493023,87496971,87497024,87497539,87497809,87497815,87500651)
-
-png("seUCP1_heatmap_r2.png")
-seUCP1_heatmap1 <- LDheatmap(gdat=mR2LD,
-                           LDmeasure="r",
-                           genetic.distances=seUCP1_dist,
-                           distances="physical",
-                           title="UCP1 pairwise LD with r2'\nin southern expansion",
-                           add.map=TRUE, add.key=TRUE,
-                           SNP.name=c("CAE7:87483454_G/A","CAE7:87483771_A/G","CAE7:87483956_C/T","CAE7:87492384_T/C",
-                              "CAE7:87492801_G/C","CAE7:87492842_A/G","CAE7:87493023_G/A","CAE7:87496971_A/G",
-                              "CAE7:87497024_A/C","CAE7:87497539_A/G","CAE7:87497809_C/G","CAE7:87497815_G/T",
-                              "CAE7:87500651_G/A"),
-                           color=NULL, newpage=TRUE,flip=TRUE,text=TRUE,
-                           name="ldheatmap")
-
-seUCP1_heatmap<-grid.edit(gPath("ldheatmap", "heatMap", "heatmap"), gp = gpar(col = "white", lwd = 2))
-seUCP1_heatmap<-grid.edit(gPath("heatmaptext"), gp = gpar(col = "black",fontface="bold",cex=0.75),rot=45,vjust=c("center"),hjust=unit(1.3,"snpc"))
-seUCP1_heatmap<-grid.edit("symbols", pch=18, gp=gpar(col="dodgerblue",cex=1))
-seUCP1_heatmap<-grid.edit("SNPnames", gp=gpar(col="dodgerblue",cex=0.8))
-seUCP1_heatmap<-grid.draw(seUCP1_heatmap)
-dev.off()
-```
-
-![](seUCP1_heatmap_r2.png)
-
-With this information, we can potentially rule out a few of our SNPs for downstream analysis. But we'll get to that eventually... there are a few more analyses we need to do to identify more potentially interesting SNPs before taking that step.
+<br>
 
 # Population Structure
 
