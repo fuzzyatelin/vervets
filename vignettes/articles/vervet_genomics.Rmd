@@ -47,6 +47,8 @@ library(dplyr)
 library(vcfR)
 library(ggplot2)
 library(vervets)
+library(adegenet)
+library(pegas)
 theme_set(theme_minimal())
 ```
 
@@ -137,6 +139,9 @@ A population panel, `svardal17pop`, is included in this package, which can be pa
 
 ### `Gagnon22vcf`/`Gagnon22pop`
 
+<details>
+  <summary>Details</summary>
+
 We also include in the **`vervets`** package a published VCF dataset representing population resequencing data in the *UCP1* gene region for 73 savanna monkeys representing the southern expansion of the genus into colder southern Africa, published by [Gagnon *et al.*, 2022](https://royalsocietypublishing.org/doi/10.1098/rspb.2022.1254). This dataset, called `Gagnon22vcf`, along with an associated vervet population panel file, called `Gagnon22pop` (to link sex and population assignments to the VCF data) can be used for teaching, to replicate the analyses from Gagnon *et al*. (2022), and to develop your own study of a gene region of your choice within the savanna monkey genomic data.
 
 This tutorial was developed both by [Christian M. Gagnon](https://www.christianmgagnon.com) (as part of his dissertation), and [Christopher A. Schmitt](https://www.evopropinquitous.net) (his advisor) at Boston University, and published in an earlier and more comprehensive form on [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z) and [Zenodo](https://zenodo.org/records/6672756). Some modifications have been made thanks to updates made by [Jimmy Erkens](https://www.bu.edu/anthrop/profile/jimmy-erkens/) at Boston University.
@@ -153,7 +158,10 @@ Black code chunks like this are either UNIX or python code, and are meant to be 
 Grey code chunks like this are meant to be executed in *R/Rstudio*
 ```
 
-#### *UCP1*
+#### *UCP1* in vervet monkeys
+
+<details>
+  <summary>Details</summary>
 
 This tutorial focuses on the analysis of *UCP1*, or mitochondrial Uncoupling Protein 1, using the [Schmitt Lab](htts://www.evopropinquitous.net) (a member of the Boston University [Sensory Morophology and Anthropological Genomics Lab (SMAGL)](https://www.bu.edu/anthrop/research/laboratories/sensory-morphology-and-genomic-anthropology-lab-smgal/)) bioinformatics pipeline.
 
@@ -169,7 +177,14 @@ We hypothesize that there will be strong differentiation between populations sam
 
 At the most basic level, to translate this tutorial into an analysis of your gene of choice, you can simply find/replace your gene name in the place of *UCP1*, and change the positions (chromosome and base pair numbers identifying its location in the vervet genome) in the original VCF subsetting code. Areas of the code that require further change should be obvious and are also noted in the tutorial.
 
+</details>
+
+<br>
+
 #### Functional Regions of *UCP1*
+
+<details>
+  <summary>Details</summary>
 
 Now, for a little more information on this genomic region, we can look to *Ensembl*. We can get the positions of the exonic regions from the vervet reference genome on *Ensembl* by clicking on the *6 exons* hyperlink in the *About this transcript* subsection of the *Transcript UCP1-201* tab; they're in red on the sequence output, and positions are listed if you look at the transcript table. For your own gene, you may need to do some of your own research to find the positions of the TSS (Transcription Start Site), enhancers, and promotor regions. *UCP1*'s functional regions include the following positions.
 
@@ -191,7 +206,770 @@ In this figure, the introns are yellow, the exons blue, the UTRs orange, and kno
 
 <div style="clear: both;"></div>
 
+</details>
+
+<br>
+
+#### Hardy-Weinburg Equilibrium (HWE)
+
+Let's look at variation in the whole *UCP1* gene region for the southern expansion of vervets, starting with Hardy-Weinberg Equilibrium. This is a quick and easy way of understanding whether or not a particular locus has been subject to any number of population-based processes that might alter allele frequency.
+
+Note that a test like this isn't enough to say selection might be happening, but it can be a valuable first step (read more about HWE, check out [this paper](https://link.springer.com/article/10.1007/s11515-010-0580-x)).
+
+First, we convert `gagnon22vcf` to GENIND format, so we can use it the **`adegenet`** package:
+```{r}
+gagnon22.genind<-vcfR::vcfR2genind(gagnon22vcf,sep = "[|/]")
+```
+
+Then, we assess and filter to show just those loci in the *UCP1* region that, in the southern expansion, fall outside of Hardy-Weinburg equilibrium:
+```{r}
+HWE<- pegas::hw.test(gagnon22.genind,B = 1000)
+HWE |> as_tibble(rownames = "snp") |> filter(Pr.exact <= 0.05) |> print(n = 89)
+```
+
+As you can see, we have significant deviations from HWE for 89 variants in the southern expansion sample (which you can see noted by [Gagnon *et al*. (2022)](https://doi.org/10.1098/rspb.2022.1254).
+
+Remember that this sample represents multiple populations separated by thousands of kilometers and rather extensive mating barriers, before jumping to conclusions! As Gagnon *et al*. (2022) did, to come to reasonable conclusions you should rerun the test on datasets subsetted to local populations.
+
+# Linkage Disequilibrium (LD)
+
+Linkage Disequilibrium (LD) is the non-random association of alleles at different loci across the genome. Linked alleles will travel with each other during crossover (recombination) events during meiosis more frequently than expected by chance, and if we know that LD is high between two alleles present in a population we can use the frequency of one allele to predict the frequency of the other. You can learn more about LD and how it's used in [this paper](https://www.nature.com/articles/nrg2361).
+
+We will be using one particular statistic to measure LD in our southern expansion populations: r<sup>2</sup> (pronounced 'r-squared').
+
+The r<sup>2</sup> statistic takes into account the frequency of the allele *in the population* when calculating LD. If an allele at one SNP is linked to another, but the linked allele is the minor allele (less common than the other), the r<sup>2</sup> value will be lower. This does not make the SNPs any less linked, but rather takes into account the (lower) allele frequency in the population.
+
+To calculate and visualize LD, we first need a list of all positions in our VCF file:
+```{bash vcf-positions-lists, eval = F, echo = T, class.source="sccCode"}
+grep -v "^##" pygUCP1.vcf | cut -f1-3 > pygUCP1_loci.txt #Get list of variant sites for LD in pygerythrus
+grep -v "^##" seUCP1.vcf | cut -f1-3 > seUCP1_loci.txt #Get list of variant sites for LD in SE
+```
+
+```{r}
+pos<-
+  gagnon22vcf |>
+  vcfR::vcfR2tidy() |>
+  purrr::pluck("fix","POS",)
+pos
+```
+
+Next, you'll need to download some specialty packages for *R* (if you don't have them already):
+```{r ld-package-installs,eval=F,echo=T}
+install.packages("RMariaDB")
+install.packages("BiocManager")
+install.packages("devtools")
+library(devtools)
+library(BiocManager)
+devtools::install_github("SFUStatgen/LDheatmap")
+BiocManager::install("snpStats")
+BiocManager::install("VariantAnnotation")
+BiocManager::install("GenomicFeatures")
+BiocManager::install("gpart")
+```
+
+Let's convert our list of positions into vectors of position numbers in *R*:
+```{r vcf-positions-as-vectors}
+positions_pygUCP1<-read.table("pygUCP1_loci.txt")
+positions_pygUCP1<-positions_pygUCP1$V2
+positions_seUCP1<-read.table("seUCP1_loci.txt")
+positions_seUCP1<-positions_seUCP1$V2
+```
+
+## LD in *pygerythrus*
+
+Now, let's convert our South African *pygerythrus* VCF file into a SNP matrix:
+```{r pyg-vcf-to-snpmatrix,warning=F,message=F}
+library(tidyverse)
+library(snpStats)
+library(VariantAnnotation)
+library(LDheatmap)
+
+pygUCP1vcf<-readVcf("pygUCP1.vcf")
+pygUCP1matrix<-genotypeToSnpMatrix(pygUCP1vcf)
+pygUCP1vcf
+```
+
+Ok, now we can get an LD matrix and heatmap for our loci, which will tell us which SNPs are in LD with each other. Those SNPs with LD closer to 1, with a redder color at their intersection in our heatmap, have high LD; those with LD closer to 0, with yellower color, have low LD. We want to know this because SNPs in high LD with each other (\>85%) are essentially segregating together, and so two SNPs in high LD will always have matched alleles in our population. What this means, is that we DO NOT want to analyze two loci separately that are in high LD, because we would get the exact same result for each SNP in high LD with each other.
+
+Let's take a look at that LD matrix (your `depth` will be the number of variants available minus 1, in this case `825`):
+
+```{r basic-ld-pyg,warning=F}
+pygUCP1_LD<-ld(pygUCP1matrix$genotypes,depth=825,stats="R.squared")
+head(pygUCP1_LD)
+```
+
+We can visualize the matrix with a heatmap using this code. Because it often shows greater visual differentiation, we'll demonstrate using r<sup>2</sup>:
+```{r basic-ldheatmap-pyg}
+cols=colorRampPalette(c("yellow","red"))(10)
+image(pygUCP1_LD,lwd=0,cuts=9,col.regions=cols,colorkey=TRUE)
+```
+
+Can you see any large chunks of high LD across the heatmap area (big blocks of red)? These are called *linkage blocks*, and can potentially be indicators of selection on that region of the gene. In *UCP1* we can see a rather large linkage block from roughly positions 400-600 (in sequential order).
+
+To get a more specific heatmap that incorporates genetic distance into the map itself, you can align your SNPs to the vervet reference and incorporate those distances into the heatmap:
+```{r greyscale-ldheatmap-pyg,warning=F,message=F}
+library(GenomicFeatures)
+library(RMariaDB)
+
+txdb <- makeTxDbFromEnsembl(organism="Chlorocebus sabaeus", server="useastdb.ensembl.org") #Create txdb for chlSab2
+vcfbig <- readVcf("pygUCP1.vcf", "txdb") #align data with vervet reference genome
+ALLmatrix <- genotypeToSnpMatrix(vcfbig)
+ALLmatrix
+
+allheatmapr <- LDheatmap(ALLmatrix$genotypes,
+                           genetic.distances=positions_pygUCP1,
+                           distances="physical",
+                           LDmeasure="r",
+                           title="Pairwise LD with R^2",
+                           add.map=TRUE, add.key=TRUE,
+                           geneMapLocation=0.15,
+                           SNP.name=c("CAE7:87483454_G/A","CAE7:87483771_A/G","CAE7:87483956_C/T","CAE7:87492384_T/C",
+                              "CAE7:87492801_G/C","CAE7:87492842_A/G","CAE7:87493023_G/A","CAE7:87496971_A/G",
+                              "CAE7:87497024_A/C","CAE7:87497539_A/G","CAE7:87497809_C/G","CAE7:87497815_G/T",
+                              "CAE7:87500651_G/A"),
+                           color=NULL, newpage=TRUE,
+                           name="ldheatmap")
+
+#You can also see the LD matrix using the code here (without the hash in front):
+#View(allheatmapr$LDmatrix)
+```
+
+In this case, we can see that none of the SNPs we chose to visualize in this figure fall within the LD block we identified at positions 400-600.
+
+There's an easier way to characterize and visualize these linkage blocks, using the {gpart} package. Let's work with this now, again using r<sup>2</sup>:
+```{r gpart-r2ld-pyg,warning=F,message=F}
+library(gpart)
+pyg_ucp1_res1 = BigLD(genofile = "pygUCP1.vcf",LD="r2")
+pyg_ucp1_res1
+```
+
+Here, we can see that the *BigLD* algorithm has divided the *pygerythrus* genomic region into 5 distinct linkage blocks, giving us both starting and ending positions for each.
+
+Now, let's visualize these linkage blocks produced by {gpart}. This code will create a helpful LD heatmap figure in your working directory called `heatmap_pyg_ucp1_r2.png`. Note that even though we're required to mark this as being part of a human assembly (GRCh38) for the function to work, since the chromosome number is unrecognized it will simply give us a generic, non-assembly mapped LD heatmap, which works for our purposes. Let's take a look:
+```{r gpart-r2ldheatmap-pyg,message=F,warning=F}
+nowcex=0.5
+LDblockHeatmap(genofile = "pygUCP1.vcf", chrN = "CAE7", geneDB = "ensembl", geneid = "hgnc_symbol", assembly = "GRCh38", blocktype="bigld", LD="r2", type="png", filename = "heatmap_pyg_ucp1_r2", CLQmode = "density", res = 600)
+```
+
+![](heatmap_pyg_ucp1_r2.png)
+
+Once we have our SNPs of interest, we can create a manageable LD matrix by naming our SNPs directly. Here's a reduced LD matrix doing just that with our *pygerythrus* SNPs of interest for *UCP1*:
+```{r pyg-r2ldmatrix}
+#for R squared LD heatmap: 
+R2LD<-as.data.frame(allheatmapr$LDmatrix)
+snp<-rownames(R2LD)
+
+R2LD<-
+  R2LD %>%
+  mutate(snp = snp) %>%
+  dplyr::select(snp,"CAE7:87483454_G/A","CAE7:87483771_A/G","CAE7:87483956_C/T","CAE7:87492384_T/C","CAE7:87492801_G/C","CAE7:87492842_A/G","CAE7:87493023_G/A","CAE7:87496971_A/G","CAE7:87497024_A/C","CAE7:87497539_A/G","CAE7:87497809_C/G","CAE7:87497815_G/T","CAE7:87500651_G/A") %>%
+  filter(snp == "CAE7:87483454_G/A" |
+         snp == "CAE7:87483771_A/G" |
+         snp == "CAE7:87483956_C/T" |
+         snp == "CAE7:87492384_T/C" |
+         snp == "CAE7:87492801_G/C" |
+         snp == "CAE7:87492842_A/G" |
+         snp == "CAE7:87493023_G/A" |
+         snp == "CAE7:87496971_A/G" |
+         snp == "CAE7:87497024_A/C" |
+         snp == "CAE7:87497539_A/G" |
+         snp == "CAE7:87497809_C/G" |
+         snp == "CAE7:87497815_G/T" |
+         snp == "CAE7:87500651_G/A")
+R2LD
+```
+
+The LD figures are showing us a few linkage blocks in South African *pygerythrus*, including most of the upstream sequence (including the promotor region) and, it looks like, most of the first few exons (and the {gpart} output gives us the positions that delineate these blocks). There are also some smaller linkage blocks further downstream. Looking at the final table, here, we can also see which SNPs of interest (insofar as we've defined them in this example) are in high or low LD with each other. This is particularly helpful, because if two SNPs are in high LD (like, say, 7:87483454 and 7:87483771, which have a D' of 1), we can essentially treat them as if they are the same SNP in all of our analyses. In this case, we would just choose one to focus on, and drop the other.
+
+## LD in Southern Expansion
+
+Now, let's convert our southern expansion VCF file into a SNP matrix:
+```{r se-vcf-to-snpmatrix,warning=F,message=F}
+library(snpStats)
+library(VariantAnnotation)
+library(LDheatmap)
+
+seUCP1vcf<-readVcf("seUCP1.vcf")
+seUCP1matrix<-genotypeToSnpMatrix(seUCP1vcf)
+seUCP1vcf
+```
+
+Ok, now we can get an LD matrix and heatmap for our loci, which will tell us which SNPs are in LD with each other. Again, those SNPs with LD closer to 1, with a redder color at their intersection in our heatmap, have high LD; those with LD closer to 0, with yellower color, have low LD.
+
+Let's take a look at that r<sub>2</sub> LD matrix:
+```{r basic-ld-se}
+seUCP1_LD<-ld(seUCP1matrix$genotypes,depth=825,stats="R.squared") #depth may need to be changed to the number of SNPs (minus 1) for your gene of interest
+#head(seUCP1_LD)
+```
+
+We can visualize the matrix with a heatmap using this code:
+```{r basic-ldheatmap-se}
+cols=colorRampPalette(c("yellow","red"))(10)
+image(seUCP1_LD,lwd=0,cuts=9,col.regions=cols,colorkey=TRUE)
+```
+
+This should look pretty much the same as the figure above, although if you're using D' you'll see a lot more red (since that statistic no longer takes allele frequency into account).
+
+Let's incorporate genetic distance into the map and specify the location of specific SNPs (in this case, I've included the names of the SNPs out of HWE in South African *Ch. pygerythrus*, just to demonstrate):
+```{r greyscale-ldheatmap-se,warning=F,message=F}
+library(GenomicFeatures)
+library(RMariaDB)
+
+txdb <- makeTxDbFromEnsembl(organism="Chlorocebus sabaeus", server="useastdb.ensembl.org") #Create txdb for chlSab2
+vcfbig <- readVcf("seUCP1.vcf", "txdb") #align data with vervet reference genome
+ALLmatrix <- genotypeToSnpMatrix(vcfbig)
+ALLmatrix
+
+allheatmapr <- LDheatmap(ALLmatrix$genotypes,
+                           genetic.distances=positions_seUCP1,
+                           distances="physical",
+                           LDmeasure="r",
+                           title="Pairwise LD with r2'",
+                           add.map=TRUE, add.key=TRUE,
+                           geneMapLocation=0.15,
+                           SNP.name=c("CAE7:87483454_G/A","CAE7:87483771_A/G","CAE7:87483956_C/T","CAE7:87492384_T/C",
+                              "CAE7:87492801_G/C","CAE7:87492842_A/G","CAE7:87493023_G/A","CAE7:87496971_A/G",
+                              "CAE7:87497024_A/C","CAE7:87497539_A/G","CAE7:87497809_C/G","CAE7:87497815_G/T",
+                              "CAE7:87500651_G/A"),
+                           color=NULL, newpage=TRUE,
+                           name="ldheatmap")
+
+#You can also see the LD matrix using the code here (without the hash in front):
+#View(allheatmapr$LDmatrix)
+```
+
+Again, there's an easier way to characterize and visualize these linkage blocks, using the {gpart} package:
+```{r gpart-r2ld-se,warning=F,message=F}
+library(gpart)
+se_ucp1_res1 = BigLD(genofile = "seUCP1.vcf",LD="r2")
+se_ucp1_res1
+```
+
+Here, we can see that the *BigLD* algorithm has divided the southern expansion *UCP1* genomic region into 19 distinct linkage blocks, giving us both starting and ending positions for each; much more than what we saw in the *pygerythrus* sample alone.
+
+Now, let's visualize these linkage blocks produced by {gpart}. This code will create a helpful LD heatmap figure file in your working directory called `heatmap_se_ucp1_r2.png`:
+```{r gpart-r2ldheatmap-se,message=F,warning=F}
+nowcex=0.5
+LDblockHeatmap(genofile = "seUCP1.vcf", chrN = "CAE7", geneDB = "ensembl", geneid = "hgnc_symbol", assembly = "GRCh38", blocktype="bigld", LD="r2", type="png", filename = "heatmap_se_ucp1_r2", CLQmode = "density", res = 600)
+```
+
+![](heatmap_se_ucp1_r2.png)
+
+You may notice that the heatblocks for the southern expansion cling much more tightly to the visual blocks of high LD in the figure. This may be because we've got a better sample size for the southern expansion.
+
+Now, here's the reduced LD matrix that simplifies this with our *pygerythrus* SNPs of interest for *UCP1*:
+```{r se-r2ldmatrix}
+#for R squared LD heatmap: 
+R2LD<-as.data.frame(allheatmapr$LDmatrix)
+snp<-rownames(R2LD)
+
+R2LD<-
+  R2LD %>%
+  mutate(snp = snp) %>%
+  dplyr::select(snp,"CAE7:87483454_G/A","CAE7:87483771_A/G","CAE7:87483956_C/T","CAE7:87492384_T/C","CAE7:87492801_G/C","CAE7:87492842_A/G","CAE7:87493023_G/A","CAE7:87496971_A/G","CAE7:87497024_A/C","CAE7:87497539_A/G","CAE7:87497809_C/G","CAE7:87497815_G/T","CAE7:87500651_G/A") %>%
+  filter(snp == "CAE7:87483454_G/A" |
+         snp == "CAE7:87483771_A/G" |
+         snp == "CAE7:87483956_C/T" |
+         snp == "CAE7:87492384_T/C" |
+         snp == "CAE7:87492801_G/C" |
+         snp == "CAE7:87492842_A/G" |
+         snp == "CAE7:87493023_G/A" |
+         snp == "CAE7:87496971_A/G" |
+         snp == "CAE7:87497024_A/C" |
+         snp == "CAE7:87497539_A/G" |
+         snp == "CAE7:87497809_C/G" |
+         snp == "CAE7:87497815_G/T" |
+         snp == "CAE7:87500651_G/A")
+R2LD
+```
+
+Finally, let's make a handy LD heatmap visualization just from our SNPs of interest:
+```{r se-r2ldmatrix-fig,fig.show="hide",warning=F,message=F}
+#First, we need to convert our LD table into a matrix:
+R2LDc<-dplyr::select(R2LD,-snp)
+mR2LD<-as.matrix(R2LDc)
+seUCP1_dist<-c(87483454,87483771,87483956,87492384, 87492801,87492842,87493023,87496971,87497024,87497539,87497809,87497815,87500651)
+
+png("seUCP1_heatmap_r2.png")
+seUCP1_heatmap1 <- LDheatmap(gdat=mR2LD,
+                           LDmeasure="r",
+                           genetic.distances=seUCP1_dist,
+                           distances="physical",
+                           title="UCP1 pairwise LD with r2'\nin southern expansion",
+                           add.map=TRUE, add.key=TRUE,
+                           SNP.name=c("CAE7:87483454_G/A","CAE7:87483771_A/G","CAE7:87483956_C/T","CAE7:87492384_T/C",
+                              "CAE7:87492801_G/C","CAE7:87492842_A/G","CAE7:87493023_G/A","CAE7:87496971_A/G",
+                              "CAE7:87497024_A/C","CAE7:87497539_A/G","CAE7:87497809_C/G","CAE7:87497815_G/T",
+                              "CAE7:87500651_G/A"),
+                           color=NULL, newpage=TRUE,flip=TRUE,text=TRUE,
+                           name="ldheatmap")
+
+seUCP1_heatmap<-grid.edit(gPath("ldheatmap", "heatMap", "heatmap"), gp = gpar(col = "white", lwd = 2))
+seUCP1_heatmap<-grid.edit(gPath("heatmaptext"), gp = gpar(col = "black",fontface="bold",cex=0.75),rot=45,vjust=c("center"),hjust=unit(1.3,"snpc"))
+seUCP1_heatmap<-grid.edit("symbols", pch=18, gp=gpar(col="dodgerblue",cex=1))
+seUCP1_heatmap<-grid.edit("SNPnames", gp=gpar(col="dodgerblue",cex=0.8))
+seUCP1_heatmap<-grid.draw(seUCP1_heatmap)
+dev.off()
+```
+
+![](seUCP1_heatmap_r2.png)
+
+With this information, we can potentially rule out a few of our SNPs for downstream analysis. But we'll get to that eventually... there are a few more analyses we need to do to identify more potentially interesting SNPs before taking that step.
+
+# Population Structure
+
+Understanding population structure in our sample is important because it can tell us whether the variation we're seeing in our gene region of choice is structured according to phylogeny (or how closely genetically related the populations are), which could imply that simple genetic drift is responsible for the variation we see, or whether the variation is fundamentally different from the population structure, in which case some kind of selection or other population process might be altering the pattern of variation.
+
+We will begin by making PCA (principal component analysis) and DAPC (discriminant analysis of principal components) plots to see if they show a pattern consistent with differentiation at the taxonomic level (*pygerythrus*, *cynosuros*, and *hilgerti*), as well as the population level (remember, we've got multiple populations in both *cynosuros* and *pygerythrus*). We will also test the significance of the differentiation that these show by performing Adonis (a test for molecular differentiation, also known as a multivariate AMOVA) and AMOVA (analysis of molecular variance) on the data. Finally, we will conduct a STRUCTURE-like analysis using the package {LEA}, which helps us to visualize haplotypes (clustered variation) in the genomic data.
+
+Let's begin by downloading necessary packages:
+```{r devtools-install,eval=F}
+#most of the R libraries you can download through the R Studio interface. Some, however, we have to download directly from the source code on GitHub. For those, we need the {devtools} package, and the name of the GitHub repo, like here:
+library(devtools)
+devtools:install_github("knausb/vcfR")
+```
+
+And then loading our necessary packages:
+```{r popgen-packageload,warning=F,message=F}
+library(vcfR)
+library(adegenet)
+library(ggplot2)
+library(vegan)
+library(poppr)
+library(dplyr)
+```
+
+Now, there's a bit of processing and formatting of the genetic data that must be done before we can run the packages we need to look at population structure. The hashes in the following code will guide you through this processing:
+```{r popgen-vcf-formatting}
+#First, we'll load the proper VCF file:
+UCP1 <- read.vcfR("seUCP1.vcf", verbose = TRUE)
+
+#Then convert it to a GENIND file format:
+UCP1_genind <- vcfR2genind(UCP1, sep = "[|/]")
+
+#We'll read in our population panel data: 
+pop.data <- read.table("vervet.population.panel", sep = "\t", header = FALSE)
+colnames(pop.data) <- c("sample", "pop", "region", "country", "taxon", "population")
+
+#And we need to filter out all non-SE individuals:
+pop.data<-filter(pop.data,taxon=="pygerythrus" | taxon == "hilgerti" | taxon == "cynosuros")
+
+#Check that all the samples in the VCF and the population data frame are the same. Should be TRUE. 
+
+all(colnames(UCP1@gt)[-1] == pop.data$AccessID)
+
+#Assigning population panel data to GENIND (with data matched to Sample ID):
+
+strata(UCP1_genind) <- pop.data[(match(indNames(UCP1_genind), pop.data$sample)), ] 
+
+#And setting the Population variable as the population:
+
+setPop(UCP1_genind) <- ~population
+
+#Let's also filter out our Limpopo sample that we'd like to exclude:
+UCP1_genind <- UCP1_genind[indNames(UCP1_genind) != "VSAI3005"]
+
+#We'll also create a GENLIGHT object for PCA:
+
+UCP1_genlight <- vcfR2genlight(UCP1)
+strata(UCP1_genlight) <- pop.data[(match(indNames(UCP1_genlight), pop.data$sample)), ]
+setPop(UCP1_genlight) <- ~population
+UCP1_genlight <- UCP1_genlight[indNames(UCP1_genlight) != "VSAI3005"]
+```
+
+## PCA
+
+Principal components analysis, or PCA, is a helpful tool for understanding population structure based on genomic data, and the results of PCA based on SNP data may be ysed to infer migration, geographical isolation, and admixture between defined populations. For a great overview of the uses of PCA in genomic data (using human examples) see [McVean 2009](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2757795/).
+
+### Separation by Taxon
+
+For our first PCA, we'll see how the variation falls out among taxa (that is, between *Chlorocebus pygerythrus hilgerti*, *Chlorocebus cynosuros*, and *Chlorocebus pygerythrus pygerythrus*):
+```{r popgen-pca-taxon}
+#Assign taxon data to GENLIGHT
+setPop(UCP1_genlight) <- ~taxon
+
+#Run PCA:
+pca <- glPca(UCP1_genlight, nf = 2)
+
+#Here's a graph of the eigenvalues (or, the principle components). This graph shows how much of the variation of the original dataset is kept with the PCA. This graph was used to determine the number of PCs to keep... typically we want to only use those PCs that explain the most variance.
+
+barplot(100*pca$eig/sum(pca$eig), col = heat.colors(50), main="PCA Eigenvalues",ylab="% of Variance Explained",xlab="Eigenvalues")
+
+#Now, we can graph the results with ggplot!
+
+#Creating a dataframe with pca scores, and assigning population data
+pca.scores <- as.data.frame(pca$scores)
+pca.scores$Taxon <- pop(UCP1_genlight)
+
+#ggplot
+
+p <- ggplot(pca.scores, aes(x=PC1, y=PC2, colour=Taxon)) + geom_point(size=2) + stat_ellipse(level = 0.95, size = 1) + theme_bw() + scale_color_manual(values=c("purple4","pink","dark green"))
+print(p)
+```
+
+How do we interpret this figure? Remember that each Principal Component (PC) represents some mutually exclusive vector of grouped variation across the genome (or, in this case, across the *UCP1* gene region). In other words, the variation in PC1 is completely separate from the variation in PC2. The bargraph shows how much of the variation in the genome region is accounted for by each PC: PC1 accounts for the majority of the variation in this gene region at over 35%, while PC2 is about 17% of the variation, PC3 about 10% of the variation, and so on.
+
+Here, we're just looking at PC1 vs. PC2 because that accounts for over 50% of the variation, but we could also compare PC3 to PC1 or PC2 to PC3 to look for patterns. To keep it simple, for now, let's just look at PC1 vs. PC2.
+
+In the actual PCA figure, the circles represent 95% confidence ellipses, meaning that 95% of the points for each grouping are contained by the circle. This implies that groupings that have overlapping circles could be the same grouping (in other words, are not significantly different), whereas circles that *do not* overlap suggest that those two groups are significantly different from each other (at least when comparing the variation represented by PC1 and PC2). The first thing we might notice is that all three taxa overlap quite a bit across PC1 (the x-axis), with the only noticeable difference being that *C. pygerythrus hilgerti* (in purple) and *C. cynosuros* (in pink) have more negative PC1 values than *C. pygerythrus pygerythrus* (in green). Perhaps more informatively, we can also see that *C. pygerythrus hilgerti* and *C. cynosuros* almost completely overlap across the two PCs, suggesting that the *UCP1* gene region is largely the same across these two taxonomic groupings. *C. pygerythrus pygerythrus*, on the other hand, varies quite a bit across PC2, with most individuals being above 0 on the y-axis, while *C. pygerythrus hilgerti* and *C. cynosuros* are mostly below 0 on the y-axis. This suggests that although a large portion of the variation in *UCP1* overlaps across taxa (PC1, over 35%) *C. pygerythrus pygerythrus* is largley dissimilar from the other two taxa in another portion (PC2, about 17% of the variation).
+
+Overall, this could suggest that *C. pygerythrus hilgerti* and *C. cynosuros* are more closely related to each other than they are to *C. pygerythrus pygerythrus*, either because they share a more recent common ancestor, or because they have interbred/hybridized more recently and/or more frequently (Svadal et al. suggest the latter to be the case in their paper).
+
+Now let's run a multivariate AMOVA using Adonis to see if these differences we've visualized between taxa are statistically significant:
+```{r popgen-adonis-taxon}
+adonis1 <- adonis2(pca$scores ~ Taxon, data = pca.scores, method='eu', na.rm = TRUE)
+print(adonis1)
+```
+
+According to this output, there is significant genetic differentiation in the *UCP1* gene region at the taxonomic level, and it accounts for about 26% of the genomic variance observed in the PCA. This is a little more than we estimated just by looking at PC1 vs PC2, but it's close!
+
+### Separation by Population
+
+Now, let's take a look at our more geographically-defined populations within taxa:
+```{r popgen-pca-population}
+#Assigning population data
+setPop(UCP1_genlight) <- ~population
+
+pca <- glPca(UCP1_genlight, nf = 2)
+#Here's a graph of the eigenvalues (or, the principle components). This graph shows how much of the variation of the original dataset is kept with the PCA. This graph was used to determine the number of PCs to keep
+
+barplot(100*pca$eig/sum(pca$eig), col = heat.colors(50), main="PCA Eigenvalues")
+title(ylab="Percent of variance\nexplained", line = 2)
+title(xlab="Eigenvalues", line = 1)
+
+#Now, we can graph the results with ggplot!
+
+#Creating a dataframe with pca scores, and assigning population data
+pca.scores <- as.data.frame(pca$scores)
+pca.scores$Population <- pop(UCP1_genlight)
+
+#ggplot
+
+p <- ggplot(pca.scores, aes(x=PC1, y=PC2, colour=Population)) + geom_point(size=2) + stat_ellipse(level = 0.95, size = 1) + theme_bw() + scale_color_manual(values=c("purple4","pink","dark green","yellowgreen","seagreen1","seagreen","salmon"))
+print(p)
+#ggsave("UCPA1_PCA.png",plot=p,width=5.5,height=4,units=c("in"),dpi=300)
+```
+
+In this case, we can that the two populations of *C. cynosuros* are looking pretty similar across these PCs (in fact, the variation in dark pink Zambia Kafue appears to be nested entirely within the larger variation seen in light pink Zambia-Chobe), and the points clearly overlap. *C. pygerythrus pygerythrus* presents a more interesting case in which the populations overlap across PC1, but show differentiation (although it also overlaps across populations) along PC2, with the monkeys along the southern coastal belt (KZN and Eastern Cape) showing the highest PC1 scores with some overlap by FS North. This suggests that a lot of that variation in PC1 for the *UCP1* gene region is coming from geographical variation within *C. pygerythrus pygerythrus*. As strong clue that *UCP1* variation is potentially important within this taxon, or at least moreso than within the others, which are largely similar.
+
+Let's again run a multivariate AMOVA using Adonis to see if theses differences between populations are significant:
+```{r popgen-adonis-population}
+adonis2 <- adonis2(pca$scores ~ Population, data = pca.scores, method='eu', na.rm = TRUE)
+print(adonis2)
+```
+
+Great! We can see here, again, that there is significant differentiation between the populations, and that Population explains about 50% of the genomic variance in this gene region according to the PCA. This is again consistent with how we visually read the PCA. So in this case, population is a more important factor to consider in the *UCP1* gene region than taxon.
+
+## DAPC
+
+Discriminant Analysis of Principal Components (or DAPC) is a slightly different way of reducing genomic variation to two axes... if you want to know the difference between these two methods, you can read [Jombart et al. 2010](https://bmcgenomdata.biomedcentral.com/articles/10.1186/1471-2156-11-94), where they first describe the method. For now, suffice to say that many consider DAPC to be a better way of assessing population structure than PCA. 
+
+Let's take a look:
+```{r popgen-dapc}
+dapc <- dapc(UCP1_genind, n.pca = 2, n.da = 2)
+dapc$grp #this will show us the grouping variables, in this case it will be population
+
+#Plotting
+#png("seUCP1_DAPC.png",res=600,width=5,height=5,units="in")
+scatter(dapc, cex = 2, legend = TRUE, clabel = F, posi.leg = "bottomleft", scree.pca = TRUE,
+        posi.pca = "topright", cleg = 0.75, col=c("purple4","pink","darkgreen","olivedrab","seagreen1","seagreen","salmon"))
+#dev.off()
+```
+
+Here we can see a bit more clearly that the variation we see in the *UCP1* gene region in South African *Chlorocebus* appears to scale away from those in the rest of Africa along DA2, and within South Africa we can also see some scaling along DA1. Visually, I find this to be a bit cleaner than what we see with the PCAs, so I prefer this... but Jombart et al. have sounder statistical arguments for why we should use DAPC rather than PCA for this kind of analysis.
+
+So we've seen a few things from looking at the PCAs and DAPC from *UCP1*. With the first graph, we see that *pygerythrus* is separating from *hilgerti* and *cynosuros* mainly along PC1 because of a single cluster of *pygerythrus*. When we look at the sub-populations of each species in a PCA, we see that the cluster of *pygerythrus* that is separating from the other two species is made up of two sub-populations in the southern coastal belt of South Africa: Eastern Cape and KwaZulu-Natal. The significance of this separation is also shown by our Adonis results. In the DAPC, we again see the KwaZulu-Natal and Eastern Cape populations clustering apart from the rest. In both graphs, it appears that the northern Free State is an area of overlap between these two different clusters of variation. How should we make sense of these results? Consider the geography and climate of South Africa when thinking about this...
+
+## AMOVA
+
+Finally, we can run an AMOVA to partition the genetic variance between our various population designations. This should concur with our previous Adonis results:
+```{r popgen-amova}
+library(poppr)
+#Let's run the AMOVA of *UCP1* using GENLIGHT formatted data
+
+#To run the AMOVA, we'll need to delete the sample from Limpopo, and remove Limpopo as a population:
+UCP1_genlight2 <- popsub(UCP1_genlight, exclude = c("Limpopo"))
+
+#Now the AMOVA with Population:
+
+amova1 <- poppr.amova(UCP1_genlight2, ~taxon/population)
+amova1
+
+#Significance testing with randtest:
+amova.test <- randtest(amova1) 
+plot(amova.test)
+amova.test
+```
+
+When we run the AMOVA on *UCP1* looking for molecular variance, we can see that 14% of the variance is between taxa (p = 0.03), 13% is between populations within taxa (p = 0.01), 0% between samples within populations, and the remaining 74% is within samples outside these designations (p \< 0.01). This suggests that our population designations are relatively homogenous within themselves, suggesting good mixing at that level, but significantly stratified by population and taxon. This is what we expect, of course, but it's nice to have that validated!
+
+## F<sub>ST</sub>
+
+Now we're going to find the pairwise [fixation index (F<sub>ST</sub>)](https://en.wikipedia.org/wiki/Fixation_index) between each population, to further support the population differentiation that we found in our DAPC and PCA. We'll use the package {hierfstat} to find the statistic, but first we'll use {adegenet} to assign a population to each sample. Let's use the broader southern expansion here, so we can see larger-scale population differentiation alongside smaller-scale sub-populations.
+
+We'll be using our already-created GENIND object with population strata for this, but let's first get rid of the Limpopo samples (since these are animals at a sanctuary and their regional designation doesn't actually have meaning):
+```{r popgen-fst,message=F}
+UCP1_genindist <- UCP1_genind[indNames(UCP1_genind) != "VSAI3005"]
+UCP1_genindist <- UCP1_genindist[indNames(UCP1_genindist) != "VSAJ2008"]
+
+library(hierfstat)
+wc(UCP1_genindist) # calculating Fst
+```
+
+This gives us F<sub>ST</sub> among all of the populations combined (so that means that about 22% of the variants in *UCP1* are not shared between populations), but this doesn't tell us which populations are more or less different. Let's look at the pairwise F<sub>ST</sub> between each population:
+```{r popgen-pairwise-fst}
+UCP1Fst <- genet.dist(UCP1_genindist[1:71,],method="Nei87")
+UCP1Fst
+```
+
+```{r popgen-fst-pval1}
+UCP1FstPval<-boot.ppfst(dat=UCP1_genindist[1:71],nboot=100,quant=c(0.025,0.975),diploid=T,)
+UCP1FstPval
+```
+
+Or, more simply:
+```{r popgen-fst-pval2,message=F,warning=F}
+library(StAMPP)
+stamppFst(UCP1_genlight2,nboots=100,percent=95,nclusters=1)
+```
+
+Now that we have that, we can create a heatmap to visualize F<sub>ST</sub> using {ggplot2}. The output that {hierfstat} gave us is a `dist` class file, so first we will use the {reshape2} package to make it a matrix:
+```{r popgen-fst-reshape,message=F,warning=F}
+library(reshape2)
+UCP1Fst <- as.matrix(UCP1Fst)
+UCP1Fst
+colnames(UCP1Fst) <- c("Zambia-Chobe","Zambia Kafue","FS North","FS South","KwaZulu-Natal","Eastern Cape","East Africa") #rename columns from numbers to population names. 
+rownames(UCP1Fst) <- c("Zambia-Chobe","Zambia Kafue","FS North","FS South","KwaZulu-Natal","Eastern Cape","East Africa") #rename rows from numbers to population names. 
+UCP1Fst
+
+#let's reorder the matrix:
+row.order <- c("Eastern Cape","KwaZulu-Natal","FS South","FS North","Zambia-Chobe","Zambia Kafue","East Africa")
+col.order <- c("Eastern Cape","KwaZulu-Natal","FS South","FS North","Zambia-Chobe","Zambia Kafue","East Africa")
+UCP1Fst<-UCP1Fst[row.order,col.order]
+
+melted_fst <- melt(UCP1Fst) #melt the data to be used for a heatmap
+melted_fst
+library(ggplot2)
+ggplot(data = melted_fst, aes(x=Var1, y=Var2, fill=value)) + ylab(NULL) + xlab(NULL) + coord_fixed() + 
+  theme(axis.text=element_text(angle=45,vjust=0.5)) + geom_tile()
+```
+
+This looks okay, but we'd rather not have the redundance of the same values being shown twice. So we will just use the lower half of the matrix:
+```{r popgen-fst-triangle}
+get_lower_tri<-function(UCP1Fst){
+    UCP1Fst[lower.tri(UCP1Fst)] <- NA
+    return(UCP1Fst)
+}
+
+lower_tri <- get_lower_tri(UCP1Fst) #Fill half of the repeated values with "NA's"
+lower_tri
+
+melted_UCP1 <- melt(lower_tri, na.rm = TRUE) #melt this half of the matrix
+
+#png("seUCP1_Fst_half.png",res=600,width=5,height=5,units="in")
+ggplot(data = melted_UCP1, aes(x=Var1, y=Var2, fill=value)) + theme_minimal() + ylab(NULL) + xlab(NULL) + coord_fixed() + theme(axis.text=element_text(angle=45, vjust=0.5)) + geom_tile(color = "white")
+#dev.off()
+```
+
+F<sub>ST</sub> matrices and heatmaps are another way of statistically showing us genetic differentiation within *UCP1* between our populations. Our pairwise F<sub>ST</sub> matrix and heatmap helpfully show us pairwise levels of differentiation between our populations. For example, Eastern Cape and Kwazulu-Natal populations seem to have very few differences in their *UCP1* regions, while the East Africa and Eastern Cape populations are among the most different (note that these two populations are also the furthest apart in our DAPC/PCA plots). This makes sense, considering Eastern Cape and Kwazulu-Natal are geographically close and environmentally similar, while the East Africa population samples were collected in equatorial East Africa, which is both environmentally different and geographically the farthest away.
+
+## STRUCTURE
+
+[STRUCTURE](https://web.stanford.edu/group/pritchardlab/structure.html) is an analyses based on Bayesian clustering methods to divide genomic data into populations. To run analyses similar to STRUCTURE, we can use a modified version of the following [helpful code](http://membres-timc.imag.fr/Olivier.Francois/tutoRstructure.pdf):
+```{r popgen-structure-install,eval=F}
+install.packages(c("fields","RColorBrewer","mapplots"))
+BiocManager::install("LEA")
+```
+
+In order to use our VCF data, we'll use the package [{LEA}](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12382). The first step is that we need to convert our VCF to the `geno` format:
+```{r popgen-structure-format,warning=F}
+library(LEA)
+seUCP1geno<-vcf2geno("seUCP1.vcf")
+```
+
+Now: how many clusters should we look for in our sample? Should we do it by populations (7) or by taxa (3) like in our PCA/DAPC? Or is it possible that variation in our sample is partitioned in a way inconsistent with the *a priori* divisions we've been using to categorize our samples?
+
+Fortunately, there's a good statistical solution we can run in the {LEA} package, using something called the *cross-entropy criterion*. Smaller values of this criterion mean a better fit of the number of clusters selected for our data. Typically, when running a series of cluster numbers, we want to choose the cluster number indicative of an 'elbow' in the criterion, indicating that most of the variation has been accounted for.
+
+This is much easier to visualize than explain (note that running the *snmf* code may result in slightly different clusters and results each time, especially if there's strong isolation by distance effects):
+```{r popgen-structure-prelim,eval=F}
+seUCP1.snmf = snmf(seUCP1geno,K=1:20,ploidy=2,entropy=T,alpha=100,project="new")
+plot(seUCP1.snmf, col = "blue4", cex = 1.4, pch = 19)
+```
+
+![](SupplFigXX_crossentropycrit.png)
+In this case, it looks like we've got a gradual plateau down to 10, which then jumps and lowers before gradually rising again. In this case, 10 should be the selected value for K. Typically, a gradual slide in values suggests that there is a potentially important role for isolation-by-distance processes in the history of this gene region for vervets (in other words, genetic drift might be a major explanation for the patterns of variation we see in this gene region). We'll test for isolation by distance, as well, a bit later.
+
+So let's run a population structure analysis that includes K=10 clusters:
+```{r popgen-structure-clusterdef,eval=F}
+seUCP1.snmf = snmf(seUCP1geno, K = 10, alpha = 100, project = "new")
+qmatrix = Q(seUCP1.snmf, K = 10)
+```
+
+And let's visualize this in a STRUCTURE-type barplot (note that, with new runs, slightly different orders of cluster assignments are made, meaning that color assignments in the present code may not match with newly-run clusters):
+```{r popgen-structure-barplot,fig.height=3,fig.width=10,eval=F}
+#png("seUCP1_STRUCTUREbars.png",res=600,width=10,height=5,units="in")
+barplot(t(qmatrix), col = c("olivedrab","darkgreen","yellowgreen","lightpink2","purple4","purple2","seagreen1","seagreen","pink3","pink"), border = 1, space = 0,
+xlab = "Individuals", ylab = "Admixture coefficients", names.arg = pop.data$sample, las = 2, cex.names = 0.5)
+#dev.off()
+```
+
+![](SupplFig3.png)
+
+So I've colored these intentionally so that the *hilgerti*-specific cluster is in purple, the *cynosuros*-dominant clusters are in pink, and the *pygerythrus*-dominant clusters are in green. Clusters that predominate in the coastal *pygerythrus* grouping are in yellow/green. This is a really interesting clustering pattern that isn't quite what I expected... it's actually a bit hard to tell in this view though where things are common... I think this is a reflection of isolation by distance, in that we don't have clear regional clusters (although see *cynosuros*) so much as gradual shifts over the landscape from one set of clusters to another.
+
+To make a better, more intuitive view, let's see if we can map it out.
+
+Now, if we want to map out these admixture estimates, we'll need to re-establish individual and population IDs with this new set of data to create a dataset that has the average percentage attributable to each cluster, and the average coordinates, for each population we've defined (I'm excluding our one individual from Limpopo here):
+```{r popgen-structure-matrix,warning=F,eval=F}
+#This brings back our GPS coordinates, and this time we'll rename 'Animal_ID' as 'sample' and get rid of altitude:
+vervet.loc<-read.csv("vervet_loc.txt",header=T,sep="\t") %>% mutate(sample=Animal_ID) %>% dplyr::select(sample,Lat,Long)
+
+#For our cluster matrix, we'll need to pull out the population and sample columns from our 'pop.data' dataframe (based on our vervet population panel). Luckily, the cluster matrix from our structure analysis remains in the same order of individuals as our panel, so we can easily copy/paste:
+
+sample=pop.data$sample
+population=pop.data$population
+qmatrix2<-as.data.frame(cbind(sample,population,qmatrix)) %>% filter(population != "Limpopo")
+
+qmatrix3<-full_join(qmatrix2,vervet.loc,by="sample") %>%
+  na.exclude() %>%
+  group_by(population) %>%
+  summarise(C1=mean(as.numeric(V1)),
+            C2=mean(as.numeric(V2)),
+            C3=mean(as.numeric(V3)),
+            C4=mean(as.numeric(V4)),
+            C5=mean(as.numeric(V5)),
+            C6=mean(as.numeric(V6)),
+            C7=mean(as.numeric(V7)),
+            C8=mean(as.numeric(V8)),
+            C9=mean(as.numeric(V9)),
+            C10=mean(as.numeric(V10)),
+            Lat=mean(Lat),
+            Long=mean(Long))
+```
+
+Let's start out with a map of Africa with national boundaries for an inset:
+```{r popgen-structure-mapgen1,warning=F,message=F,eval=F}
+library(rnaturalearth)
+devtools::install_github("ropensci/rnaturalearthhires") 
+library(rnaturalearthhires)
+library(rgeos)
+coast<-ne_coastline(scale=10,returnclass="sf")
+countries<-ne_countries(scale=10,returnclass="sf")
+saprovince<-ne_states(country='South Africa',returnclass="sf")
+library(sf)
+coast<-st_crop(coast,xmin=14.9,ymin=-36,xmax=44,ymax=6)
+countries<-st_crop(countries,xmin=14.9,ymin=-36,xmax=44,ymax=6)
+saprovince<-st_crop(saprovince,xmin=14.9,ymin=-36,xmax=44,ymax=6)
+```
+
+```{r popgen-structure-mapgen2,fig.width=2,fig.height=3.5,eval=F}
+library(ggplot2)
+library(ggspatial)
+map1<-ggplot() + geom_sf(data=countries,fill="grey75",color="grey30",size=0.15)+geom_sf(data=saprovince,fill="grey45",color="black",size=0.15)+geom_sf(data=coast)+theme_bw()+theme(axis.text=element_blank(),axis.ticks=element_blank())+theme(panel.grid.major=element_blank(),panel.grid.minor=element_blank(),plot.margin=unit(c(-0.5,-0.3,-0.5,-0.5),"cm"))+scale_x_continuous(limits=c(15.1,44))+scale_y_continuous(limits=c(-36,6))+geom_rect(data=coast,colour="black",fill=NA,size=0.5,xmin=14.9,ymin=-36,xmax=44,ymax=6)
+#print(map1)
+```
+
+Now let's add the pie charts denoting cluster assignments for each location chosen as a proxy for each population:
+```{r popgen-structure-piemap,warning=F,message=F,fig.width=3,fig.height=6,eval=F,echo=T}
+library(scatterpie)
+piemap<- map1 + geom_scatterpie(aes(x=Long, y=Lat, group = population), 
+                  data = qmatrix3, pie_scale=6, cols = c("C1","C2","C3","C4","C5","C6","C7","C8","C9","C10")) + theme(axis.title = element_blank()) + scale_fill_manual(values=c("olivedrab","darkgreen","yellowgreen","lightpink2","purple4","purple2","seagreen1","seagreen","pink3","pink"))
+print(piemap)
+#ggsave(piemap,filename="ucp1_piemap.png",height=200,width=200,dpi=600,units=c("mm"))
+```
+
+![](ucp1_piemap.png)
+
+That's a bit better. Now we can see that there is one cluster (purple) that is mostly in East Africa (and that none of the clusters predominant in South Africa are found in East Africa). We can also see that there's much more commonality between East Africa and *cynosuros* (in pink) than with South Africa (which perhaps fits with Svardal et al.'s observation of high admixture between *hilgerti* and *cynosuros*). In South Africa, there are some clear differences between the coastal populations (in which the yellow/green clusters predominate) and Free State populations (where lighter freens are more common), although Free State North also appears to be at least half of those coastal clusters (which is likely why the genetic distance between Free State North and KZN is so low).
+
+Overall, it looks like there's strong localized homogeneity in *cynosuros*, and in the coastal *pygerythrus*, while the rest of the populations appear more variable.
+
+We can actually look for putatively adaptive SNPs using {LEA}, as well, but the program is apparently highly sensitive to user parameters when the number of loci are small (small being a few thousand!) and the sample size is small (a few hundred!). This means our results will likely be a function of whatever parameters we decide to use, rather than a reflection of any real patterns, so it's best not to use it for this purpose.
+
+## Testing for Isolation by Distance
+
+To test for isolation by distance in this genomic region - in other words, whether the amount of variation between populations is consistent with how far apart they are geographically - we need to run a slightly different kind of test. We'll use the method followed in [this paper](https://www.frontiersin.org/articles/10.3389/fpls.2018.00092/full), in which they compare genetic and geographic distance matrices using mantel tests.
+
+The first step will be to construct our genetic distance matrix. This is relatively easy (in fact, we more or less did this in the section on F<sub>ST</sub>).
+
+First we need to filter out the samples from the Limpopo sanctuary (VSAI3005, VSAJ2008), since their trapping location (a wildlife rehabilitation center) does not match their genetic ancestry (in other words, they're not originally from Limpopo):
+```{r popgen-ibd-formatting}
+UCP1_genindmat <- UCP1_genind[indNames(UCP1_genind) != "VSAI3005"]
+UCP1_genindmat <- UCP1_genindmat[indNames(UCP1_genindmat) != "VSAJ2008"]
+
+#Let's see who's in here now...
+UCP1_genindmat@strata$sample
+```
+
+Now, we need to get our geographic distance. To do this, we'll rely on the 'vervet.loc' dataset that we used in our STRUCTURE analysis, which has GPS datapoints for each trapped individual:
+```{r popgen-ibd-gps}
+vervet.loc<-read.csv("vervet_loc.txt",header=T,sep="\t") %>% mutate(sample=Animal_ID) %>% dplyr::select(sample,Lat,Long)
+
+#And for this we should get rid of the Caribbean and Ethiopian samples in the file (samples starting with "VWP" and "EA"):
+
+vervet.loc<-
+  vervet.loc %>%
+  filter(!str_detect(sample,"VWP")) %>%
+  filter(!str_detect(sample,"VE"))
+```
+
+Gotta make sure each matrix has got the same individuals. This code will directly compare them to see if there are any differences. It should be ok, but if you see differences you can either try correcting them yoruself or ask your supervisor what to do:
+```{r popgen-ibd-comparison1}
+blah1<-as.vector(UCP1_genindmat@strata$sample)
+blah2<-as.vector(vervet.loc$sample)
+intersect(blah1,blah2)
+setdiff(blah1,blah2)
+#[1] "VSAF1012" "VSAM5007"
+```
+
+When I originally ran this, I was missing two sequenced monkeys in the `vervet.loc` file (oops!). Adding them was easy... VSAF1012 had the same location as VSAF1011 (since they were trapped at the same location). VSAM5007, though, will had to be added manually. The GPS point for VSAM5007 is S33 32 49 E25 42 30 (which in decimal degrees is -33.546944, 25.708333).
+
+The below code is adding these datapoints in the same order as they appear in the genetic data:
+```{r popgen-ibd-gps-correction}
+vervet.loc<-
+  vervet.loc %>%
+  add_row(sample="VSAM5007", Lat=-33.546944, Long=25.708333, .before=54) %>%
+  add_row(sample="VSAF1012", Lat=-29.37472, Long=31.34889, .before=38)
+```
+
+Ok, now let's test again whether they match:
+```{r popgen-ibd-comparison2}
+blah1<-as.vector(UCP1_genindmat@strata$sample)
+blah2<-as.vector(vervet.loc$sample)
+intersect(blah1,blah2)
+setdiff(blah1,blah2)
+```
+
+Looks good!
+
+Ok, now we can make our genetic distance matrix (using Nei's distance):
+```{r popgen-ibd-gendistmatrix}
+library(poppr)
+UCP1_gendist<-nei.dist(UCP1_genindmat)
+```
+
+And here we'll make our geographic distance matrix (with distance measured here in kilometers):
+```{r popgen-ibd-geodistmatrix,warning=F,message=F}
+library(raster)
+vervlocmat<-as.matrix(cbind(vervet.loc$Lat,vervet.loc$Long))
+vervlocmat<-pointDistance(vervlocmat, lonlat = TRUE)
+```
+
+And now we can use a Mantel test to see if the geographic and genetic distance matrices are strongly correlated among these 69 monkeys:
+```{r popgen-ibd-manteltest}
+library(vegan)
+mantel(UCP1_gendist,vervlocmat,method="pearson",na.rm=TRUE)
+```
+
+Ok, so this is suggesting that the two matrices are very strongly positively correlated (p = 0.001) with a Mantel *r* of 0.4407. This is strong evidence that, among vervets, isolation by distance can explain a lot (44%) of the variation seen in this genomic region.
+
+Importantly, this is taken from the entire *UCP1* genomic region, which includes the coding and non-coding regions. It's possible we could get different results from the coding regions compared to the non-coding regions (for example, if the *UCP1* protein is relatively conserved, we'd expect to see less of a correlation with geographic distance when analyzing just the exons).
+
 #### Isolating a gene of *your* choice
+
+<details>
+  <summary>Details</summary>
 
 To isolate a gene of choice from the whole genome savanna monkey data, you can use *tabix* (found in the non-***R*** program *htslib*) in tandem with the data archived in *Ensembl*. The easiest way to download *htslib* and many other bioinformatics programs is via [homebrew](https://brew.sh/). We'll demonstrate here using the code we used to generate our *UCP1* VCF file, `gagnon22vcf`.
 
@@ -240,4 +1018,23 @@ grep -c "^##" vervUCP1.full.vcf
 
 If running this code to replicate our analyses from the manuscript on *UCP1* should see 865 lines in the VCF file (in response to the first command), only 38 of which are metadata headlines (in response to the second command). That means there are 826 lines representing individual variant calls in the *UCP1* gene region, for 163 individual vervets in the full dataset. Humans have about 208 variants in the gene alone, so we've got a lot of variation to work with.
 
+To isolate a set of vervets from the VCF file - like the southern expansion (*pygerythrus*,*cynosuros*, and *hilgerti*) -  we'll need to download `gagnon22pop` as a text file and then search for the three taxonomic indicators simultaneously using the 'egrep' command to crate an `animal_id` list:
+```{bash subset-se, eval = F, echo = T, class.source="sccCode"}
+egrep -w 'pygerythrus|cynosuros|hilgerti' vervet.population.panel | cut -f1 > SEexp.samples.list
+```
+
+Then you can use `vcftools` to subset the VCF accordingly to create a VCF file that just contains the monkeys from the southern expansion:
+```{bash make-seucp1-vcf, eval = F, echo = T, class.source="sccCode"}
+vcftools --vcf vervUCP1.full.vcf --keep SEexp.samples.list --recode --out seUCP1
+mv seUCP1.recode.vcf seUCP1.vcf
+```
+
 Now, if you wanted to, for example, run this analytical pipeline on another gene, you'd simply note the positions on *Ensembl* (again adding some additional flanking regions to capture cis-regulatory variation), and enter them in the appropriate line of code! 
+
+</details>
+
+<br>
+
+</details>
+
+<br>
