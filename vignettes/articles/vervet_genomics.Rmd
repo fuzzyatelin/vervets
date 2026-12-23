@@ -567,7 +567,7 @@ In order to use our VCF data, we'll use the package [**`LEA`**](https://besjourn
 ```{r popgen-structure-format,warning=F}
 #may need to create another dataset of gagnon22geno format
 library(LEA)
-seUCP1geno<-LEA::vcf2geno("gagnon22vcf")
+gagnon22geno<-vcf2geno("~/Desktop/Vervet_Genomics/UCP1_Pipeline/seUCP1_vcf/seUCP1.vcf")
 ```
 
 Now: how many clusters should we look for in our sample? Should we do it by populations (7) or by taxa (3) like in our PCA/DAPC? Or is it possible that variation in our sample is partitioned in a way inconsistent with the *a priori* divisions we've been using to categorize our samples?
