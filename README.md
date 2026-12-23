@@ -33,7 +33,7 @@ You can install the development version of *vervets* from
 
 ``` r
 # install.packages("remotes")
-remotes::install_github("fuzzyatelin/vervets")
+pak::pak("fuzzyatelin/vervets")
 ```
 
 ## About the Data
