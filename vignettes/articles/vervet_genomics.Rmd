@@ -557,21 +557,22 @@ Our pairwise F<sub>ST</sub> matrix and heatmap helpfully show us pairwise levels
 <details>
   <summary>Details</summary>
 
-[STRUCTURE](https://web.stanford.edu/group/pritchardlab/structure.html) is an analyses based on Bayesian clustering methods to divide genomic data into populations. To run analyses similar to STRUCTURE, we can use a modified version of the following [helpful code](http://membres-timc.imag.fr/Olivier.Francois/tutoRstructure.pdf):
+[STRUCTURE](https://web.stanford.edu/group/pritchardlab/structure.html) is an analysis based on Bayesian clustering methods to divide genomic data into populations with shared variation. To run analyses similar to STRUCTURE, we can use a modified version of the following [helpful code](http://membres-timc.imag.fr/Olivier.Francois/tutoRstructure.pdf):
 ```{r popgen-structure-install,eval=F}
 install.packages(c("fields","RColorBrewer","mapplots"))
 BiocManager::install("LEA")
 ```
 
-In order to use our VCF data, we'll use the package [{LEA}](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12382). The first step is that we need to convert our VCF to the `geno` format:
+In order to use our VCF data, we'll use the package [**`LEA`**](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12382). The first step is that we need to convert our VCF to the `geno` format:
 ```{r popgen-structure-format,warning=F}
+#may need to create another dataset of gagnon22geno format
 library(LEA)
-seUCP1geno<-vcf2geno("seUCP1.vcf")
+seUCP1geno<-LEA::vcf2geno("gagnon22vcf")
 ```
 
 Now: how many clusters should we look for in our sample? Should we do it by populations (7) or by taxa (3) like in our PCA/DAPC? Or is it possible that variation in our sample is partitioned in a way inconsistent with the *a priori* divisions we've been using to categorize our samples?
 
-Fortunately, there's a good statistical solution we can run in the {LEA} package, using something called the *cross-entropy criterion*. Smaller values of this criterion mean a better fit of the number of clusters selected for our data. Typically, when running a series of cluster numbers, we want to choose the cluster number indicative of an 'elbow' in the criterion, indicating that most of the variation has been accounted for.
+Fortunately, there's a good statistical solution we can run in the **`LEA`** package, using something called the *cross-entropy criterion*. Smaller values of this criterion mean a better fit of the number of clusters selected for our data. Typically, when running a series of cluster numbers, we want to choose the cluster number indicative of an 'elbow' in the criterion, indicating that most of the variation has been accounted for.
 
 This is much easier to visualize than explain (note that running the *snmf* code may result in slightly different clusters and results each time, especially if there's strong isolation by distance effects):
 ```{r popgen-structure-prelim,eval=F}
