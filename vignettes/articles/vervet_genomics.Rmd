@@ -58,6 +58,12 @@ library(devtools)
 library(purrr)
 library(BiocManager)
 library(tibble)
+library(rnaturalearth)
+library(rnaturalearthdata)
+library(sf)
+library(tmap)
+library(tmap.glyphs)
+library(geodist)
 theme_set(theme_minimal())
 ```
 
@@ -345,14 +351,14 @@ adegenet::strata(gagnon22.genind) <- gagnon22pop[(match(adegenet::indNames(gagno
 adegenet::setPop(gagnon22.genind) <- ~population
 
 #Let's also filter out a hybrid individual from the Riverside Wildlife Rescue Centre in Limpopo, which might skew our results:
-gagnon22.genind <- gagnon22.genind[indNames(gagnon22.genind) != "VSAI3005"]
+gagnon22.genind <- gagnon22.genind[adegenet::indNames(gagnon22.genind) != "VSAI3005"]
 
 # Creating a GENLIGHT object for our PCA:
 
 gagnon22.genlight <- vcfR::vcfR2genlight(gagnon22vcf)
-adegenet::strata(gagnon22.genlight) <- gagnon22pop[(match(indNames(gagnon22.genlight), gagnon22pop$sample)), ]
+adegenet::strata(gagnon22.genlight) <- gagnon22pop[(match(adegenet::indNames(gagnon22.genlight), gagnon22pop$sample)), ]
 adegenet::setPop(gagnon22.genlight) <- ~population
-gagnon22.genlight <- gagnon22.genlight[indNames(gagnon22.genlight) != "VSAI3005"]
+gagnon22.genlight <- gagnon22.genlight[adegenet::indNames(gagnon22.genlight) != "VSAI3005"]
 ```
 
 ##### PCA
@@ -368,7 +374,7 @@ For our first PCA, we'll see how the variation falls out among taxa (that is, be
 adegenet::setPop(gagnon22.genlight) <- ~taxon
 
 #Run PCA:
-pca <- glPca(gagnon22.genlight, nf = 2)
+pca <- adegenet::glPca(gagnon22.genlight, nf = 2)
 
 #Here's a graph of the eigenvalues (or, the principle components). This graph shows how much of the variation of the original dataset is kept with the PCA (for the first 20 PCs). This graph was used to determine the number of PCs to keep... typically we want to only use those PCs that explain the most variance.
 
@@ -378,7 +384,7 @@ barplot(100*pca$eig/sum(pca$eig), col = heat.colors(50), main="PCA Eigenvalues",
 
 #Creating a dataframe with pca scores, and assigning population data
 pca.scores <- as.data.frame(pca$scores)
-pca.scores$taxon <- pop(gagnon22.genlight)
+pca.scores$taxon <- adegenet::pop(gagnon22.genlight)
 
 ggplot(pca.scores, aes(x = PC1, y = PC2, colour = taxon)) + 
   geom_point(size = 2) + 
@@ -407,7 +413,7 @@ Now, let's take a look at our more geographically-defined populations within tax
 #Assigning population data
 adegenet::setPop(gagnon22.genlight) <- ~population
 
-pca <- glPca(gagnon22.genlight, nf = 2)
+pca <- adegenet::glPca(gagnon22.genlight, nf = 2)
 
 #Here's a graph of the eigenvalues (or, the principle components). This graph shows how much of the variation of the original dataset is kept with the PCA (for the first 20 PCs). This graph was used to determine the number of PCs to keep... typically we want to only use those PCs that explain the most variance.
 barplot(100*pca$eig/sum(pca$eig), col = heat.colors(50), main="PCA Eigenvalues",xlim=c(1,20))
@@ -418,7 +424,7 @@ title(xlab="Eigenvalues", line = 1)
 
 #Creating a dataframe with pca scores, and assigning population data
 pca.scores <- as.data.frame(pca$scores)
-pca.scores$population <- pop(gagnon22.genlight)
+pca.scores$population <- adegenet::pop(gagnon22.genlight)
 
 ggplot(pca.scores, aes(x = PC1, y = PC2, colour = population)) +
   geom_point(size = 2) +
@@ -451,7 +457,7 @@ Let's take a look:
 ```{r popgen-dapc}
 dapc <- adegenet::dapc(gagnon22.genind, n.pca = 2, n.da = 2)
 
-scatter(dapc, 
+adegenet::scatter.dapc(dapc, 
         cex = 2,
         legend = TRUE,
         clabel = F,
@@ -485,7 +491,7 @@ amova1 <- poppr::poppr.amova(gagnon22.genlight, ~taxon/population)
 amova1
 
 #Significance testing with randtest:
-amova.test <- randtest(amova1) 
+amova.test <- ade4::randtest(amova1) 
 plot(amova.test)
 amova.test
 ```
@@ -538,11 +544,13 @@ UCP1Fst |>
   xlab(NULL) + 
   coord_fixed() + 
   theme(axis.text.x=element_text(angle=45, vjust=0.2, hjust=0.1),
-        panel.grid.major = element_blank()) + 
+        panel.grid.major = element_blank(),
+        panel.background = element_rect(fill = 'white')) + 
   scale_x_discrete(position = "top") +
   scale_fill_gradient(low = "white", high = "deepskyblue4",
                       limit = c(0,0.5), name = "FST") +
   geom_tile(color = "white")
+  
 ```
 
 Our pairwise F<sub>ST</sub> matrix and heatmap helpfully show us pairwise levels of differentiation between our populations. For example, Eastern Cape and Kwazulu-Natal populations (in other words, *C. p. cloeti*) seem to have very few differences in their *UCP1* regions, while the East Africa and Eastern Cape populations are among the most different (note that these two populations are also the furthest apart in our DAPC/PCA plots). This makes sense, considering Eastern Cape and Kwazulu-Natal are geographically close and environmentally similar (and taxonomically aligned), while the East Africa population are geographically the farthest away.
@@ -562,54 +570,79 @@ install.packages(c("fields","RColorBrewer","mapplots"))
 BiocManager::install("LEA",force=T)
 ```
 
-In order to use our VCF data, we'll use the package [**`LEA`**](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12382). The first step is that we need to convert our VCF to the `geno` format:
+In order to use our VCF data, we'll use the package [**`LEA`**](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12382).
+
+The first step is that we need to convert our VCF to the `geno` format. To do this, manually, you'd need to briefly download the `gagnon22vcf` file to your computer (sadly, **`LEA`** does not accept `vcfR` objects), so that it can be read into **`LEA`**'s conversion function, `vcf2geno`:
 ```{r popgen-structure-format,warning=F,eval=F}
-#may need to create another dataset of gagnon22geno format
-LEA::vcf2geno("~/Desktop/Vervet_Genomics/UCP1_Pipeline/seUCP1_vcf/seUCP1.vcf","gagnon22geno")
+vcfR::write.vcf(gagnon22vcf,file="gagnon22.vcf.gz",APPEND=FALSE,mask=FALSE)
+
+# Then you'd need do decompress the file in bash/Terminal: 
+# gunzip -c gagnon22.vcf.gz > gagnon22.vcf
+
+LEA::vcf2geno("gagnon22.vcf","gagnon22.geno") # create the geno file
+
+gagnon22geno = LEA::read.geno("gagnon22.geno")
 ```
 
-Now: how many clusters should we look for in our sample? Should we do it by populations (7) or by taxa (3) like in our PCA/DAPC? Or is it possible that variation in our sample is partitioned in a way inconsistent with the *a priori* divisions we've been using to categorize our samples?
+To make things easier for you, we've already saved the `geno`-formatted dataset in **`vervets`**, called `gagnon22geno`. However, to run the remainder of this analysis, you do need a copy of the `geno`-formatted file on your computer for **`LEA`** to read.
+
+You can either go through the process, above, or simply do this:
+```{r popgen-structure-write-geno,eval=F}
+LEA::write.geno(gagnon22geno,"gagnon22.geno")
+```
+
+Now that we have our `geno`-formatted dataset available: how many clusters should we look for in our sample? Should we do it by populations (7) or by taxa (3) like in our PCA/DAPC? Or is it possible that variation in our sample is partitioned in a way inconsistent with the *a priori* divisions we've been using to categorize our samples?
 
 Fortunately, there's a good statistical solution we can run in the **`LEA`** package, using something called the *cross-entropy criterion*. Smaller values of this criterion mean a better fit of the number of clusters selected for our data. Typically, when running a series of cluster numbers, we want to choose the cluster number indicative of an 'elbow' in the criterion, indicating that most of the variation has been accounted for.
 
-This is much easier to visualize than explain (note that running the *snmf* code may result in slightly different clusters and results each time, especially if there's strong isolation by distance effects):
+This is much easier to visualize than explain (note that running the *snmf* code may result in slightly different clusters and results each time, especially if there's strong isolation by distance effects; this will also generate several files on your computer in a directory called `gagnon22.snmf`, with an associated `gagnon22.snmfProject` file):
 ```{r popgen-structure-prelim,eval=F}
-seUCP1.snmf = snmf(seUCP1geno,K=1:20,ploidy=2,entropy=T,alpha=100,project="new")
-plot(seUCP1.snmf, col = "blue4", cex = 1.4, pch = 19)
+gagnon22.snmf = LEA::snmf("gagnon22.geno",K=1:20,ploidy=2,entropy=T,repetitions=10,alpha=100,project="new",seed=214)
+
+png("~/fuzzyatelin.github.io/vervets/vignettes/articles/figs/gagnon22_crossentropycrit.png",res=300,width=5,height=5,units="in")
+LEA::plot(gagnon22.snmf, col = "blue4", cex = 1.4, pch = 19)
+dev.off()
 ```
 
-![](SupplFigXX_crossentropycrit.png)
+![](figs/gagnon22_crossentropycrit.png)
 In this case, it looks like we've got a gradual plateau down to 10, which then jumps and lowers before gradually rising again. In this case, 10 should be the selected value for K. Typically, a gradual slide in values suggests that there is a potentially important role for isolation-by-distance processes in the history of this gene region for vervets (in other words, genetic drift might be a major explanation for the patterns of variation we see in this gene region). We'll test for isolation by distance, as well, a bit later.
 
-So let's run a population structure analysis that includes K=10 clusters:
+We can also take a look at all the different runs of K = 10 to see which has the lowest cross-entropy (which turns out to be run 6):
+```{r popgen-structure-clusterrun}
+LEA::cross.entropy(gagnon22.snmf, K = 10)
+```
+
+So let's take a look at K=10 clusters (in run 6):
 ```{r popgen-structure-clusterdef,eval=F}
-seUCP1.snmf = snmf(seUCP1geno, K = 10, alpha = 100, project = "new")
-qmatrix = Q(seUCP1.snmf, K = 10)
+qmatrix = LEA::Q(gagnon22.snmf, K = 10, run = 6)
 ```
 
 And let's visualize this in a STRUCTURE-type barplot (note that, with new runs, slightly different orders of cluster assignments are made, meaning that color assignments in the present code may not match with newly-run clusters):
 ```{r popgen-structure-barplot,fig.height=3,fig.width=10,eval=F}
-#png("seUCP1_STRUCTUREbars.png",res=600,width=10,height=5,units="in")
-barplot(t(qmatrix), col = c("olivedrab","darkgreen","yellowgreen","lightpink2","purple4","purple2","seagreen1","seagreen","pink3","pink"), border = 1, space = 0,
-xlab = "Individuals", ylab = "Admixture coefficients", names.arg = pop.data$sample, las = 2, cex.names = 0.5)
-#dev.off()
+png("~/fuzzyatelin.github.io/vervets/vignettes/articles/figs/gagnon22_structurebar.png",res=300,width=8,height=3.5,units="in")
+barplot(t(qmatrix), col = c("olivedrab","yellowgreen","pink","lightpink2","purple4","purple2","seagreen3","darkgreen","seagreen","forestgreen"), border = 1, space = 0,
+xlab = "Individuals", ylab = "Admixture coefficients", names.arg = gagnon22pop$sample, las = 2, cex.names = 0.5)
+dev.off()
 ```
 
-![](SupplFig3.png)
+![](figs/gagnon22_structurebar.png)
 
-So I've colored these intentionally so that the *hilgerti*-specific cluster is in purple, the *cynosuros*-dominant clusters are in pink, and the *pygerythrus*-dominant clusters are in green. Clusters that predominate in the coastal *pygerythrus* grouping are in yellow/green. This is a really interesting clustering pattern that isn't quite what I expected... it's actually a bit hard to tell in this view though where things are common... I think this is a reflection of isolation by distance, in that we don't have clear regional clusters (although see *cynosuros*) so much as gradual shifts over the landscape from one set of clusters to another.
+So I've colored these intentionally so that the *C. p. hilgerti*-specific clusters appear purple, the *C. cynosuros*-dominant clusters appear pink, and the *C. p. pygerythrus*-dominant clusters are in green. Clusters that predominate in the coastal *pygerythrus* grouping are in yellow/green. This clustering pattern that isn't quite what we expected, and it's actually a bit hard to tell in this view though where things are common... I think this is a reflection of isolation by distance, in that we don't have clear regional clusters so much as gradual shifts over the landscape from one set of clusters to another.
 
-To make a better, more intuitive view, let's see if we can map it out.
+To make a better, more intuitive view, we can also map it out.
 
-Now, if we want to map out these admixture estimates, we'll need to re-establish individual and population IDs with this new set of data to create a dataset that has the average percentage attributable to each cluster, and the average coordinates, for each population we've defined (I'm excluding our one individual from Limpopo here):
-```{r popgen-structure-matrix,warning=F,eval=F}
-#This brings back our GPS coordinates, and this time we'll rename 'Animal_ID' as 'sample' and get rid of altitude:
-vervet.loc<-read.csv("vervet_loc.txt",header=T,sep="\t") %>% mutate(sample=Animal_ID) %>% dplyr::select(sample,Lat,Long)
+Now, if we want to map out these admixture estimates, we'll need to re-establish individual and population IDs with this new set of data to create a dataset that has the average percentage attributable to each cluster, and the average coordinates, for each population we've defined (I'm again excluding our one individual from the Riverside Rescue Centre here):
+```{r popgen-structure-matrix,warning=F}
+#We can get our GPS coordinates from the vervsource dataframe, and this time we'll rename 'Animal_ID' as 'sample'. We'll also replace the sample names from vervsource with those from gagnon22pop (the Kenya samples have a shorthand name in the VCF file; this solves that issue):
+vervet.loc<-
+  vervsource |> dplyr::mutate(sample = animal_id) |> dplyr::filter(gagnon22 == "1") |> dplyr::select(sample,lat,long) |> dplyr::mutate(
+    sample = sample |>
+      recode_values(sample ~ gagnon22pop$sample))
 
-#For our cluster matrix, we'll need to pull out the population and sample columns from our 'pop.data' dataframe (based on our vervet population panel). Luckily, the cluster matrix from our structure analysis remains in the same order of individuals as our panel, so we can easily copy/paste:
+#For our cluster matrix, we'll need to pull out the population and sample columns from our 'gagnon22pop' dataset. Luckily, the cluster matrix from our structure analysis remains in the same order of individuals as our panel, so we can easily copy/paste:
 
-sample=pop.data$sample
-population=pop.data$population
+sample=gagnon22pop$sample
+population=gagnon22pop$population
 qmatrix2<-as.data.frame(cbind(sample,population,qmatrix)) %>% filter(population != "Limpopo")
 
 qmatrix3<-full_join(qmatrix2,vervet.loc,by="sample") %>%
@@ -625,48 +658,58 @@ qmatrix3<-full_join(qmatrix2,vervet.loc,by="sample") %>%
             C8=mean(as.numeric(V8)),
             C9=mean(as.numeric(V9)),
             C10=mean(as.numeric(V10)),
-            Lat=mean(Lat),
-            Long=mean(Long))
+            Lat=mean(lat),
+            Long=mean(long))
 ```
 
-Let's start out with a map of Africa with national boundaries for an inset:
-```{r popgen-structure-mapgen1,warning=F,message=F,eval=F}
-library(rnaturalearth)
-devtools::install_github("ropensci/rnaturalearthhires") 
-library(rnaturalearthhires)
-library(rgeos)
-coast<-ne_coastline(scale=10,returnclass="sf")
-countries<-ne_countries(scale=10,returnclass="sf")
-saprovince<-ne_states(country='South Africa',returnclass="sf")
-library(sf)
-coast<-st_crop(coast,xmin=14.9,ymin=-36,xmax=44,ymax=6)
-countries<-st_crop(countries,xmin=14.9,ymin=-36,xmax=44,ymax=6)
-saprovince<-st_crop(saprovince,xmin=14.9,ymin=-36,xmax=44,ymax=6)
+Let's start out with a map of the Indian Ocean coast of Africa with national boundaries for an inset. We can download the data from the package **`rnaturalearth`**, and then convert them to **`ggplot2`** mappable `sf` objects using the **`sf`** package:
+```{r popgen-structure-mapgen,warning=F,message=F,eval=F}
+coast<-rnaturalearth::ne_coastline(returnclass="sf")
+countries<-ne_countries(returnclass="sf",sovereignty = c("South Africa","Zimbabwe","Botswana","Mozambique","Malawi","Lesotho","Eswatini","Zambia","United Republic of Tanzania","Kenya"))
+saprovince<-rnaturalearth::ne_states(country='South Africa',returnclass="sf")
+coast<-sf::st_crop(coast,xmin=14.9,ymin=-36,xmax=44,ymax=6)
+countries<-sf::st_crop(countries,xmin=14.9,ymin=-36,xmax=44,ymax=6)
+saprovince<-sf::st_crop(saprovince,xmin=14.9,ymin=-36,xmax=44,ymax=6)
 ```
 
-```{r popgen-structure-mapgen2,fig.width=2,fig.height=3.5,eval=F}
-library(ggplot2)
-library(ggspatial)
-map1<-ggplot() + geom_sf(data=countries,fill="grey75",color="grey30",size=0.15)+geom_sf(data=saprovince,fill="grey45",color="black",size=0.15)+geom_sf(data=coast)+theme_bw()+theme(axis.text=element_blank(),axis.ticks=element_blank())+theme(panel.grid.major=element_blank(),panel.grid.minor=element_blank(),plot.margin=unit(c(-0.5,-0.3,-0.5,-0.5),"cm"))+scale_x_continuous(limits=c(15.1,44))+scale_y_continuous(limits=c(-36,6))+geom_rect(data=coast,colour="black",fill=NA,size=0.5,xmin=14.9,ymin=-36,xmax=44,ymax=6)
-#print(map1)
-```
+Then, we can 1) create our map of the Indian Ocean coast of Africa so that we can visualize the southern expansion populations using the **`tmap`** package, and 2) map our our genetic clusters within the *UCP1* gene region using the `tm_pies` functionality from the **`tmap.glyphs`** package:
+```{r popgen-structure-piemap,fig.width=2,fig.height=3.5,eval=F}
+library(tmap)
+library(tmap.glyphs)
 
-Now let's add the pie charts denoting cluster assignments for each location chosen as a proxy for each population:
-```{r popgen-structure-piemap,warning=F,message=F,fig.width=3,fig.height=6,eval=F,echo=T}
-library(scatterpie)
-piemap<- map1 + geom_scatterpie(aes(x=Long, y=Lat, group = population), 
-                  data = qmatrix3, pie_scale=6, cols = c("C1","C2","C3","C4","C5","C6","C7","C8","C9","C10")) + theme(axis.title = element_blank()) + scale_fill_manual(values=c("olivedrab","darkgreen","yellowgreen","lightpink2","purple4","purple2","seagreen1","seagreen","pink3","pink"))
+za_widebox<-sf::st_bbox(c(xmin=14.9,ymin=-36,xmax=44,ymax=6),crs="+proj=longlat +datum=WGS84")
+
+piepoints<-sf::st_as_sf(qmatrix3,coords=c("Long","Lat"),crs="+proj=longlat +datum=WGS84")
+
+map<-
+  tm_shape(countries,bbox=za_widebox) + tm_polygons(fill="gray95",col="black",lwd=1) +
+  tm_shape(saprovince,bbox=za_widebox) + tm_polygons(fill="gray70",col="black",lwd=1) +
+  tm_graticules(labels.size = 0.65,n.x=5,n.y=5,lwd=0.5) +
+  tm_legend(title="Legend") +
+  tm_compass(type = "arrow", position=c(0.25,0.90),size=1) +
+  tm_scalebar(breaks = c(0,250,500,750,1000),text.size=0.5, position=c(0.1,0.99))
+
+piemap<- map + tm_shape(piepoints) + tm_polygons() + tm_pies(
+  parts = tm_vars(c("C1","C2","C3","C4","C5","C6","C7","C8","C9","C10"),multivariate=TRUE),
+  fill.scale = tm_scale_categorical(values = c("olivedrab","yellowgreen","pink","lightpink2","purple4","purple2","seagreen3","darkgreen","seagreen","forestgreen")),
+  lwd = 1,
+  size = 0.75)
+
 print(piemap)
-#ggsave(piemap,filename="ucp1_piemap.png",height=200,width=200,dpi=600,units=c("mm"))
+```
+```{r popgen-structure-savemap,eval=F,include=F}
+tmap_save(piemap,"~/fuzzyatelin.github.io/vervets/vignettes/articles/figs/structure_piemap.png",units="in",dpi=300,height=7,width=7)
 ```
 
-![](ucp1_piemap.png)
+![](figs/structure_piemap.png)
 
-That's a bit better. Now we can see that there is one cluster (purple) that is mostly in East Africa (and that none of the clusters predominant in South Africa are found in East Africa). We can also see that there's much more commonality between East Africa and *cynosuros* (in pink) than with South Africa (which perhaps fits with Svardal et al.'s observation of high admixture between *hilgerti* and *cynosuros*). In South Africa, there are some clear differences between the coastal populations (in which the yellow/green clusters predominate) and Free State populations (where lighter freens are more common), although Free State North also appears to be at least half of those coastal clusters (which is likely why the genetic distance between Free State North and KZN is so low).
+That's a bit better. Now we can see that there is one *UCP1* cluster (purple) that is mostly in *C. p. hilgerti* in East Africa (and that very little of the *UCP1* clusters predominant in South Africa are found in East Africa). We can also see that there's much more commonality between *UCP1* variation in *C. p. hilgerti* and *C. cynosuros* (predominant clusters colored pink) than with *UCP1* variation within South African *C. p. pygerythrus* (which perhaps fits with the observations of Svardal *et al*. (2017) of high admixture overall between *C. p. hilgerti* and *C. cynosuros*; or could be related to difference in *UCP1* functionality).
 
-Overall, it looks like there's strong localized homogeneity in *cynosuros*, and in the coastal *pygerythrus*, while the rest of the populations appear more variable.
+In South Africa, there are some clear differences in *UCP1* variation between the coastal populations (in which the yellow/green clusters predominate) and Free State populations (where lighter darker greens are more common), although Free State North *UCP1* also appears to be comprised of a large portion of those coastal genetic clusters (which is likely why the genetic distance between Free State North and KZN is so low).
 
-We can actually look for putatively adaptive SNPs using {LEA}, as well, but the program is apparently highly sensitive to user parameters when the number of loci are small (small being a few thousand!) and the sample size is small (a few hundred!). This means our results will likely be a function of whatever parameters we decide to use, rather than a reflection of any real patterns, so it's best not to use it for this purpose.
+Overall, it looks like there's strong localized homogeneity in *UCP1* variation in *C. cynosuros*, and in the coastal *C. p. pygerythrus* (or *C. p. cloeti*), while the rest of the populations appear to be more variable.
+
+We can actually look for putatively adaptive SNPs using **`LEA`**, as well, but the program is apparently highly sensitive to user parameters when the number of loci are small (small being a few thousand!) and the sample size is small (a few hundred individuals!). This means our results will likely be a function of whatever parameters we decide to use, rather than a reflection of any real patterns, so it's best not to use it for this purpose.
 
 </details>
 
@@ -681,82 +724,66 @@ To test for isolation by distance in this genomic region - in other words, wheth
 
 The first step will be to construct our genetic distance matrix. This is relatively easy (in fact, we more or less did this in the section on F<sub>ST</sub>).
 
-First we need to filter out the samples from the Limpopo sanctuary (VSAI3005, VSAJ2008), since their trapping location (a wildlife rehabilitation center) does not match their genetic ancestry (in other words, they're not originally from Limpopo):
-```{r popgen-ibd-formatting,eval=F}
-UCP1_genindmat <- UCP1_genind[indNames(UCP1_genind) != "VSAI3005"]
-UCP1_genindmat <- UCP1_genindmat[indNames(UCP1_genindmat) != "VSAJ2008"]
+First we need to return to our `gagnon22.genind` object and make sure we've filtered out the samples from the Limpopo sanctuary (VSAI3005, VSAJ2008), since their trapping location (the Riverside Wildlife Rehabilitation Centre) does not match their genetic ancestry (in other words, they're not originally from Limpopo):
+```{r popgen-ibd-formatting}
+gagnon22.genind<-vcfR::vcfR2genind(gagnon22vcf,sep = "[|/]")
+adegenet::strata(gagnon22.genind) <- gagnon22pop[(match(adegenet::indNames(gagnon22.genind), gagnon22pop$sample)), ] 
+adegenet::setPop(gagnon22.genind) <- ~population
 
-#Let's see who's in here now...
-UCP1_genindmat@strata$sample
+gagnon22.genindmat <- gagnon22.genind[adegenet::indNames(gagnon22.genind) != "VSAI3005"]
+gagnon22.genindmat <- gagnon22.genindmat[adegenet::indNames(gagnon22.genindmat) != "VSAJ2008"]
 ```
 
-Now, we need to get our geographic distance. To do this, we'll rely on the 'vervet.loc' dataset that we used in our STRUCTURE analysis, which has GPS datapoints for each trapped individual:
-```{r popgen-ibd-gps,eval=F}
-vervet.loc<-read.csv("vervet_loc.txt",header=T,sep="\t") %>% mutate(sample=Animal_ID) %>% dplyr::select(sample,Lat,Long)
+Now, we need to get our geographic distance matrix ready. To do this, we'll rely on the `vervet.loc` dataset that we generated for our STRUCTURE analysis.
 
-#And for this we should get rid of the Caribbean and Ethiopian samples in the file (samples starting with "VWP" and "EA"):
-
-vervet.loc<-
-  vervet.loc %>%
-  filter(!str_detect(sample,"VWP")) %>%
-  filter(!str_detect(sample,"VE"))
-```
-
-Gotta make sure each matrix has got the same individuals. This code will directly compare them to see if there are any differences. It should be ok, but if you see differences you can either try correcting them yoruself or ask your supervisor what to do:
-```{r popgen-ibd-comparison1,eval=F}
-blah1<-as.vector(UCP1_genindmat@strata$sample)
+For this to work, we have to make sure each matrix will have the same individuals:
+```{r popgen-ibd-comparison1}
+blah1<-as.vector(gagnon22.genindmat@strata$sample)
 blah2<-as.vector(vervet.loc$sample)
 intersect(blah1,blah2)
 setdiff(blah1,blah2)
-#[1] "VSAF1012" "VSAM5007"
+setdiff(blah2,blah1)
 ```
 
-When I originally ran this, I was missing two sequenced monkeys in the `vervet.loc` file (oops!). Adding them was easy... VSAF1012 had the same location as VSAF1011 (since they were trapped at the same location). VSAM5007, though, will had to be added manually. The GPS point for VSAM5007 is S33 32 49 E25 42 30 (which in decimal degrees is -33.546944, 25.708333).
-
-The below code is adding these datapoints in the same order as they appear in the genetic data:
-```{r popgen-ibd-gps-correction,eval=F}
-vervet.loc<-
+Oops! Looks like we still need to remove our Riverside monkeys from `vervet.loc`:
+```{r popgen-ibd-geodistmatrixprep}
+vervet.loc.noriverside<-
   vervet.loc %>%
-  add_row(sample="VSAM5007", Lat=-33.546944, Long=25.708333, .before=54) %>%
-  add_row(sample="VSAF1012", Lat=-29.37472, Long=31.34889, .before=38)
+  dplyr::filter(sample != "VSAI3005") %>%
+  dplyr::filter(sample != "VSAJ2008")
 ```
 
-Ok, now let's test again whether they match:
-```{r popgen-ibd-comparison2,eval=F}
-blah1<-as.vector(UCP1_genindmat@strata$sample)
-blah2<-as.vector(vervet.loc$sample)
-intersect(blah1,blah2)
-setdiff(blah1,blah2)
+Now we can make our genetic distance matrix (using Nei's distance):
+```{r popgen-ibd-gendistmatrix}
+gagnon22.gendist<-poppr::nei.dist(gagnon22.genindmat)
 ```
 
-Looks good!
-
-Ok, now we can make our genetic distance matrix (using Nei's distance):
-```{r popgen-ibd-gendistmatrix,eval=F}
-library(poppr)
-UCP1_gendist<-nei.dist(UCP1_genindmat)
-```
-
-And here we'll make our geographic distance matrix (with distance measured here in kilometers):
-```{r popgen-ibd-geodistmatrix,warning=F,message=F,eval=F}
-library(raster)
-vervlocmat<-as.matrix(cbind(vervet.loc$Lat,vervet.loc$Long))
-vervlocmat<-pointDistance(vervlocmat, lonlat = TRUE)
+And here we'll make our geographic distance matrix (with distance measured in kilometers):
+```{r popgen-ibd-geodistmatrix,warning=F,message=F}
+vervlocmat<-as.matrix(cbind(vervet.loc.noriverside$lat,vervet.loc.noriverside$long))
+vervlocmat<-geodist::geodist(vervlocmat,measure="geodesic")
 ```
 
 And now we can use a Mantel test to see if the geographic and genetic distance matrices are strongly correlated among these 69 monkeys:
-```{r popgen-ibd-manteltest,eval=F}
-library(vegan)
-mantel(UCP1_gendist,vervlocmat,method="pearson",na.rm=TRUE)
+```{r popgen-ibd-manteltest}
+vegan::mantel(gagnon22.gendist,vervlocmat,method="pearson",na.rm=TRUE)
 ```
 
-Ok, so this is suggesting that the two matrices are very strongly positively correlated (p = 0.001) with a Mantel *r* of 0.4407. This is strong evidence that, among vervets, isolation by distance can explain a lot (44%) of the variation seen in this genomic region.
+These results suggest that the two matrices are very strongly positively correlated (p = 0.001) with a Mantel *r* of 0.4376. This is strong evidence that, among vervets in the southern expansion, isolation by distance can explain a lot (44%) of the variation seen in the *UCP1* region.
 
-Importantly, this is taken from the entire *UCP1* genomic region, which includes the coding and non-coding regions. It's possible we could get different results from the coding regions compared to the non-coding regions (for example, if the *UCP1* protein is relatively conserved, we'd expect to see less of a correlation with geographic distance when analyzing just the exons).
+Importantly, this is taken from the entire *UCP1* region, which includes the coding and non-coding regions. It's possible we could get different results from the coding regions compared to the non-coding regions (for example, if the *UCP1* protein is relatively conserved, we'd expect to see less of a correlation with geographic distance when analyzing just the exons).
 
 </details></details>
 
 <br>
+
+#### Identifying selection
+
+Comign soon!
+
+The pipeline created by Christian M. Gagnon and Christopher A. Schmitt also contains code for using the VCF data in `gagnon22vcf` to infer evidence of selection in the *UCP1* gene region. These will be included in a future version of the **`vervets`** package!
+
+In the meantime, the methods and code used to generating the inferences of selection published in [Gagnon *et al*. (2022)](https://doi.org/10.1098/rspb.2022.1254) from these data are available on [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z) and [Zenodo](https://zenodo.org/records/6672756).
 
 #### Isolating a gene of *your* choice
 
