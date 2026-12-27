@@ -92,6 +92,8 @@ In all, `vervmorph` in **`vervets`** v.`r packageVersion("vervets")` contains in
 <details>
   <summary>Details</summary>
 
+<img src="figs/schmitt_bucollection2016.png" alt="The BU Collection 2016 in Soetdoring Nature Reserve, image by Ryan Cadiz" style="margin-top: 15px; margin-bottom: 15px;">
+
 The second most important organizing variables is the `collection`, which identifies a particular research effort or field season that resulted in the collection of associated sets of measurements, biological samples, and downstream data. You can see the names of the different `collection` sets, and how many monkeys are associated with them, here:
 ```{r}
 summary(vervmorph$collection)
@@ -144,9 +146,12 @@ summary(vervmorph$measurer)
 
 The `measurer` provides the initials of the IVRC team member who collected the body measurements. The most prominent will be `TT` for Trudy R. Turner, `CAS` for Christopher A. Schmitt, and `JDC` for Jennifer Danzy Cramer (although there are several others, as well).
 
+<img src="figs/schmitt_bodybreadth1.png" alt="CAS measuring body breadth of a vervet, image by Ryan Cadiz" align="right" style="margin-left: 15px; margin-top: 15px; margin-bottom: 15px; width: 250px;"> 
+
 Although IVRC members strove for strong inter-observer reliability - both by following the 2009 measuring protocol of the [Bones & Behavior Working Group Protocol (2009)](https://wp.nyu.edu/csho/research/bones-and-behavior-working-group/) (see `?vervmorph` for descriptions of each measure aligned with that protocol for each variable) and by being trained directly by and conducting initial inter-observer reliability assessments with Dr. Turner herself - we've noticed that some measures that are less constrained by bony landmarks (like `body_breadth` and `sternal_notch_to_pubic_symphysis`) may be more difficult to align than others, in part due to the monkeys' own flexibility (i.e., both these measures involve stretching our the monkey to collect them, and it's possible some measurers stretch more or less than others).
 
 Checking the reliability for your variables of interest by `measurer` should be a first step in checking to make sure that the data are without observer bias... for example, let's see what happens if we investigate the inter-`measurer` variation in `body_breadth`, a measurement we know to have some wiggle by `measurer`, among just weanling (`dental age == "2"`) South African vervets:
+<div style="clear: both;"></div>
 ```{r}
 vervpalette<-c("deepskyblue","gold2","burlywood4","gray20","gray97","firebrick1")
 
@@ -164,22 +169,41 @@ vervmorph |>
   droplevels() |>
   ggplot(aes(y = body_breadth, x = measurer)) +
    ggdist::stat_halfeye(aes(color = measurer,
-    fill = after_scale(lighten(color, .5))),
-    adjust = 0.5, width = 0.6, .width = 0, justification = -.3, 
-    point_colour = NA) +
-  geom_boxplot(width = 0.25, aes(color = measurer, fill = after_scale(lighten(color, .5))),outlier.color = NA) +
-  geom_point(size = 2, alpha = .3, aes(color = measurer), position = position_jitter(seed = 1, width = .2)) + 
-  stat_summary(geom = "text", fun = "median",
-    aes(label = round(after_stat(y), 1),
-    color = stage(measurer, after_scale = darken(color, .1, space = "HLS"))),
-    family = "Helvetica", fontface = "bold", size = 4.5, vjust = -1.5) +
-  stat_summary(geom = "text", fun.data = add_sample,
-    aes(label = paste("n =", after_stat(label)),
-    color = stage(measurer, after_scale = darken(color, .1, space = "HLS"))),
-    family = "Helvetica", size = 4, hjust = 0, vjust = 0) +
+                            fill = after_scale(lighten(color, .5))),
+                            adjust = 0.5,
+                            width = 0.6,
+                            .width = 0,
+                            justification = -.3, 
+                            point_colour = NA) +
+  geom_boxplot(width = 0.25, 
+               aes(color = measurer, 
+                   fill = after_scale(lighten(color, .5))),
+               outlier.color = NA) +
+  geom_point(size = 2, 
+             alpha = .3,
+             aes(color = measurer),
+             position = position_jitter(seed = 1, width = .2)) + 
+  stat_summary(geom = "text",
+               fun = "median",
+               aes(label = round(after_stat(y), 1),
+                   color = stage(measurer, after_scale = darken(color, .1, space = "HLS"))),
+               family = "Helvetica",
+               fontface = "bold",
+               size = 4.5,
+               vjust = -1.5) +
+  stat_summary(geom = "text",
+               fun.data = add_sample,
+               aes(label = paste("n =", after_stat(label)),
+                   color = stage(measurer, after_scale = darken(color, .1, space = "HLS"))),
+               family = "Helvetica",
+               size = 4,
+               hjust = 0,
+               vjust = 0) +
   scale_color_manual(values = vervpalette, guide = "none") +
   scale_fill_manual(values = vervpalette, guide = "none") +
-  labs(x = "Measurer", y = "Body Breadth (cm)", title = "Variation in body breadth among weanling<br>South African vervets by IVRC measurer") +
+  labs(x = "Measurer",
+       y = "Body Breadth (cm)",
+       title = "Variation in body breadth among weanling<br>South African vervets by IVRC measurer") +
   theme(plot.title = ggtext::element_markdown()) +
   theme(axis.text.y = element_text(color = darken(vervpalette, .1, space = "HLS"), size = 12, face = "bold")) +
   coord_flip(xlim = c(1.2, NA), clip = "off") +
@@ -213,7 +237,7 @@ The point of this exercise is to convince you to do your due diligence in identi
 
 <br>
 
-### Measurement Types
+### Measurement types
 
 Within `vervmorph` are a number of different variables related to vervet morphology, each collected in various ways using various tools. We'll briefly go over some of them here (and make some pretty graphs while we're at it just to demonstrate some of the variation we see in them).
 
@@ -221,27 +245,135 @@ For greater detail about these measurements, please consult `?vervmorph`, the [B
 
 #### Body mass
 
+<details>
+  <summary>Details</summary>
+  
 One of the most important measurements is body mass (`mass_kg`), which we collect using a digital hanging scale, with the monkey placed in a weigh bag.
+
+</details> 
+
+<br>
 
 #### Tape measures
 
+<details>
+  <summary>Details</summary>
+  
+The most basic measurements we take, and which VCR measurers have been collecting the longest, are taken with a simple tape measure (available at most pharmacies or fabric stores in the United States) to the nearest half centimeter (cm).
+
+These include `body_length`, `head_tape`, `tail`, `upper_arm`, `lower_arm`, `hand`, `upper_leg`, `lower_leg`, `foot`, `body_breadth`, `chest_girth`, `waist_circumference`, `upper_arm_circumference`, `thigh_circumference`, and `sternal_notch_to_pubic_symphysis`.
+
+See `?vervmorph` for details on how we collect these measurements in the field.
+
+</details> 
+
+<br>
+
 #### Spreading caliper measures
+
+<details>
+  <summary>Details</summary>
+  
+Starting in the `UCLA South Africa 2010` collection, we began collecting added measurements with a spreading caliper (bought from the sadly now-defunct Paleo-Tech Concepts, but still available online through [other platforms](https://www.francecasts.com/osteometrics-1?pgid=kz90mlu0-a2ed8e72-09e7-479f-bfdd-1d67e6e5bb05)). These are are measured to the nearest tenth of a centimeter (cm).
+
+These include `head_length`, `head_breadth`, `head_height`, `shoulder_breadth`, `biiliac_breadth`, `knee_breadth`, and `elbow_breadth.`
+
+See `?vervmorph` for details on how we collect these measurements in the field.
+
+</details> 
+
+<br>
 
 #### Digital caliper measures
 
+<details>
+  <summary>Details</summary>
+  
+Starting in the `UCLA South Africa 2010` collection, we began collecting added measurements with a [Mitutoyo ABSOLUTE Digimatic Caliper](https://www.mitutoyo.com/products/small-tool-instruments-and-data-management/calipers/digimatic-calipers/absolute-digimatic-caliper/?_gl=1*7gvcdg*_up*MQ..*_ga*MTMwMzQ0MTQ5NC4xNzk4MzExMjc1*_ga_TS5QB24TR1*czE3OTgzMTEyNzQkbzEkZzEkdDE3OTgzMTEyOTUkajM5JGwwJGg1NjMyODE2NzU.). These are are measured to the nearest hundredth of a millimeter (mm).
+
+These include `canine_length`, `secondigit_left`, `fourthdigit_left`, `secondigit_right`, `fourthdigit_right`, and `penis_length`.
+
+See `?vervmorph` for details on how we collect these measurements in the field.
+
+</details> 
+
+<br>
+
 #### Lange caliper measures
 
+<details>
+  <summary>Details</summary>
+  
+Starting in the `BU South Africa 2016` collection, we began collecting added measurements with a [Lange Skinfold Caliper](https://langecaliper.com). These are are measured to the nearest half millimeter (mm).
+
+These include `sf_subscap`, `sf_aboveumbil`, `sf_belowumbil`, `sf_midbiceps`, `sf_suprailiac`.
+
+See `?vervmorph` for details on how we collect these measurements in the field.
+
+</details> 
+
+<br>
+
 #### Orchidometer
+
+<details>
+  <summary>Details</summary>
+  
+Starting in the `UCLA South Africa 2010` collection, we began collecting added measurements of testis volume (`testis_volume`) using an [orchidometer](https://accuratesurgical.com/urology-infertility-test-size-orchidometer/orchidometer/), which is a standard and widely available human biomedical tool used for the same purpose.
+
+Measurements are constrained by the volumes available on the orchidometer, which are expressed in milliliters (ml).
+
+See `?vervmorph` for details on how we collect these measurements in the field.
+
+</details> 
+
+<br>
 
 ### Other variables
 
 #### `parity_status`
 
+<details>
+  <summary>Details</summary>
+  
+In female savanna monkeys, parity status may be roughly estimated based on nipple length/morphology. Lactation status may also be noted in `morph_comments` when parity status is checked, as lactating females will often express a small amount of milk when the nipple is palpated. Pregnancy status may also be noted when there is time for the veterinarian to do a proper assessment via palpation, although this is rare in the dataset.
+
+When possible measurers will estimate parity status for all females that do not appear nulliparous; in other words, females who have nipple morphology consistent with never having nursed, in which case the nipples are indistinguishable from those seen in males). Generally, females in `dental_age` 1-3 are assumed nulliparous.
+
+`parity_status` generally has three categories:
+
+* `nulliparous`, in which the nipples are indistinguishable from those of males, indicating a lack of having ever nursed.
+* `primiparous`, in which the nipples are slightly raised, indicative of having just begun to nurse.
+* `multiparous`, in which the nipples are elongated, indicative of having nursed extensively, multiple times.
+
+When possible measurers estimate and note parity status for all females that do not appear nulliparous; in other words. Generally, females in `dental_age` 1-3 are assumed nulliparous and this is not noted.
+
+In cases where a veterinarian assesses pregnancy status, or in which nipple morphology indicates nursing but may be indistinguishable between `primiparous` or `multiparous`, `parity_status` may be noted simply as `parous`.
+
+Unfortunately, on high-volume trapping days, nipple morphology may not be noted due to time constraints, in which case parity status will be noted as `NA`.
+
+</details> 
+
+<br>
+
 #### `morph_comments`
+
+<details>
+  <summary>Details</summary>
+  
+
+</details> 
+
+<br>
 
 #### Human impact variables
 
-####
+<details>
+  <summary>Details</summary>
+
+</details> 
+
+<br>
 
 ## Teaching/Replication datasets
 

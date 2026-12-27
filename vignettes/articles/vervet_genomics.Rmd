@@ -570,7 +570,7 @@ install.packages(c("fields","RColorBrewer","mapplots"))
 BiocManager::install("LEA",force=T)
 ```
 
-In order to use our VCF data, we'll use the package [**`LEA`**](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12382).
+In order to use our VCF data, we'll use the package [**`LEA`**](https://onlinelibrary.wiley.com/doi/10.1111/1755-0998.13366).
 
 The first step is that we need to convert our VCF to the `geno` format. To do this, manually, you'd need to briefly download the `gagnon22vcf` file to your computer (sadly, **`LEA`** does not accept `vcfR` objects), so that it can be read into **`LEA`**'s conversion function, `vcf2geno`:
 ```{r popgen-structure-format,warning=F,eval=F}
@@ -599,33 +599,30 @@ This is much easier to visualize than explain (note that running the *snmf* code
 ```{r popgen-structure-prelim,eval=F}
 gagnon22.snmf = LEA::snmf("gagnon22.geno",K=1:20,ploidy=2,entropy=T,repetitions=10,alpha=100,project="new",seed=214)
 
-png("~/fuzzyatelin.github.io/vervets/vignettes/articles/figs/gagnon22_crossentropycrit.png",res=300,width=5,height=5,units="in")
 LEA::plot(gagnon22.snmf, col = "blue4", cex = 1.4, pch = 19)
-dev.off()
 ```
 
-![](figs/gagnon22_crossentropycrit.png)
+<img src="figs/gagnon22_crossentropycrit.png" alt="Cross-entropy criteria for K = 1-20 clusters for the gagnon22geno vervet *UCP1* dataset." style="margin-top: 15px; margin-bottom: 15px; width: 500px;">
+
 In this case, it looks like we've got a gradual plateau down to 10, which then jumps and lowers before gradually rising again. In this case, 10 should be the selected value for K. Typically, a gradual slide in values suggests that there is a potentially important role for isolation-by-distance processes in the history of this gene region for vervets (in other words, genetic drift might be a major explanation for the patterns of variation we see in this gene region). We'll test for isolation by distance, as well, a bit later.
 
 We can also take a look at all the different runs of K = 10 to see which has the lowest cross-entropy (which turns out to be run 6):
-```{r popgen-structure-clusterrun}
+```{r popgen-structure-clusterrun,eval=F}
 LEA::cross.entropy(gagnon22.snmf, K = 10)
 ```
 
 So let's take a look at K=10 clusters (in run 6):
 ```{r popgen-structure-clusterdef,eval=F}
-qmatrix = LEA::Q(gagnon22.snmf, K = 10, run = 6)
+gagnon22qmatrix = LEA::Q(gagnon22.snmf, K = 10, run = 6)
 ```
 
 And let's visualize this in a STRUCTURE-type barplot (note that, with new runs, slightly different orders of cluster assignments are made, meaning that color assignments in the present code may not match with newly-run clusters):
 ```{r popgen-structure-barplot,fig.height=3,fig.width=10,eval=F}
-png("~/fuzzyatelin.github.io/vervets/vignettes/articles/figs/gagnon22_structurebar.png",res=300,width=8,height=3.5,units="in")
-barplot(t(qmatrix), col = c("olivedrab","yellowgreen","pink","lightpink2","purple4","purple2","seagreen3","darkgreen","seagreen","forestgreen"), border = 1, space = 0,
+barplot(t(gagnon22qmatrix), col = c("olivedrab","yellowgreen","pink","lightpink2","purple4","purple2","seagreen3","darkgreen","seagreen","forestgreen"), border = 1, space = 0,
 xlab = "Individuals", ylab = "Admixture coefficients", names.arg = gagnon22pop$sample, las = 2, cex.names = 0.5)
-dev.off()
 ```
 
-![](figs/gagnon22_structurebar.png)
+<img src="figs/gagnon22_structurebar.png" alt="STRUCTURE barplot for K = 10 clusters for the gagnon22geno vervet *UCP1* dataset." style="margin-top: 15px; margin-bottom: 15px;">
 
 So I've colored these intentionally so that the *C. p. hilgerti*-specific clusters appear purple, the *C. cynosuros*-dominant clusters appear pink, and the *C. p. pygerythrus*-dominant clusters are in green. Clusters that predominate in the coastal *pygerythrus* grouping are in yellow/green. This clustering pattern that isn't quite what we expected, and it's actually a bit hard to tell in this view though where things are common... I think this is a reflection of isolation by distance, in that we don't have clear regional clusters so much as gradual shifts over the landscape from one set of clusters to another.
 
@@ -643,7 +640,7 @@ vervet.loc<-
 
 sample=gagnon22pop$sample
 population=gagnon22pop$population
-qmatrix2<-as.data.frame(cbind(sample,population,qmatrix)) %>% filter(population != "Limpopo")
+qmatrix2<-as.data.frame(cbind(sample,population,gagnon22qmatrix)) %>% filter(population != "Limpopo")
 
 qmatrix3<-full_join(qmatrix2,vervet.loc,by="sample") %>%
   na.exclude() %>%
@@ -701,7 +698,7 @@ print(piemap)
 tmap_save(piemap,"~/fuzzyatelin.github.io/vervets/vignettes/articles/figs/structure_piemap.png",units="in",dpi=300,height=7,width=7)
 ```
 
-![](figs/structure_piemap.png)
+<img src="figs/structure_piemap.png" alt="Piemap of STRUCTURE clusters for K = 10 clusters for the gagnon22geno vervet *UCP1* dataset mapped onto mean population geolocations in Africa." style="margin-top: 15px; margin-bottom: 15px;">
 
 That's a bit better. Now we can see that there is one *UCP1* cluster (purple) that is mostly in *C. p. hilgerti* in East Africa (and that very little of the *UCP1* clusters predominant in South Africa are found in East Africa). We can also see that there's much more commonality between *UCP1* variation in *C. p. hilgerti* and *C. cynosuros* (predominant clusters colored pink) than with *UCP1* variation within South African *C. p. pygerythrus* (which perhaps fits with the observations of Svardal *et al*. (2017) of high admixture overall between *C. p. hilgerti* and *C. cynosuros*; or could be related to difference in *UCP1* functionality).
 
@@ -713,7 +710,7 @@ We can actually look for putatively adaptive SNPs using **`LEA`**, as well, but 
 
 </details>
 
-<br>
+<br><br>
 
 #### Testing for Isolation by Distance
 
@@ -773,34 +770,43 @@ These results suggest that the two matrices are very strongly positively correla
 
 Importantly, this is taken from the entire *UCP1* region, which includes the coding and non-coding regions. It's possible we could get different results from the coding regions compared to the non-coding regions (for example, if the *UCP1* protein is relatively conserved, we'd expect to see less of a correlation with geographic distance when analyzing just the exons).
 
-</details></details>
+</details>
+
+</details>
 
 <br>
 
 #### Identifying selection
 
-Comign soon!
+<details>
+  <summary>Details</summary>
+
+Coming soon!
 
 The pipeline created by Christian M. Gagnon and Christopher A. Schmitt also contains code for using the VCF data in `gagnon22vcf` to infer evidence of selection in the *UCP1* gene region. These will be included in a future version of the **`vervets`** package!
 
-In the meantime, the methods and code used to generating the inferences of selection published in [Gagnon *et al*. (2022)](https://doi.org/10.1098/rspb.2022.1254) from these data are available on [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z) and [Zenodo](https://zenodo.org/records/6672756).
+In the meantime, the methods and code used to generate the inferences of selection published in [Gagnon *et al*. (2022)](https://doi.org/10.1098/rspb.2022.1254) from these data are available on [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z) and [Zenodo](https://zenodo.org/records/6672756).
 
-#### Isolating a gene of *your* choice
+</details>
+
+<br>
+
+#### Isolating a gene/region of *your* choice
 
 <details>
   <summary>Details</summary>
 
-To isolate a gene of choice from the whole genome savanna monkey data, you can use *tabix* (found in the non-***R*** program *htslib*) in tandem with the data archived in *Ensembl*. The easiest way to download *htslib* and many other bioinformatics programs is via [homebrew](https://brew.sh/). We'll demonstrate here using the code we used to generate our *UCP1* VCF file, `gagnon22vcf`.
+To isolate a gene of choice from the whole genome savanna monkey data, you can use *tabix* (found in the non-***R*** program *htslib*) in tandem with the data archived in the European Variation Archive (EVA) and gene annotation details available on *Ensembl*. The easiest way to download *htslib* and many other bioinformatics programs is via [homebrew](https://brew.sh/). We'll demonstrate here using the code we used to generate our *UCP1* VCF file, `gagnon22vcf`.
 
 Our resource of choice for vervet genomic data has been the [*Ensembl Genome Browser*](https://mart.ensembl.org/Chlorocebus_sabaeus/Info/Index).  *Emsembl* recently updated their servers and webpage in a way that makes this a much less useful resource; thankfully, the old version of *Ensembl* is still available and will be linked here. 
 
-Always remember to double check the *version* of the reference genome you're using for coordinates. Here, we use the ChlSab1.1 reference genome, in which  the *UCP1* gene region is on chromosome 7, with the following positions: **7:87,492,195-87,502,665**. For the analyses in Gagnon *et al*. (2022), we added 10k base pairs to each end of the gene in order to capture any up or downstream cis-regulatory regions.
+Always remember to double check the *version* of the reference genome you're using for coordinates. Here, we use the *ChlSab1.1* reference genome, in which  the *UCP1* gene region is on chromosome 7, with the following positions: **7:87,492,195-87,502,665**. For the analyses in Gagnon *et al*. (2022), we added 10k base pairs to each end of the gene in order to capture any upstream or downstream cis-regulatory regions.
 
 In the code below, we first isolate the *UCP1* gene from the whole genome data. Then, we subset the data to include just the three southern expansion populations. In our analyses, we also isolate the data separately for analyses of specific taxa or subpopulations, but these will not be explicitly included in the code below (as they replicate the code presented with no changes other than population name). Finally, we get a list of variants from our isolated region that we can use for all downstream analyses.
 
 We use *tabix* to first separate out the gene region from the whole genome VCF, along with potential regulatory regions 10kb up and downstream of the gene. Note, here, that in the vervet dataset chromosome name is not simply a number, but has the prefix 'CAE' appended (i.e., for chromosome 7, instead of '7' it's 'CAE7'):
 
-Here is the code to download the VCF file from the EVA online repository. Beware: this file is large (a little over 396 MB):
+Here is the code to download the VCF file from the EVA online repository. Beware: this file is large (a little over 2 GB):
 ```{bash download-vcf, eval = F, echo = T, class.source="sccCode"}
 wget https://ftp.ebi.ac.uk/pub/databases/eva/PRJEB22988/Svardal_et_al_2017_vervet_monkey_SNPs_imputed_phased.vcf.gz
 ```
@@ -837,9 +843,9 @@ grep -c "^##" vervUCP1.full.vcf
 
 If running this code to replicate our analyses from the manuscript on *UCP1* should see 865 lines in the VCF file (in response to the first command), only 38 of which are metadata headlines (in response to the second command). That means there are 826 lines representing individual variant calls in the *UCP1* gene region, for 163 individual vervets in the full dataset. Humans have about 208 variants in the gene alone, so we've got a lot of variation to work with.
 
-To isolate a set of vervets from the VCF file - like the southern expansion (*pygerythrus*,*cynosuros*, and *hilgerti*) -  we'll need to download `gagnon22pop` as a text file and then search for the three taxonomic indicators simultaneously using the 'egrep' command to crate an `animal_id` list:
+To isolate a set of vervets from the VCF file - like the southern expansion (*C. p. pygerythrus*,*C. cynosuros*, and *C. p. hilgerti*) -  we'll need to download `gagnon22pop` as a text file and then search for the three taxonomic indicators simultaneously using the 'egrep' command to crate an `animal_id` list:
 ```{bash subset-se, eval = F, echo = T, class.source="sccCode"}
-egrep -w 'pygerythrus|cynosuros|hilgerti' vervet.population.panel | cut -f1 > SEexp.samples.list
+egrep -w 'pygerythrus|cynosuros|hilgerti' gagnon22pop | cut -f1 > SEexp.samples.list
 ```
 
 Then you can use `vcftools` to subset the VCF accordingly to create a VCF file that just contains the monkeys from the southern expansion:
@@ -848,7 +854,7 @@ vcftools --vcf vervUCP1.full.vcf --keep SEexp.samples.list --recode --out seUCP1
 mv seUCP1.recode.vcf seUCP1.vcf
 ```
 
-Now, if you wanted to, for example, run this analytical pipeline on another gene, you'd simply note the positions on *Ensembl* (again adding some additional flanking regions to capture cis-regulatory variation), and enter them in the appropriate line of code! 
+Now, if you wanted to, for example, run this analytical pipeline on another gene, you'd simply note the positions on *Ensembl* (again adding some additional flanking regions to capture cis-regulatory variation), and enter them in the appropriate line of code. After that, you can run the VCF through the same analyses, above, to learn more about variation in that gene region among vervets!
 
 </details>
 

@@ -190,7 +190,7 @@ See publications list for `UCLA South Africa 2010`.
 
 **Associated Datasets in `vervets`**: `vervsource`, `vervmorph`, `turner18`, `gagnon22vcf`/`gagnon22pop`, `svardal17pop`
 
-**Summary** This collection sampled 500 wild vervets (*Chlorocebus pygerythrus*) living in multiple sites across South Africa, and ranged from May 2010 through December 2010. The collection team was led in the field by Trudy R. Turner and J. Paul Grobler, with UCLA postdoc Christopher A. Schmitt leading the field team in September 2010; Yoon Jung coordinated at UCLA, with Anna J. Jasinska and Nelson B. Freimer supervising. These collections also produced quite a few theses, including the M.A. thesis of Tegan Gaetano and Ph.D. thesis of Jennifer Danzy Cramer under the advisement of Trudy R. Turner at University of Wisconsin, Milwaukee; the M.S. theses of Max Dippel, Yinuo Mao, and Erica Sun and Ph.D. thesis of Christian M. Gagnon under the advisement of Christopher A. Schmitt at Boston University.
+**Summary** This collection sampled 500 wild vervets (*Chlorocebus pygerythrus*) living in multiple sites across South Africa, and ranged from May 2010 through December 2010. The collection team was led in the field by Trudy R. Turner and J. Paul Grobler, with UCLA postdoc Christopher A. Schmitt leading the field team in September 2010; Yoon Jung coordinated at UCLA, with Anna J. Jasinska and Nelson B. Freimer supervising. These collections also produced quite a few theses, including the M.A. thesis of Tegan Gaetano and Ph.D. thesis of Jennifer Danzy Cramer under the advisement of Trudy R. Turner at University of Wisconsin, Milwaukee; the M.S. theses of Max Dippel, Yinuo Mao, and Erica Sun and Ph.D. thesis of Christian M. Gagnon under the advisement of Christopher A. Schmitt at Boston University; and to the Ph.D. thesis of Maryjka B. Blaszczyk under the advisement of Anthony Di Fiore at New York University.
 
 These collections in 2010 represent (along with St. Kitts & Nevis 2011) the primary collections associated with the NIH funding (*Integrated Genetic and Genomic Resources for a Model System*: NIH R01 RR016300, 2009-2011) that formally connected Nelson Freimer's work with Anna J. Jasinska (among many others) building *Chlorocebus sabaeus* as a model genetic system at the Vervet Research Colony and on St. Kitt's & Nevis (this was the goal of the first ~10 years of the grant NIH R01 R016300 to Freimer, initially called *A Vervet Monkey (*Cercopithecus aethiops*) Genetic Map*, first awarded in 2001) with Trudy R. Turner's collections to create the International Vervet Research Consortium.
 
@@ -230,7 +230,15 @@ Field assistants included: Elzet van Answagen, Maryjka B. Blaszczyk, Willem G. C
 
 * Warren WC, Jasinska AJ, Garcia-Perez R, Svardel H, Tomlinson C, Rocchi M, Archidiacono N, Capozzi O, Minx P, Montague MJ, Kyung K, Hillier LW, Kremitzki M, Graves T, Chiang C, Hughes J, Tran N, Wang Y, Ramensky V, Choi O, Jung YJ, Schmitt CA, Juretic N, Wasserscheid J, Turner TR, Wiseman RW, Tuscher JJ, Karl JA, Schmitz JE, Zahn R, O’Connor DH, Redmond E, Nisbett A, Jacquelin B, Müller-Trutwin MC, Brenchley JM, Dione M, Antonio A, Schroth GP, Kaplan JR, Jorgensen MJ, Thomas GWC, Hahn MW, Raney B, Aken B, Schmitz J, Churakov G, Noll A, Stanyon R, Webb D, Thibaud-Nissen F, Nordborg M, Marques-Bonet T, Dewar K, Weinstock GM, Wilson RK, and Freimer NB. 2015. The genome of the vervet (*Chlorocebus aethiops sabaeus*). *Genome Research* 25: 1921-1933. [DOI: 10.1101/gr.192922.115](https://doi.org/10.1101/gr.192922.115)
 
+* Blaszczyk MB. 2016. Personality and niche specialization in wild vervet monkeys. Ph.D. Thesis, New York University.
+
+* Blaszczyk MB. 2017. Boldness towards novel objects predicts predator inspection in wild vervet monkeys. *Animal Behaviour* 123: 91-100. [DOI: 10.1016/j.anbehav.2016.10.017](https://doi.org/10.1016/j.anbehav.2016.10.017)
+
+* Buechler CR, Bailey AL, Weiler AM, Barry GL, Breitbach ME, Stewart LM, Jasinska AJ, Freimer NB, Apetrei C, Phillips-Conroy JE, Jolly CJ, Rogers J, Freidrich TC, and O'Connor DH. 2017. Seroprevalence of Zika virus in wild African green monkeys and baboons. *Msphere* 2(2): 1128. [DOI: 10.1128/msphere.00392-16](https://doi.org/10.1128/msphere.00392-16) 
+
 * Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, and Nordborg M. 2017. Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. *Nature Genetics* 49: 1705–1713. [DOI: 10.1038/ng.3980](https://doi.org/10.1038/ng.3980)
+
+* Blaszczyk MB. 2018. Consistency in social network position over changing environments in a seasonally breeding primate. *Behavioral Ecology and Sociobiology* 72(1): 11. [DOI: 10.1007/s00265-017-2425-y](https://doi.org/10.1007/s00265-017-2425-y)
 
 * Coetzer WG, Turner TR, Schmitt CA, and Grobler JP. 2018. Adaptive genetic variation at three loci in South African vervet monkeys (*Chlorocebus pygerythrus*) and the role of selection within Primates. *PeerJ* 6: e4953. [DOI: 10.7717/peerj.4953](https://doi.org/10.7717/peerj.4953)
 
@@ -259,9 +267,9 @@ Field assistants included: Elzet van Answagen, Maryjka B. Blaszczyk, Willem G. C
 
 **Associated Datasets in `vervets`**: `vervsource`, `vervmorph`, `turner18`, `svardal17pop`
 
-**Summary** This first IVRC collection on St. Kitts lasted one week and involved sampling 301 green monkeys (*Chlorocebus sabaeus) at both the captive facility at the St. Kitts Biomedical Research Foundation (n = 152), then led by and with the coorperation of Dr. Eugene Redmond, and wild animals across the island of St. Kitts (n = 149) under the supervision of Dr. Trudy R. Turner. Yoon Jung at UCLA provided logistical support.
+**Summary** This first IVRC collection on St. Kitts lasted one week and involved sampling 301 green monkeys (*Chlorocebus sabaeus) at both the captive facility at the St. Kitts Biomedical Research Foundation (n = 152), then led by and with the coorperation of Dr. Eugene Redmond and Dr. Matthew Lawrence, and wild animals across the island of St. Kitts (n = 149) under the supervision of Dr. Trudy R. Turner. Yoon Jung at UCLA provided logistical support. This collection also contributed to the Ph.D. thesis of Kerry M. Dore under the advisement of Trudy R. Turner at University of Wisconsin, Milwaukee.
 
-Field assistants included: Jennifer Danzy Cramer, Oliver "Pess" Morton, and Alexis Nisbett
+Field assistants included: Jennifer Danzy Cramer, Kerry Dore, Oliver "Pess" Morton, and Alex Nisbett
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VWP00001-VWP00118`** (wild), **`SKBRF_....`** (captive).
 
@@ -283,6 +291,8 @@ Turner *et al*. (2016) additionally acknowledge with gratitude the help of and d
 
 **References**
 
+* Dore KM. 2013. An anthropological investigation of the dynamic human-vervet monkey (*Chlorocebus aethiops sabaeus*) interface in St. Kitts, West Indies. Ph.D. Thesis, University of Wisconsin - Milwaukee.
+
 * Yildirim S, Yeoman CJ, Janga SC, Thomas SM, Ho M, Leigh SR, Primate Microbiome, White BA, Wilson BA, and Stumpf RM. 2014. Primate vaginal microbiomes exhibit species specificity without universal *Lactobacillus* dominance. *The ISME Journal* 8(12): 2431-2444. [DOI: 10.1038.ismej.2014.90](https://doi.org/10.1038/ismej.2014.90)
 
 * Turner TR, Cramer JD, Nisbett A, and Gray JP. 2016. A comparison of adult body size between captive and wild vervet monkeys (*Chlorocebus aethiops sabaeus*) on the island of St. Kitts. *Primates* 57: 211-220. [DOI: 10.1007/s10329-015-0509-8](https://doi.org/10.1007/s10329-015-0509-8)
@@ -301,7 +311,7 @@ Turner *et al*. (2016) additionally acknowledge with gratitude the help of and d
 
 **Summary** The collection team was led by Dr. David Jentsch, Dr. Trudy R. Turner, and Dr. Nelson B. Freimer, and consisted of then-Ph.D. student Dr. Stephanie Groman and postdoc Dr. Christopher A. Schmitt with Oliver "Pess" Morton.
 
-Field assistants included: Stephanie Groman, Oliver "Pess" Morton.
+Field assistants included: Jennifer Danzy Cramer, Stephanie Groman, Oliver "Pess" Morton.
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VWP....`**.
 
@@ -309,7 +319,7 @@ Field assistants included: Stephanie Groman, Oliver "Pess" Morton.
 
 **Other Details** Unlike in African collections, trapping on St. Kitts & Nevis involves the hiring of local commercial trappers who set up and bait large wire-mesh traps are set up in forested locations. When vervets are needed, trappers manually close the traps and sedate the animals. Entire groups of animals are trapped at once.
 
-**Acknowledgements**
+**Acknowledgements** Acknowledgements are made to Dr. Eugene Redmond and the staff of the St. Kitts Biomedical Research Foundation who worked with the team while conducting this research. Gratitude to Yoon Jung, project manager for this collection. Protocols were approved by the Animal Research Committee at UCLA (Protocol 2009-053-02A) and the IACUC of the St. Kitts Research Foundation.
 
 **Funding Details** NIH R01 RR016300 (PI Freimer).
 
@@ -372,6 +382,12 @@ Field assistants included:
 **Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
 
 **References**
+
+Ma D, Jasinska AJ, Feyertag F, Wijewardana V, Kristoff J, He Tianyu, Raehtz K, Schmitt CA, Jung Y, Dione M, Antonio M, Tracy R, Turner T, Robertson DL, Pandrea I, Freimer NB, and Apetrei C. 2014. Factors associated with SIV transmission in a natural African nonhuman primate host in the wild. *Journal of Virology* 88(12): 6778-6792. [DOI: 10.1128/JVI.03606-13](https://doi.org/10.1128/JVI.03606-13)
+
+Senghore M, Bayliss S, Kwambana-Adams B, Foster-Nyarko E, Manneh J, Dione M, Badji H, Ebruke C, Dought E, Thorpe H, Jasinska A, Schmitt C, Cramer J, Turner T, Weinstock G, Freimer N, Pallen M, Feil E, Antonio M. 2016. Whole-genome sequencing reveals transmission of Staphylococcus aureus from humans to green monkeys in The Gambia. *Applied Environmental Microbiology* 82(19): 5910-5917. [DOI: 10.1128/aem.01496-16](https://doi.org/10.1128/aem.01496-16)
+
+* Buechler CR, Bailey AL, Weiler AM, Barry GL, Breitbach ME, Stewart LM, Jasinska AJ, Freimer NB, Apetrei C, Phillips-Conroy JE, Jolly CJ, Rogers J, Freidrich TC, and O'Connor DH. 2017. Seroprevalence of Zika virus in wild African green monkeys and baboons. *Msphere* 2(2): 1128. [DOI: 10.1128/msphere.00392-16](https://doi.org/10.1128/msphere.00392-16) 
 
 * Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, and Nordborg M. 2017. Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. *Nature Genetics* 49: 1705–1713. [DOI: 10.1038/ng.3980](https://doi.org/10.1038/ng.3980)
 

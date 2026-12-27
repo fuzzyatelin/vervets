@@ -4,6 +4,7 @@
 # vervets <a href="https://fuzzyatelin.github.io/vervets/"><img src="man/figures/logo.png" align="right" height="139" alt="vervets website" /></a>
 
 <!-- badges: start -->
+
 <!-- badges: end -->
 
 The goal of *vervets* is to provide users with an easy and simple way to
@@ -376,7 +377,8 @@ Additional currently available datasets include:
 Coming additions for future builds of this package may include or direct
 users to links to:
 
-- Hormone data derived from hair (testosterone, cortisol, progesterone)
+- Hormone data derived from hair (testosterone, cortisol, estradiol,
+  progesterone)
 - Mitogenome sequence data
 - Gut microbiome data
 - Oral microbiome data

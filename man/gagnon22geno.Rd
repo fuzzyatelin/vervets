@@ -17,9 +17,9 @@ gagnon22geno
 A geno-formatted file representing a subset of the IVRC SNP data around the \emph{UCP1} gene region for 73 savanna monkeys representing the southern expansion of the genus from Kenya through South Africa.
 }
 \details{
-This file can be derived from gagnon22vcf directly, but requires saving the VCF to computer. This file bypasses that process.
+This file can be derived from gagnon22vcf directly, but requires saving the VCF to computer. This file bypasses that process. This filetype is required for STRUCTURE-like analyses in the package LEA.
 
-Instructions for using this VCF to isolate particular regions of the genome for analysis comparable to Gagnon \emph{et al}. 2022 are available in the associated vignette.
+Instructions on how to generate this file directly from a VCF file are available in the associated vignette.
 }
 \references{
 Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP, Turner TR, Schmitt CA. Evidence of selection in UCP1 gene region suggests local adaptation to irradiance rather than cold temperatures in savanna monkeys (Chlorocebus spp.). \emph{Proceedings of the Royal Society B} 289: 20221254. \url{https://doi.org/10.1098/rspb.2022.1254}

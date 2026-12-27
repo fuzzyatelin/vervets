@@ -155,7 +155,7 @@ Additional currently available datasets include:
 
 Coming additions for future builds of this package may include or direct users to links to:
 
-* Hormone data derived from hair (testosterone, cortisol, progesterone)
+* Hormone data derived from hair (testosterone, cortisol, estradiol, progesterone)
 * Mitogenome sequence data
 * Gut microbiome data
 * Oral microbiome data
