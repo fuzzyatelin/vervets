@@ -336,21 +336,34 @@ See `?vervmorph` for details on how we collect these measurements in the field.
 <details>
   <summary>Details</summary>
   
-In female savanna monkeys, parity status may be roughly estimated based on nipple length/morphology. Lactation status may also be noted in `morph_comments` when parity status is checked, as lactating females will often express a small amount of milk when the nipple is palpated. Pregnancy status may also be noted when there is time for the veterinarian to do a proper assessment via palpation, although this is rare in the dataset.
+In female savanna monkeys, `parity status` may be roughly estimated based on nipple length/morphology. Lactation status may also be noted in `morph_comments` when `parity status` is checked, as lactating females will often express a small amount of milk when the nipple is palpated. Pregnancy status may also be noted when there is time for the veterinarian to do a proper assessment via palpation, although this is rare in the dataset.
 
-When possible measurers will estimate parity status for all females that do not appear nulliparous; in other words, females who have nipple morphology consistent with never having nursed, in which case the nipples are indistinguishable from those seen in males). Generally, females in `dental_age` 1-3 are assumed nulliparous.
+When possible, measurers will estimate `parity status` for all females that do not appear `nulliparous`; in other words, females who have nipple morphology consistent with never having nursed, in which case the nipples are indistinguishable from those seen in males.
 
 `parity_status` generally has three categories:
 
-* `nulliparous`, in which the nipples are indistinguishable from those of males, indicating a lack of having ever nursed.
-* `primiparous`, in which the nipples are slightly raised, indicative of having just begun to nurse.
-* `multiparous`, in which the nipples are elongated, indicative of having nursed extensively, multiple times.
+<img src="figs/nulliparous.png" alt="Nipples of a nulliparous female vervet at dental age 3 from Gariep Dam." align="right" style="margin-left: 15px; margin-top: 10px; margin-bottom: 10px; width: 150px;"> 
 
-When possible measurers estimate and note parity status for all females that do not appear nulliparous; in other words. Generally, females in `dental_age` 1-3 are assumed nulliparous and this is not noted.
+* `nulliparous`, in which the nipples are indistinguishable from those of males, indicating a lack of having ever nursed. Generally, females in `dental_age` 1-3 are assumed `nulliparous`. `parity_status` may vary for females in `dental_age` 4-6 depending on the site/location, presumably due to variation in resource abundance and caloric intake.
+<div style="clear: both;"></div>
 
-In cases where a veterinarian assesses pregnancy status, or in which nipple morphology indicates nursing but may be indistinguishable between `primiparous` or `multiparous`, `parity_status` may be noted simply as `parous`.
+<img src="figs/primiparous.png" alt="Nipples of a primiparous female vervet at dental age 5 from Gariep Dam." align="right" style="margin-left: 15px; margin-top: 10px; margin-bottom: 10px; width: 150px;"> 
 
-Unfortunately, on high-volume trapping days, nipple morphology may not be noted due to time constraints, in which case parity status will be noted as `NA`.
+* `primiparous`, in which the nipples are slightly raised, indicative of having just begun to nurse. These nipples may also express milk upon palpation, indicative of current lactation (which itself may be an indicator of pregnancy or having an infant or young juvenile). Females in `dental_age` 4-7 may be `primiparous` depending on the site/location, presumably due to variation in resource abundance and caloric intake.
+<div style="clear: both;"></div>
+
+<img src="figs/multiparous.png" alt="Nipples of a multiparous female vervet at dental age 6 from Gariep Dam." align="right" style="margin-left: 15px; margin-top: 10px; margin-bottom: 10px; width: 150px;">
+
+* `multiparous`, in which the nipples are elongated, indicative of having nursed extensively, multiple times. These nipples may also express milk upon palpation, indicative of current lactation (which itself may be an indicator of pregnancy or having an infant or young juvenile). The nipples of `multiparous` females may also have unique melanated markings, lengths, and individual morphologies that enable individual identification of reproductive-age females in the field.
+<div style="clear: both;"></div>
+
+When possible the `measurer` will estimate and note parity status for all females that do not appear `nulliparous`; in other words. Generally, females in `dental_age` 1-3 are assumed `nulliparous` and this is not noted explicitly in the `morph_comments`; generally, nulliparity is only noted in dental adults where this is relatively unusual.
+
+In cases where a veterinarian is able to assess pregnancy status, or in which nipple morphology indicates nursing but may be indistinguishable between `primiparous` or `multiparous`, `parity_status` may be noted simply as `parous`.
+
+Male `parity_status` should always be noted as `NA`. Unfortunately, on high-volume trapping days nipple morphology may not be noted in all potentially reproductive-age females due to time constraints, in which case `parity_status` will also be noted as `NA`.
+
+Despite the assumption that a lack of notation of `parity_status` indicates nulliparity for `dental_age` 1-3, we recommend that users of these data *not* assume that a lack of notation of `parity_status` for females in `dental_age` 4-7 indicates nulliparity, as we ourselves do not make this assumption; should you choose to make that assumption to increase the sample size for `parity_status`, we recommend that you be explicit about having done so, and about its potential inaccuracy.
 
 </details> 
 
@@ -361,6 +374,11 @@ Unfortunately, on high-volume trapping days, nipple morphology may not be noted 
 <details>
   <summary>Details</summary>
   
+The `morph_comments` field is more or less a "notes" section for observations made at the time of sample and data collection.
+
+This variable may include remarkable phenotypic traits (such as whether the monkey has a broken tail or characteristic wound that might help with individual recognition), observed details on parity or lactation status, whether there is an associated infant or other individuals trapped in the same trap, indications of disease and body condition, and more.
+
+Although you can certainly use the details noted in `morph_comments` to create novel variables (this is how the variable `parity_status` was built), be warned that the building of such variables *post hoc* from comments is both time-consuming and may not be comprehensive or complete as they depend on the ability of the `measurer` or assisting recorder at the time to attend to them (and were likely not recorded on heavy trapping days when monkeys had to be processed quickly and efficiently).
 
 </details> 
 
@@ -370,6 +388,10 @@ Unfortunately, on high-volume trapping days, nipple morphology may not be noted 
 
 <details>
   <summary>Details</summary>
+
+The Human impact variables indicate the presence or absence of agricultural lands (`agri`), accesible human foods (`humfood`), garbage dumps or rubbish bins (`rubbish`), indirect or direct human provisioning (`provision`), and a three-scale indicator of the intensity of human activities (`humact`) in an associated savanna monkey group home range, and from these variables are derived the associated Human Impact Index (`hi_index`) and Group (`hi_group`) values. This system was created by J. D. Pampush as part of his M.S. Thesis with Trudy R. Turner at University of Wisconsin - Milwaukee, and used by the IVRC in several publications.
+
+These values may not be available for all collections or sites, and are primarily associated with **`vervets`** datasets `turner18`, `loudon14isotopes`, and `fourie15haircort`.
 
 </details> 
 
@@ -381,9 +403,13 @@ Unfortunately, on high-volume trapping days, nipple morphology may not be noted 
 
 * `turner97`, representing a subset of 361 vervet monkeys (*Chlorocebus pygerythrus hilgerti*) from four sites in Kenya, which can be used to replicate the [Turner *et al.* (1997)](https://doi.org/10.1002/(SICI)1096-8644(199705)103:1%3C19::AID-AJPA3%3E3.0.CO;2-8) paper on vervet monkey body size and growth.
 
-<img src="man/figures/turner_massmorph.png" alt="Growth modeled for body pass from IVRC morphometic measures, from Turner et al. (2018)" align="right" style="margin-left: 10px; margin-top: 10px; width: 400px;"> 
-
 * `turner18`, representing a subset of 1,824 savanna monkeys from four taxa (*C. aethiops* in Ethiopia, *C. pygerythrus hilgerti* in Kenya, *C. pygerythrus pygerythrus* in South Africa, and *C. sabaeus* in St. Kitts & Nevis), which can be used to replicate results from the [Turner *et al.* (2018)](https://doi.org/10.1002/ajpa.23459) paper on variation in savanna monkey body size and growth.
+
+### `turner97`
+
+
+
+### `turner18`
 
 
 
