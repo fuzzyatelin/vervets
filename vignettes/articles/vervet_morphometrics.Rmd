@@ -52,7 +52,9 @@ theme_set(theme_minimal())
 
 <img src="figs/vervet_measures.png" alt="IVRC morphometric measures, from Turner et al. (1997)" align="left" style="margin-right: 15px; margin-top: 15px; width: 250px;"> 
 
-For the collection of savanna monkey morphological data, we follow the protocol recommendations of the [Bones and Behavior Working Group](https://wp.nyu.edu/csho/research/bones-and-behavior-working-group/) for standardized anthropometric body measurements on living non-human primates. For more details, you can also see the methods outlined by Turner *et al.* (1997), and further described by Turner *et al.* (2018). 
+For the collection of savanna monkey morphological data, we follow the protocol recommendations of the [Bones and Behavior Working Group](https://wp.nyu.edu/csho/research/bones-and-behavior-working-group/) for standardized anthropometric body measurements on living non-human primates. For more details, you can also see the methods outlined by Turner *et al.* (1997), and further described by Turner *et al.* (2018).
+
+Our adherence to these measurement protocols is only possible because all vervets sampled by the IVRC are anesthetized by a professional veterinarian or trained scientist (in adherence with animal ethics review requirements and local laws), and so able to be handled safely for both the measurer and the monkey. Less invasive options that don't require anesthetization for measuring body mass (like [training or baiting wild vervets to step on a portable scale](https://doi.org/10.1002/ajpa.23960)) or certain body measures (like [parallel laser photogrammetry](https://www.maderasrfc.org/wp-content/uploads/2018/09/Barrickman_et_al-2015-American_Journal_of_Primatology.pdf)) are currently available but were not used in IVRC collections.
 
 Here, we'll help you to learn more about the `vervmorph` dataset by highlighting a few key columns/variables, and running through a few data demonstrations with `vervmorph` and two of its subsidiary datasets, `turner97` and `turner18` (which may be used to teach and/or replicate key analyses from papers published by IVRC members).
 
@@ -247,8 +249,14 @@ For greater detail about these measurements, please consult `?vervmorph`, the [B
 
 <details>
   <summary>Details</summary>
-  
-One of the most important measurements is body mass (`mass_kg`), which we collect using a digital hanging scale, with the monkey placed in a weigh bag.
+
+<img src="figs/schmitt_weighbag.png" alt="CAS weighing an adult male vervet at Soetdoring during BU Collection 2016." align="right" style="margin-left: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;"> 
+
+One of the most important measurements is weight, or body mass (`mass_kg`), which we collect using a digital hanging scale, with the monkey placed in a weigh bag.
+
+Body mass is a fundamentally important measurement associated with several other morphometric variables, and crucial for understanding general morphology and body condition; as such, we generally recommend excluding measurements from individuals missing `mass_kg` for most morphological studies. Unfortunately, there are a few individuals for which this is the case (wherein full measurements are available despite missing `mass_kg`) due to rare high-volume trapping moments, which we have intentionally excluded from the `vervmorph` dataset.
+
+<div style="clear: both;"></div>
 
 </details> 
 
@@ -261,7 +269,11 @@ One of the most important measurements is body mass (`mass_kg`), which we collec
   
 The most basic measurements we take, and which VCR measurers have been collecting the longest, are taken with a simple tape measure (available at most pharmacies or fabric stores in the United States) to the nearest half centimeter (cm).
 
+<img src="figs/schmitt_tape_upperarm.png" alt="CAS measuring upper_arm using a tape measure an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;"> 
+
 These include `body_length`, `head_tape`, `tail`, `upper_arm`, `lower_arm`, `hand`, `upper_leg`, `lower_leg`, `foot`, `body_breadth`, `chest_girth`, `waist_circumference`, `upper_arm_circumference`, `thigh_circumference`, and `sternal_notch_to_pubic_symphysis`.
+
+<div style="clear: both;"></div>
 
 See `?vervmorph` for details on how we collect these measurements in the field.
 
@@ -274,11 +286,15 @@ See `?vervmorph` for details on how we collect these measurements in the field.
 <details>
   <summary>Details</summary>
   
+<img src="figs/schmitt_scalipers_knee.png" alt="CAS measuring knee_breadth using a spreading calipers on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;"> 
+  
 Starting in the `UCLA South Africa 2010` collection, we began collecting added measurements with a spreading caliper (bought from the sadly now-defunct Paleo-Tech Concepts, but still available online through [other platforms](https://www.francecasts.com/osteometrics-1?pgid=kz90mlu0-a2ed8e72-09e7-479f-bfdd-1d67e6e5bb05)). These are are measured to the nearest tenth of a centimeter (cm).
 
 These include `head_length`, `head_breadth`, `head_height`, `shoulder_breadth`, `biiliac_breadth`, `knee_breadth`, and `elbow_breadth.`
 
 See `?vervmorph` for details on how we collect these measurements in the field.
+
+<div style="clear: both;"></div>
 
 </details> 
 
@@ -288,12 +304,16 @@ See `?vervmorph` for details on how we collect these measurements in the field.
 
 <details>
   <summary>Details</summary>
-  
+
 Starting in the `UCLA South Africa 2010` collection, we began collecting added measurements with a [Mitutoyo ABSOLUTE Digimatic Caliper](https://www.mitutoyo.com/products/small-tool-instruments-and-data-management/calipers/digimatic-calipers/absolute-digimatic-caliper/?_gl=1*7gvcdg*_up*MQ..*_ga*MTMwMzQ0MTQ5NC4xNzk4MzExMjc1*_ga_TS5QB24TR1*czE3OTgzMTEyNzQkbzEkZzEkdDE3OTgzMTEyOTUkajM5JGwwJGg1NjMyODE2NzU.). These are are measured to the nearest hundredth of a millimeter (mm).
+
+<img src="figs/schmitt_dcalipers_canine.png" alt="CAS measuring canine_length using a digital calipers on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;">
 
 These include `canine_length`, `secondigit_left`, `fourthdigit_left`, `secondigit_right`, `fourthdigit_right`, and `penis_length`.
 
 See `?vervmorph` for details on how we collect these measurements in the field.
+
+<div style="clear: both;"></div>
 
 </details> 
 
@@ -306,9 +326,13 @@ See `?vervmorph` for details on how we collect these measurements in the field.
   
 Starting in the `BU South Africa 2016` collection, we began collecting added measurements with a [Lange Skinfold Caliper](https://langecaliper.com). These are are measured to the nearest half millimeter (mm).
 
-These include `sf_subscap`, `sf_aboveumbil`, `sf_belowumbil`, `sf_midbiceps`, `sf_suprailiac`.
+<img src="figs/schmitt_lange_aboveumbil.png" alt="CAS measuring sf_aboveumbil using a Lange calipers on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;">
+
+These include the subscapular (`sf_subscap`), above umbilicus (`sf_aboveumbil`), below umbilicus (`sf_belowumbil`), mid-biceps (`sf_midbiceps`), and suprailiac (`sf_suprailiac`) skin fold thicknesses.
 
 See `?vervmorph` for details on how we collect these measurements in the field.
+
+<div style="clear: both;"></div>
 
 </details> 
 
@@ -321,9 +345,13 @@ See `?vervmorph` for details on how we collect these measurements in the field.
   
 Starting in the `UCLA South Africa 2010` collection, we began collecting added measurements of testis volume (`testis_volume`) using an [orchidometer](https://accuratesurgical.com/urology-infertility-test-size-orchidometer/orchidometer/), which is a standard and widely available human biomedical tool used for the same purpose.
 
+<img src="figs/schmitt_testes.png" alt="CAS measuring testis volume using an orchidometer on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;">
+
 Measurements are constrained by the volumes available on the orchidometer, which are expressed in milliliters (ml).
 
 See `?vervmorph` for details on how we collect these measurements in the field.
+
+<div style="clear: both;"></div>
 
 </details> 
 
