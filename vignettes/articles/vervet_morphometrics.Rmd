@@ -250,7 +250,7 @@ For greater detail about these measurements, please consult `?vervmorph`, the [B
 <details>
   <summary>Details</summary>
 
-<img src="figs/schmitt_weighbag.png" alt="CAS weighing an adult male vervet at Soetdoring during BU Collection 2016." align="right" style="margin-left: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;"> 
+<img src="figs/schmitt_weighbag.png" alt="CAS weighing an adult male vervet at Soetdoring during BU Collection 2016." align="right" style="margin-left: 15px; margin-top: 10px; margin-bottom: 15px; width: 175px;"> 
 
 One of the most important measurements is weight, or body mass (`mass_kg`), which we collect using a digital hanging scale, with the monkey placed in a weigh bag.
 
@@ -267,15 +267,15 @@ Body mass is a fundamentally important measurement associated with several other
 <details>
   <summary>Details</summary>
   
-The most basic measurements we take, and which VCR measurers have been collecting the longest, are taken with a simple tape measure (available at most pharmacies or fabric stores in the United States) to the nearest half centimeter (cm).
+<img src="figs/schmitt_tape_upperarm.png" alt="CAS measuring upper_arm using a tape measure an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 10px; margin-bottom: 15px; width: 200px;"> 
 
-<img src="figs/schmitt_tape_upperarm.png" alt="CAS measuring upper_arm using a tape measure an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;"> 
+The most basic measurements we take, and which VCR measurers have been collecting the longest, are taken with a simple tape measure (available at most pharmacies or fabric stores in the United States) to the nearest half centimeter (cm).
 
 These include `body_length`, `head_tape`, `tail`, `upper_arm`, `lower_arm`, `hand`, `upper_leg`, `lower_leg`, `foot`, `body_breadth`, `chest_girth`, `waist_circumference`, `upper_arm_circumference`, `thigh_circumference`, and `sternal_notch_to_pubic_symphysis`.
 
-<div style="clear: both;"></div>
-
 See `?vervmorph` for details on how we collect these measurements in the field.
+
+<div style="clear: both;"></div>
 
 </details> 
 
@@ -286,7 +286,7 @@ See `?vervmorph` for details on how we collect these measurements in the field.
 <details>
   <summary>Details</summary>
   
-<img src="figs/schmitt_scalipers_knee.png" alt="CAS measuring knee_breadth using a spreading calipers on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;"> 
+<img src="figs/schmitt_scalipers_knee.png" alt="CAS measuring knee_breadth using a spreading calipers on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 10px; margin-bottom: 15px; width: 200px;"> 
   
 Starting in the `UCLA South Africa 2010` collection, we began collecting added measurements with a spreading caliper (bought from the sadly now-defunct Paleo-Tech Concepts, but still available online through [other platforms](https://www.francecasts.com/osteometrics-1?pgid=kz90mlu0-a2ed8e72-09e7-479f-bfdd-1d67e6e5bb05)). These are are measured to the nearest tenth of a centimeter (cm).
 
@@ -305,9 +305,9 @@ See `?vervmorph` for details on how we collect these measurements in the field.
 <details>
   <summary>Details</summary>
 
-Starting in the `UCLA South Africa 2010` collection, we began collecting added measurements with a [Mitutoyo ABSOLUTE Digimatic Caliper](https://www.mitutoyo.com/products/small-tool-instruments-and-data-management/calipers/digimatic-calipers/absolute-digimatic-caliper/?_gl=1*7gvcdg*_up*MQ..*_ga*MTMwMzQ0MTQ5NC4xNzk4MzExMjc1*_ga_TS5QB24TR1*czE3OTgzMTEyNzQkbzEkZzEkdDE3OTgzMTEyOTUkajM5JGwwJGg1NjMyODE2NzU.). These are are measured to the nearest hundredth of a millimeter (mm).
+<img src="figs/schmitt_dcalipers_canine.png" alt="CAS measuring canine_length using a digital calipers on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 10px; margin-bottom: 15px; width: 200px;">
 
-<img src="figs/schmitt_dcalipers_canine.png" alt="CAS measuring canine_length using a digital calipers on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;">
+Starting in the `UCLA South Africa 2010` collection, we began collecting added measurements with a [Mitutoyo ABSOLUTE Digimatic Caliper](https://www.mitutoyo.com/products/small-tool-instruments-and-data-management/calipers/digimatic-calipers/absolute-digimatic-caliper/?_gl=1*7gvcdg*_up*MQ..*_ga*MTMwMzQ0MTQ5NC4xNzk4MzExMjc1*_ga_TS5QB24TR1*czE3OTgzMTEyNzQkbzEkZzEkdDE3OTgzMTEyOTUkajM5JGwwJGg1NjMyODE2NzU.). These are are measured to the nearest hundredth of a millimeter (mm).
 
 These include `canine_length`, `secondigit_left`, `fourthdigit_left`, `secondigit_right`, `fourthdigit_right`, and `penis_length`.
 
@@ -323,10 +323,10 @@ See `?vervmorph` for details on how we collect these measurements in the field.
 
 <details>
   <summary>Details</summary>
-  
-Starting in the `BU South Africa 2016` collection, we began collecting added measurements with a [Lange Skinfold Caliper](https://langecaliper.com). These are are measured to the nearest half millimeter (mm).
 
-<img src="figs/schmitt_lange_aboveumbil.png" alt="CAS measuring sf_aboveumbil using a Lange calipers on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;">
+<img src="figs/schmitt_lange_aboveumbil.png" alt="CAS measuring sf_aboveumbil using a Lange calipers on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 10px; margin-bottom: 15px; width: 200px;">
+
+Starting in the `BU South Africa 2016` collection, we began collecting added measurements with a [Lange Skinfold Caliper](https://langecaliper.com). These are are measured to the nearest half millimeter (mm).
 
 These include the subscapular (`sf_subscap`), above umbilicus (`sf_aboveumbil`), below umbilicus (`sf_belowumbil`), mid-biceps (`sf_midbiceps`), and suprailiac (`sf_suprailiac`) skin fold thicknesses.
 
@@ -343,9 +343,9 @@ See `?vervmorph` for details on how we collect these measurements in the field.
 <details>
   <summary>Details</summary>
   
-Starting in the `UCLA South Africa 2010` collection, we began collecting added measurements of testis volume (`testis_volume`) using an [orchidometer](https://accuratesurgical.com/urology-infertility-test-size-orchidometer/orchidometer/), which is a standard and widely available human biomedical tool used for the same purpose.
+<img src="figs/schmitt_testes.png" alt="CAS measuring testis volume using an orchidometer on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 10px; margin-bottom: 15px; width: 200px;">
 
-<img src="figs/schmitt_testes.png" alt="CAS measuring testis volume using an orchidometer on an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 15px; margin-bottom: 15px; width: 200px;">
+Starting in the `UCLA South Africa 2010` collection, we began collecting added measurements of testis volume (`testis_volume`) using an [orchidometer](https://accuratesurgical.com/urology-infertility-test-size-orchidometer/orchidometer/), which is a standard and widely available human biomedical tool used for the same purpose.
 
 Measurements are constrained by the volumes available on the orchidometer, which are expressed in milliliters (ml).
 
