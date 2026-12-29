@@ -368,7 +368,7 @@
 
 #' Measurements of savanna monkeys (\emph{Chlorocebus} spp.) associated with Turner \emph{et al}. 2018.
 #'
-#' A subset of the IVRC morphometic data documenting mass, body, and limb segment lengths for 1,844 wild savanna monkeys. This dataset can be used to replicate analyses from Turner \emph{et al}. (2018).
+#' A subset of the IVRC morphometic data documenting mass, body, and limb segment lengths for 1,824 wild savanna monkeys. This dataset can be used to replicate analyses from Turner \emph{et al}. (2018).
 #'
 #' @format A data frame with 1,824 rows and 28 variables:
 #' \describe{
