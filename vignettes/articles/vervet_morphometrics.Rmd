@@ -449,7 +449,7 @@ We consider both `turner97` and `turner18` to be potential alternatives to commo
 
 This dataset represents measurements made during the `TT Kenya 1978` collection, which sampled 367 wild vervets (*Chlorocebus pygerythrus hilgerti*) between June 1978 through July 1979 from 30 distinct troops from four sites in Kenya: five troops in Samburu (`VKA`), eight troops in Mosiro (`VKB`), nine troops in Naivasha (`VKC`), and eight troops in Kimana (`VKD`). Collections were done by a team including Trudy R. Turner (who served as `measurer`), Nicholas C. Dracopoli (for his doctoral dissertation at University College London; he was `measurer` for a few vervets), Frederick L. Brett, and Clifford C. Jolly.
 
-You can read more about the dataset at `?turner97`, and see all publications associated with these data at the [IVRC Collections and Reference List]() under `TT Kenya 1978`.
+You can read more about the dataset at `?turner97`, and see all publications associated with these data at the [IVRC Collections and Reference List](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html) under `TT Kenya 1978`.
 
 Although Turner presented her morphology results as early as 1981 at the annual meeting of the American Association of Physical (now Biological) Anthropologists, the primary publication for these data published is [Turner *et al*. (1997)](https://doi.org/10.1002/(SICI)1096-8644(199705)103:1%3C19::AID-AJPA3%3E3.0.CO;2-8).
 
@@ -763,7 +763,7 @@ across(8:18,aov(reformulate('region + region:group', response = .x))
 
 This dataset represents measurements made during all collections through 2011, and includes 1824 wild vervets from four taxa: *Chlorocebus aethiops* in Ethiopia, *Chlorocebus pygerythrus hilgerti* in Kenya, *Chlorocebus pygerythrus pygerythrus* in South Africa, and *Chlorocebus sabaeus* in St. Kitts & Nevis.
 
-You can read more about the dataset at `?turner18`, and see all publications associated with these data at the [IVRC Collections and Reference List]() under `TT Ethiopia 1973`, `TT Kenya 1978` `UCLA South Africa` collections, and `UCLA St. Kitts & Nevis` collections.
+You can read more about the dataset at `?turner18`, and see all publications associated with these data at the [IVRC Collections and Reference List](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html) under `TT Ethiopia 1973`, `TT Kenya 1978` `UCLA South Africa` collections, and `UCLA St. Kitts & Nevis` collections.
 
 The primary publication for these data published is [Turner *et al*. (2018)](https://doi.org/10.1002/ajpa.23459).
 

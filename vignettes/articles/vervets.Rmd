@@ -71,8 +71,7 @@ Perhaps more conveniently, we've also compiled a comprehensive summary, organize
 You can install the development version of *vervets* from [GitHub](https://github.com/) with:
 
 ``` r
-# install.packages("remotes")
-remotes::install_github("fuzzyatelin/vervets")
+pak::pak("fuzzyatelin/vervets")
 ```
 
 ## The **`vervets`** package
@@ -133,7 +132,7 @@ The remainder of the columns in `vervsource` are mostly 0/1 designations indicat
 
 `paxrna == "1"` indicates that a particular savanna monkey has been documented to have an archived PAXgene RNA tube in one of our sample repositories. Please note that although `paxrna == "1"` *does* indicate that there is a record of that particular sample, *only the presence of the archive code will indicate that the sample is presently available*. For example, the `serum` entry for monkey `VKA1010` is `TTVMSA_BU`, indicating that a serum sample was collected and is inventoried as currently available at the Trudy Turner Vervet Monkey Sample Archive at Boston University.  
 
-There are also some modifier columns that may facilitate the extraction of publicly available data archived outside the **`vervets`** package, like the list of NCBI Sequence Read Archive SampleID numbers for `svardal17_sra_sampleid` for the `wgs` data accessioned for that individual in association with [Svardal *et al*. (2017)](https://doi.org/10.1038/ng.3980), or `jasinska20_mims_sampleid_rectal` for the microbiome data derived from rectal swabs accessioned for that individual in association with [Jasinska *et al*. (2020)](https://doi.org/10.1186/s40168-020-00928-4). These columns are particularly helpful for downloading publicly available datasets that are just too big to include in this package. You can check our [genetics/genomics vignette]() to see how you can use these variables to access the data directly from R (given you have wifi access).
+There are also some modifier columns that may facilitate the extraction of publicly available data archived outside the **`vervets`** package, like the list of NCBI Sequence Read Archive SampleID numbers for `svardal17_sra_sampleid` for the `wgs` data accessioned for that individual in association with [Svardal *et al*. (2017)](https://doi.org/10.1038/ng.3980), or `jasinska20_mims_sampleid_rectal` for the microbiome data derived from rectal swabs accessioned for that individual in association with [Jasinska *et al*. (2020)](https://doi.org/10.1186/s40168-020-00928-4). These columns are particularly helpful for downloading publicly available datasets that are just too big to include in this package. You can check our [genetics/genomics vignette](https://fuzzyatelin.github.io/vervets/articles/vervet_genomics.html) to see how you can use these variables to access the data directly from R (given you have wifi access).
 
 ## Using `vervsource` to plan research
 

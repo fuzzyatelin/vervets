@@ -602,9 +602,9 @@ gagnon22.snmf = LEA::snmf("gagnon22.geno",K=1:20,ploidy=2,entropy=T,repetitions=
 
 LEA::plot(gagnon22.snmf, col = "blue4", cex = 1.4, pch = 19)
 ```
-
+<center>
 <img src="figs/gagnon22_crossentropycrit.png" alt="Cross-entropy criteria for K = 1-20 clusters for the gagnon22geno vervet *UCP1* dataset." style="margin-top: 15px; margin-bottom: 15px; width: 500px;">
-
+</center>
 In this case, it looks like we've got a gradual plateau down to 10, which then jumps and lowers before gradually rising again. In this case, 10 should be the selected value for K. Typically, a gradual slide in values suggests that there is a potentially important role for isolation-by-distance processes in the history of this gene region for vervets (in other words, genetic drift might be a major explanation for the patterns of variation we see in this gene region). We'll test for isolation by distance, as well, a bit later.
 
 We can also take a look at all the different runs of K = 10 to see which has the lowest cross-entropy (which turns out to be run 6):
