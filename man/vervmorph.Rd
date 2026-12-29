@@ -95,6 +95,6 @@ Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 
 
  Turner TR, Anapol F, & Jolly CJ. 1997. Growth, development, and sexual dimorphism in vervet monkeys (\emph{Cercopithecus aethiops}) at four sites in Kenya. \emph{American Journal of Physical Anthropology} 103: 19-35.
 
- Schmitt CA, Rich AM, Parke SR, Blaszczyk MB, Cramer JD, Freimer NB, Grobler JP, & Turner TR. 2020. Anthropogenic food enhancement alters the timing of maturational landmarks among wild savanna monkeys (\emph{Chlorocebus pygerythrus}). \emph{bioRxiv} \url{https://doi.org/10.1101/2020.04.18.048314}
+ Schmitt CA, Rich AM, Parke SR, Blaszczyk MB, Cramer JD, Freimer NB, Grobler JP, & Turner TR. 2020. Anthropogenic food enhancement alters the timing of maturational landmarks among wild savanna monkeys (\emph{Chlorocebus pygerythrus}). \emph{bioRxiv} \doi{doi:10.1101/2020.04.18.048314}
 }
 \keyword{datasets}
