@@ -57,10 +57,18 @@ VRC, and published by [Warren et
 al. (2015)](https://doi.org/10.1101/gr.192922.115).
 
 All of the genomic and transcriptomic data referenced, linked to, and
-contained in the **`vervets`** package are aligned to *ChlSab1.1*.
+contained in **`vervets`** v.0.0.0.999 are aligned to *ChlSab1.1*.
 Knowing this is especially important as a new savanna monkey reference
-assembly is expected to be published in 2027. Keep in mind: *genomic
-data aligned to different references may not be validly compared*.
+assembly was recently released (*mChlSab1.0.hap1*;
+[GCA_047676025.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_047676025.1/)),
+sequenced from fibroblasts from monkey Y175
+(`vervsource %>% dplyr::filter(animal_id == 'SKBRF_Y175')`; [BioSample
+ID SAMN43048320](https://www.ncbi.nlm.nih.gov/biosample/SAMN43048320/);
+[BioProject
+PRJNA1159882](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1159882/))
+from St. Kitts & Nevis), although sequencing data aligned to this
+assembly has yet to be published. Keep in mind: *genomic data aligned to
+different references may not be validly compared*.
 
 We will not download or otherwise work directly with the reference in
 this vignette, but you can explore it easily through [the *Ensembl*

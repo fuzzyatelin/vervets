@@ -136,11 +136,18 @@ SAMN01760484</a>; <a href="https://www.ncbi.nlm.nih.gov/bioproject/168621" class
 PRJNA168621</a>) in the VRC, and published by <a href="https://doi.org/10.1101/gr.192922.115" class="external-link">Warren et
 al. (2015)</a>.</p>
 <p>All of the genomic and transcriptomic data referenced, linked to, and
-contained in the <strong><code>vervets</code></strong> package are
+contained in <strong><code>vervets</code></strong> v.0.0.0.999 are
 aligned to <em>ChlSab1.1</em>. Knowing this is especially important as a
-new savanna monkey reference assembly is expected to be published in
-2027. Keep in mind: <em>genomic data aligned to different references may
-not be validly compared</em>.</p>
+new savanna monkey reference assembly was recently released
+(<em>mChlSab1.0.hap1</em>; <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_047676025.1/" class="external-link">GCA_047676025.1</a>),
+sequenced from fibroblasts from monkey Y175
+(<code>vervsource %&gt;% dplyr::filter(animal_id == 'SKBRF_Y175')</code>;
+<a href="https://www.ncbi.nlm.nih.gov/biosample/SAMN43048320/" class="external-link">BioSample
+ID SAMN43048320</a>; <a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1159882/" class="external-link">BioProject
+PRJNA1159882</a>) from St. Kitts &amp; Nevis), although sequencing data
+aligned to this assembly has yet to be published. Keep in mind:
+<em>genomic data aligned to different references may not be validly
+compared</em>.</p>
 <p>We will not download or otherwise work directly with the reference in
 this vignette, but you can explore it easily through <a href="https://mart.ensembl.org/Chlorocebus_sabaeus/Info/Index" class="external-link">the
 <em>Ensembl</em> interface for <em>ChlSab1.1</em></a>.</p>
