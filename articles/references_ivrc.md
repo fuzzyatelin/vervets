@@ -56,10 +56,9 @@ for invaluable assistance in the field.
 *Biological Variation in Ethiopian Vervet Monkeys*).
 
 **Current Best Contact** For details about this collection, contact
-[Dr. Trudy R.
-Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/); for
-access to samples associated with this collection, contact
-[Dr. Christopher A. Schmitt](https://www.evopropinquitous.net).
+[Dr. Trudy R. Turner](https://sites.uwm.edu/trudy/); for access to
+samples associated with this collection, contact [Dr. Christopher A.
+Schmitt](https://www.evopropinquitous.net).
 
 **References**
 
@@ -152,10 +151,9 @@ and NSF BCS 01-15993 (*A Life History Analysis of Vervet Monkeys in
 Kenya*).
 
 **Current Best Contact** For details about this collection, contact
-[Dr. Trudy R.
-Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/); for
-access to samples associated with this collection, contact
-[Dr. Christopher A. Schmitt](https://www.evopropinquitous.net).
+[Dr. Trudy R. Turner](https://sites.uwm.edu/trudy/); for access to
+samples associated with this collection, contact [Dr. Christopher A.
+Schmitt](https://www.evopropinquitous.net).
 
 **References**
 
@@ -357,10 +355,9 @@ R01 RR016300 (PI Freimer), The Fulbright Foundation, the University of
 Limpopo, and the University of the Free State.
 
 **Current Best Contact** For details about this collection, contact
-[Dr. Trudy R.
-Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/); for
-access to samples associated with this collection, contact
-[Dr. Christopher A. Schmitt](https://www.evopropinquitous.net).
+[Dr. Trudy R. Turner](https://sites.uwm.edu/trudy/); for access to
+samples associated with this collection, contact [Dr. Christopher A.
+Schmitt](https://www.evopropinquitous.net).
 
 **References**
 
@@ -465,11 +462,10 @@ Ben Kigbu, and Toye Adegboye aided in trapping and processing.
 Lorenz).
 
 **Current Best Contact** For details about this collection, contact
-[Dr. Trudy R.
-Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/); for
-access to samples associated with this collection, contact
-[Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried
-blood spots and hair, and [Dr. Anna J.
+[Dr. Trudy R. Turner](https://sites.uwm.edu/trudy/); for access to
+samples associated with this collection, contact [Dr. Christopher A.
+Schmitt](https://www.evopropinquitous.net) for dried blood spots and
+hair, and [Dr. Anna J.
 Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd)
 for all other samples.
 
@@ -571,12 +567,11 @@ and Murray Stokoe.
 Wisconsin-Milwaukee, and the University of the Free State.
 
 **Current Best Contact** For details about this collection, contact
-[Dr. Trudy R.
-Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/) or
-[Dr. Christopher A. Schmitt](https://www.evopropinquitous.net); for
-access to samples associated with this collection, contact
-[Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried
-blood spots and hair, and [Dr. Anna J.
+[Dr. Trudy R. Turner](https://sites.uwm.edu/trudy/) or [Dr. Christopher
+A. Schmitt](https://www.evopropinquitous.net); for access to samples
+associated with this collection, contact [Dr. Christopher A.
+Schmitt](https://www.evopropinquitous.net) for dried blood spots and
+hair, and [Dr. Anna J.
 Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd)
 for all other samples.
 
@@ -969,11 +964,10 @@ shipping/cold chain error.
 **Funding Details** NIH R01 RR016300 (PI Freimer).
 
 **Current Best Contact** For details about this collection, contact
-[Dr. Trudy R.
-Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/); for
-access to samples associated with this collection, contact
-[Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried
-blood spots and hair, and [Dr. Anna J.
+[Dr. Trudy R. Turner](https://sites.uwm.edu/trudy/); for access to
+samples associated with this collection, contact [Dr. Christopher A.
+Schmitt](https://www.evopropinquitous.net) for dried blood spots and
+hair, and [Dr. Anna J.
 Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd)
 for all other samples.
 

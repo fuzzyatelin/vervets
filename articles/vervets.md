@@ -35,8 +35,7 @@ compiled and made available for use within this package by IVRC member
 [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net), in
 association with [Dr. Anna J.
 Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd)
-and founder [Dr. Trudy
-Turner](https://uwm.edu/anthropology/people/turner-trudy-r/).
+and founder [Dr. Trudy Turner](https://sites.uwm.edu/trudy/).
 
 You can learn more about how the data were collected, what was
 collected, and by whom in one of the IVRC’s summary papers by [Jasinska
@@ -576,7 +575,7 @@ citation("vervets")
     #>   Schmitt C, Jasinska A, Mokgokong P, Freimer N, Turner T (2027).
     #>   _vervets: International Vervet Research Consortium Samples and
     #>   Datasets_. R package version 0.0.0.999, commit
-    #>   67c36efd2583a930421b947ed55b8368de0024d3,
+    #>   d18a486a7fa125e12df409f4c5342680b66f7cc0,
     #>   <https://github.com/fuzzyatelin/vervets>.
     #> 
     #> A BibTeX entry for LaTeX users is
@@ -585,7 +584,7 @@ citation("vervets")
     #>     title = {vervets: International Vervet Research Consortium Samples and Datasets},
     #>     author = {Christopher A. Schmitt and Anna J. Jasinska and Prudent S. Mokgokong and Nelson B. Freimer and Trudy R. Turner},
     #>     year = {2027},
-    #>     note = {R package version 0.0.0.999, commit 67c36efd2583a930421b947ed55b8368de0024d3},
+    #>     note = {R package version 0.0.0.999, commit d18a486a7fa125e12df409f4c5342680b66f7cc0},
     #>     url = {https://github.com/fuzzyatelin/vervets},
     #>   }
 

@@ -2,12 +2,10 @@
 
 ![](figs/svardal_genomics.png)
 
-[Trudy
-Turner](https://uwm.edu/anthropology/about/directory/turner-trudy/)’s
-work, which intiated the collections included here as part of the
-International Vervet Research Consortium (IVRC), began in 1973 with a
-focus on two data types: morphometrics and genetics. When Dr. Turner
-joined forces with [Nelson
+[Trudy Turner](https://sites.uwm.edu/trudy/)’s work, which intiated the
+collections included here as part of the International Vervet Research
+Consortium (IVRC), began in 1973 with a focus on two data types:
+morphometrics and genetics. When Dr. Turner joined forces with [Nelson
 Freimer](https://profiles.ucla.edu/nelson.freimer) on his NIH-funded
 efforts developing savanna monkeys as a biomedical genomics resource,
 the IVRC was officially begun.
