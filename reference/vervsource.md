@@ -588,9 +588,11 @@ include:
 Jasinska AJ, Schmitt CA, Service SK, Cantor RM, Dewar K, Jentsch DJ,
 Kaplan JR, Turner TR, Warren WC, Weinstock, GM, Woods RP, and Freimer
 NB. 2013. Systems biology of the vervet monkey. *ILAR / Natl Res
-Council* 54: 122-143. <https://doi.org/10.1093/ilar/ilt049>
+Council* 54: 122-143.
+[doi:10.1093/ilar/ilt049](https://doi.org/10.1093/ilar/ilt049)
 
 Jasinska AJ. 2019. Biological resources for genomic investigation in the
 vervet monkey (*Chlorocebus*). In Turner TR, Schmitt CA, Cramer JD
 (eds.), *Savanna Monkeys: The Genus Chlorocebus*. Cambridge: Cambridge
-University Press. P16-30. <https://doi.org/10.1017/9781139019941>
+University Press. P16-30.
+[doi:10.1017/9781139019941](https://doi.org/10.1017/9781139019941)

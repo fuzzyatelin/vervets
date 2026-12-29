@@ -65,7 +65,7 @@ A data frame with 73 rows and 6 variables:
 
 ## Source
 
-\<https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z\>
+[doi:10.5061/dryad.k3j9kd59z](https://doi.org/10.5061/dryad.k3j9kd59z)
 
 ## Details
 
@@ -79,5 +79,5 @@ Svardal et al. 2017 is also available in this package as
 
 ## References
 
-<https://doi.org/10.1098/rspb.2022.1254>
-<https://doi.org/10.1038/ng.3980>
+[doi:10.1098/rspb.2022.1254](https://doi.org/10.1098/rspb.2022.1254)
+[doi:10.1038/ng.3980](https://doi.org/10.1038/ng.3980)

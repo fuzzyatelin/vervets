@@ -181,7 +181,8 @@ A data frame with 1,824 rows and 28 variables:
 
 Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and
 Freimer NB. 2021. Worldwide savanna monkey (*Chlorocebus* spp.) body
-measures. <https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss>
+measures.
+[doi:10.5061/dryad.vt4b8gtss](https://doi.org/10.5061/dryad.vt4b8gtss)
 
 ## References
 
@@ -189,4 +190,5 @@ Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, &
 Freimer NB. 2018. Morphological variation in the genus *Chlorocebus*:
 Ecogeographic and anthropogenically mediated variation in body mass,
 postcranial morphology, and growth. *American Journal of Physical
-Anthropology* 166(3): 682-707. <https://doi.org/10.1002/ajpa.23459>
+Anthropology* 166(3): 682-707.
+[doi:10.1002/ajpa.23459](https://doi.org/10.1002/ajpa.23459)

@@ -50,7 +50,7 @@ A data frame with 73 rows and 6 variables:
 
 ## Source
 
-\<https://doi.org/10.1007/s10329-015-0486-y\>
+[doi:10.1007/s10329-015-0486-y](https://doi.org/10.1007/s10329-015-0486-y)
 
 ## Details
 
@@ -62,4 +62,5 @@ analysis are available in the vignette.
 Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM.
 2015. Variation in vervet (*Chlorocebus aethiops*) hair cortisol
 concentrations reflect ecological disturbance by humans. *Primates* 56:
-365-373. <https://doi.org/10.1007/s10329-015-0486-y>
+365-373.
+[doi:10.1007/s10329-015-0486-y](https://doi.org/10.1007/s10329-015-0486-y)

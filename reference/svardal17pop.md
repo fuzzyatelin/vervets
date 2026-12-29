@@ -80,4 +80,4 @@ Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK,
 Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient
 hybridization and strong adaptation to viruses across African vervet
 monkey populations. *Nature Genetics* 49: 1705–1713.
-<https://doi.org/10.1038/ng.3980>
+[doi:10.1038/ng.3980](https://doi.org/10.1038/ng.3980)

@@ -143,7 +143,8 @@ A data frame with 361 rows and 24 variables:
 
 Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, &
 Freimer NB. 2021. Worldwide savanna monkey (*Chlorocebus* spp.) body
-measures. <https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss>
+measures.
+[doi:10.5061/dryad.vt4b8gtss](https://doi.org/10.5061/dryad.vt4b8gtss)
 
 ## References
 

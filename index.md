@@ -10,7 +10,7 @@ as well as datasets intended to help you design research projects with
 publicly available resources. These datasets may also be linked to
 several others that are publicly available in external online
 repositories (like
-[EnsEMBL](https://useast.ensembl.org/Chlorocebus_sabaeus/Info/Index) and
+[EnsEMBL](https://mart.ensembl.org/Chlorocebus_sabaeus/Info/Index) and
 [NCBI](https://www.ncbi.nlm.nih.gov/search/all/?term=Chlorocebus)). The
 package will make clear when it needs to link out to external resources
 (which may require an internet connection during use).
@@ -250,11 +250,10 @@ vervet population panel file, called `Gagnon22pop`, to link sex and
 population assignments to the VCF data. Our [vervet genetics/genomics
 vignette](https://fuzzyatelin.github.io/vervets/articles/vervet_genomics.html)
 will walk you through the analyses from [Gagnon *et al.*,
-2022](https://royalsocietypublishing.org/doi/10.1098/rspb.2022.1254),
-and for working with the vervet genomic data, in general. This
-relatively simple *UCP1* data can be used as a teaching dataset for
-population genetics, and to prepare you for tackling the larger genomics
-dataset.
+2022](https://doi.org/10.1098/rspb.2022.1254), and for working with the
+vervet genomic data, in general. This relatively simple *UCP1* data can
+be used as a teaching dataset for population genetics, and to prepare
+you for tackling the larger genomics dataset.
 
 Similarly derived subsets of the vervet genomic data - the collection of
 which may be facilitated by going through our [vervet genetics/genomics

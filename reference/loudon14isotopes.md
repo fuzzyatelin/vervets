@@ -44,7 +44,7 @@ A data frame with 96 rows and 5 variables:
 
 ## Source
 
-\<https://doi.org/10.1371/journal.pone.0100758\>
+[doi:10.1371/journal.pone.0100758](https://doi.org/10.1371/journal.pone.0100758)
 
 ## Details
 
@@ -57,4 +57,4 @@ Loudon JE, Grobler JP, Sponheimer M, Moyer K, Lorenz J, and Turner TR.
 2014. Using the stable Carbon and Nitrogen isotope composition of vervet
 monkeys (*Chlorocebus pygerythrus*) to examine questions in
 ethnoprimatology. *PLoS One* 9(7): e100758.
-<https://doi.org/10.1371/journal.pone.0100758>
+[doi:10.1371/journal.pone.0100758](https://doi.org/10.1371/journal.pone.0100758)
