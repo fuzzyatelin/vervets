@@ -56,13 +56,12 @@ inset map), collected by numerous associated research groups over the
 course of decades of research. These data have been compiled and made
 available for use within this package by IVRC member [Dr. Christopher A.
 Schmitt](https://www.evopropinquitous.net) and founder [Dr. Trudy
-Turner](https://uwm.edu/anthropology/about/directory/turner-trudy-r/).
-You can learn more about how the data were collected in one of the
-IVRC’s summary papers by [Jasinska *et al.*
-(2013)](https://doi.org/10.1093/ilar/ilt049), in our book, [*Savanna
-Monkeys*](https://doi.org/10.1017/9781139019941), and the associated
-publication for this package coming soon from Schmitt *et al.* in the
-*American Journal of Biological Anthropology*.
+Turner](https://sites.uwm.edu/trudy/). You can learn more about how the
+data were collected in one of the IVRC’s summary papers by [Jasinska *et
+al.* (2013)](https://doi.org/10.1093/ilar/ilt049), in our book,
+[*Savanna Monkeys*](https://doi.org/10.1017/9781139019941), and the
+associated publication for this package coming soon from Schmitt *et
+al.* in the *American Journal of Biological Anthropology*.
 
 These numerous datasets are linked by two important indexing columns:
 
@@ -402,8 +401,8 @@ users to links to:
 
 Please do not ask the package maintainers regarding when those data will
 be added; package updates and
-[News](https://github.com/fuzzyatelin/vervets/News.md) will make it
-clear when they have become available!
+[News](https://github.com/fuzzyatelin/vervets/blob/master/NEWS.md) will
+make it clear when they have become available!
 
 ## License
 
