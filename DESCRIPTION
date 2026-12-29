@@ -4,20 +4,24 @@ Title: International Vervet Research Consortium Samples and Datasets
 Date: 2027-01-01
 Version: 0.1.0
 Authors@R: c(
-    person(given = "Christopher", 
+    person(given = "Christopher A.", 
           family = "Schmitt",
           email = "caschmit@bu.edu",
           role = c("aut", "cre"),
           comment = c(ORCID = "0000-0003-2143-9226")),
-    person(given = "Anna",
+    person(given = "Anna J.",
           family = "Jasinska",
           role = c("aut"),
           comment = c(ORCID = "0000-0002-1897-4570")),
-    person(given = "Nelson",
+    person(given = "Prudent S.",
+          family = "Mokgokong",
+          role = c("aut"),
+          comment = c(ORCID = "0000-0002-8251-5176")),    
+    person(given = "Nelson B.",
           family = "Freimer",
           role = c("aut"),
           comment = c(ORCID = "0000-0003-3586-6587")),
-    person(given = "Trudy",
+    person(given = "Trudy R.",
           family = "Turner",
           role = c("aut"),
           comment = c(ORCID = "0000-0001-8615-442X")))
