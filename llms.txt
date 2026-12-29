@@ -28,7 +28,6 @@ You can install the development version of *vervets* from
 
 ``` r
 
-# install.packages("remotes")
 pak::pak("fuzzyatelin/vervets")
 ```
 
@@ -99,8 +98,10 @@ with the IVRC data (and not just *in silico* with the in-package
 datasets, although we hope you’ll do that too). The `vervsource` dataset
 is here to help you design and generate potential research proposals
 that take advantage of our extensive sample archives, as well. Please
-check out `vignette("vervets")` for basic guidance on the overall
-dataset and how to use it for sample queries and project design.
+check out our [*vervets*
+webpage](https://fuzzyatelin.github.io/vervets/articles/vervets.html)
+for basic guidance on the overall dataset and how to use it for sample
+queries and project design.
 
 For example, by visualizing the sample size of individuals from a
 particular `collection` that have shared sample types available you
@@ -159,8 +160,9 @@ Turner et al. (2018)](reference/figures/turner_massmorph.png)
   [Turner *et al.* (2018)](https://doi.org/10.1002/ajpa.23459) paper on
   variation in savanna monkey body size and growth.
 
-You can use `vignette("vervet_morphometrics")` for guidance on how to
-access and use these morphological datasets.
+You can use our [morphopmetrics
+vignette](https://fuzzyatelin.github.io/vervets/articles/vervet_morphometrics.html)
+for guidance on how to access and use these morphological datasets.
 
 For the collection of savanna monkey morphological data, we follow the
 protocol recommendations of the [Bones and Behavior Working
@@ -238,7 +240,8 @@ representing population resequencing data in the *UCP1* gene region for
 73 savanna monkeys representing the southern expansion of the genus into
 colder southern Africa, called `Gagnon22vcf`, along with an associated
 vervet population panel file, called `Gagnon22pop`, to link sex and
-population assignments to the VCF data. `vignette("vervet_genomics")`
+population assignments to the VCF data. Our [vervet genetics/genomics
+vignette](https://fuzzyatelin.github.io/vervets/articles/vervet_genomics.html)
 will walk you through the analyses from [Gagnon *et al.*,
 2022](https://royalsocietypublishing.org/doi/10.1098/rspb.2022.1254),
 and for working with the vervet genomic data, in general. This
@@ -247,11 +250,12 @@ population genetics, and to prepare you for tackling the larger genomics
 dataset.
 
 Similarly derived subsets of the vervet genomic data - the collection of
-which may be facilitated by `vignette("vervet_genomics")` - may also be
-combined with our other datasets to set up novel analyses of how genetic
-variation may vary across populations in relation to other climatic or
-phenotypic data (as done for heat shock protein *HSPA1L* by [Dippel *et
-al.* 2026](https://www.mdpi.com/2073-4425/17/12/1492)).
+which may be facilitated by going through our [vervet genetics/genomics
+vignette](https://fuzzyatelin.github.io/vervets/articles/vervet_genomics.html) -
+may also be combined with our other datasets to set up novel analyses of
+how genetic variation may vary across populations in relation to other
+climatic or phenotypic data (as done for heat shock protein *HSPA1L* by
+[Dippel *et al.* 2026](https://www.mdpi.com/2073-4425/17/12/1492)).
 
 ### Biological Sample Repositories
 
@@ -260,10 +264,12 @@ samples to make the most of our efforts. Although many samples are
 immediately slated for processing to answer specific questions, many of
 these processes either do not use up a whole sample, or may use some
 derivative of a sample leaving a lot of biological material left over
-that can be used in other analyses. A major goal of the ‘vervets’
-package is to help make other researchers aware of the samples
-available, and encourage them to design potential experiments with
-available archived samples so that they might be put to use!
+that can be used in other analyses. A major goal of the *vervets*
+package and the [`vervsource` dataset, in
+particular](https://fuzzyatelin.github.io/vervets/articles/vervets.html)
+is to help make other researchers aware of the samples available, and
+encourage them to design potential experiments with available archived
+samples so that they might be put to use!
 
 ![Figure illustrating the samples and benefits of the IVRC sampling,
 from Jasinksa in the Savanna Monkeys
@@ -349,7 +355,7 @@ sample types:
 
 Additional datasets have been or are in the process of being generated
 from our standing biological sample repositories that are associated
-with those already present in the ‘vervets’ package! Typically, we wait
+with those already present in the *vervets* package! Typically, we wait
 until collaborators have the chance to publish based on any
 newly-generated data prior to adding them to the package. Once those
 collaborators publish, however, we plan to integrate them into the
@@ -416,8 +422,11 @@ important for your analyses!
 ## References
 
 Where possible, publications for relevant data are available within the
-package. The following citations are also generally useful for learning
-more about the IVRC and associated data:
+package, and a comprehensive list of publications associated with these
+data are available
+[here](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html).
+The following citations are also generally useful for learning more
+about the IVRC and associated data:
 
 - Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP,
   Turner TR, Schmitt CA. (2022). Evidence of selection in UCP1 gene

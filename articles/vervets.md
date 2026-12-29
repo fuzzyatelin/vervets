@@ -58,8 +58,7 @@ You can install the development version of *vervets* from
 
 ``` r
 
-# install.packages("remotes")
-remotes::install_github("fuzzyatelin/vervets")
+pak::pak("fuzzyatelin/vervets")
 ```
 
 ## The **`vervets`** package
@@ -334,9 +333,9 @@ rectal swabs accessioned for that individual in association with
 These columns are particularly helpful for downloading publicly
 available datasets that are just too big to include in this package. You
 can check our [genetics/genomics
-vignette](https://fuzzyatelin.github.io/vervets/articles/) to see how
-you can use these variables to access the data directly from R (given
-you have wifi access).
+vignette](https://fuzzyatelin.github.io/vervets/articles/vervet_genomics.html)
+to see how you can use these variables to access the data directly from
+R (given you have wifi access).
 
 ## Using `vervsource` to plan research
 
@@ -568,7 +567,7 @@ citation("vervets")
     #> 
     #>   Schmitt C, Jasinska A, Turner T (2027). _vervets: International
     #>   Vervet Research Consortium Samples and Datasets_. R package version
-    #>   0.1.0, commit 8b8c9a66645a803a899391b00e37422bac6fc477,
+    #>   0.1.0, commit 1ad3d04405d1c574bcaed021668a870d5058b067,
     #>   <https://github.com/fuzzyatelin/vervets>.
     #> 
     #> A BibTeX entry for LaTeX users is
@@ -577,7 +576,7 @@ citation("vervets")
     #>     title = {vervets: International Vervet Research Consortium Samples and Datasets},
     #>     author = {Christopher Schmitt and Anna Jasinska and Trudy Turner},
     #>     year = {2027},
-    #>     note = {R package version 0.1.0, commit 8b8c9a66645a803a899391b00e37422bac6fc477},
+    #>     note = {R package version 0.1.0, commit 1ad3d04405d1c574bcaed021668a870d5058b067},
     #>     url = {https://github.com/fuzzyatelin/vervets},
     #>   }
 

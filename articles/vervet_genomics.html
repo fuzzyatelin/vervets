@@ -1384,7 +1384,9 @@ called <code>gagnon22.snmf</code>, with an associated
 <code class="sourceCode R"><span><span class="va">gagnon22.snmf</span> <span class="op">=</span> <span class="fu">LEA</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/LEA/man/main_sNMF.html" class="external-link">snmf</a></span><span class="op">(</span><span class="st">"gagnon22.geno"</span>,K<span class="op">=</span><span class="fl">1</span><span class="op">:</span><span class="fl">20</span>,ploidy<span class="op">=</span><span class="fl">2</span>,entropy<span class="op">=</span><span class="cn">T</span>,repetitions<span class="op">=</span><span class="fl">10</span>,alpha<span class="op">=</span><span class="fl">100</span>,project<span class="op">=</span><span class="st">"new"</span>,seed<span class="op">=</span><span class="fl">214</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">LEA</span><span class="fu">::</span><span class="fu">plot</span><span class="op">(</span><span class="va">gagnon22.snmf</span>, col <span class="op">=</span> <span class="st">"blue4"</span>, cex <span class="op">=</span> <span class="fl">1.4</span>, pch <span class="op">=</span> <span class="fl">19</span><span class="op">)</span></span></code></pre></div>
-<p><img src="figs/gagnon22_crossentropycrit.png" alt="Cross-entropy criteria for K = 1-20 clusters for the gagnon22geno vervet *UCP1* dataset." style="margin-top: 15px; margin-bottom: 15px; width: 500px;"></p>
+<center>
+<img src="figs/gagnon22_crossentropycrit.png" alt="Cross-entropy criteria for K = 1-20 clusters for the gagnon22geno vervet *UCP1* dataset." style="margin-top: 15px; margin-bottom: 15px; width: 500px;">
+</center>
 <p>In this case, it looks like we’ve got a gradual plateau down to 10,
 which then jumps and lowers before gradually rising again. In this case,
 10 should be the selected value for K. Typically, a gradual slide in

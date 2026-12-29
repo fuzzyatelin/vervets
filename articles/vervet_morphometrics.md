@@ -750,8 +750,8 @@ You can read more about the dataset at
 [`?turner97`](https://fuzzyatelin.github.io/vervets/reference/turner97.md),
 and see all publications associated with these data at the [IVRC
 Collections and Reference
-List](https://fuzzyatelin.github.io/vervets/articles/) under
-`TT Kenya 1978`.
+List](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html)
+under `TT Kenya 1978`.
 
 Although Turner presented her morphology results as early as 1981 at the
 annual meeting of the American Association of Physical (now Biological)
@@ -1257,9 +1257,9 @@ You can read more about the dataset at
 [`?turner18`](https://fuzzyatelin.github.io/vervets/reference/turner18.md),
 and see all publications associated with these data at the [IVRC
 Collections and Reference
-List](https://fuzzyatelin.github.io/vervets/articles/) under
-`TT Ethiopia 1973`, `TT Kenya 1978` `UCLA South Africa` collections, and
-`UCLA St. Kitts & Nevis` collections.
+List](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html)
+under `TT Ethiopia 1973`, `TT Kenya 1978` `UCLA South Africa`
+collections, and `UCLA St. Kitts & Nevis` collections.
 
 The primary publication for these data published is [Turner *et al*.
 (2018)](https://doi.org/10.1002/ajpa.23459).
