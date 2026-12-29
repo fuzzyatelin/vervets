@@ -43,6 +43,7 @@ Suggests:
     rmarkdown,
     dplyr,
     tidyr,
+    tibble,
     ggplot2,
     ggupset,
     vcfR
