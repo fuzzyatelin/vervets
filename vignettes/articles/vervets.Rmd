@@ -36,6 +36,7 @@ pre[class] {
 ```
 
 ```{r setup, include=FALSE}
+pak::pak("fuzzyatelin/vervets")
 library(tidyverse)
 library(ggupset)
 library(vervets)

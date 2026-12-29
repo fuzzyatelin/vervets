@@ -43,6 +43,7 @@ background-color: black;
 ```
 
 ```{r setup, include=FALSE}
+pak::pak("fuzzyatelin/vervets")
 library(dplyr)
 library(vcfR)
 library(ggplot2)

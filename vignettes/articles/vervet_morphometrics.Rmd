@@ -36,6 +36,7 @@ pre[class] {
 ```
 
 ```{r setup, include=FALSE}
+pak::pak("fuzzyatelin/vervets")
 library(dplyr)
 library(visdat)
 library(forcats)
