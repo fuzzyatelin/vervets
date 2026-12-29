@@ -68,7 +68,12 @@ Perhaps more conveniently, we've also compiled a comprehensive summary, organize
 
 ## Installation
 
-You can install the development version of *vervets* from [GitHub](https://github.com/) with:
+You can install the released version of *vervets* from [CRAN](https://cran.r-project.org/) with:
+``` r
+install.packages("vervets")
+```
+
+To install the development version of *vervets* from [GitHub](https://github.com/) use:
 
 ``` r
 pak::pak("fuzzyatelin/vervets")
@@ -253,7 +258,7 @@ Remember, though: `sample_type == "1"` indicates that a particular savanna monke
 
 ## Reach out, and stay in touch!
 
-The `vervsource` dataset (along with other downstream datasets) will continue to be udpated as new collections occur, new datasets are generated or published, and as sample inventories are updated with regards to actual sample availability. Major uploads of novel datasets or modifications of sample availability or location will be noted in [News]() and indicated with updated package version numbers and associated documentation.
+The `vervsource` dataset (along with other downstream datasets) will continue to be udpated as new collections occur, new datasets are generated or published, and as sample inventories are updated with regards to actual sample availability. Major uploads of novel datasets or modifications of sample availability or location will be noted in [News](https://github.com/fuzzyatelin/vervets/News.md) and indicated with updated package version numbers and associated documentation.
 
 Should you choose to use these data in your own analyses, or before submitting a formal request for samples, we *strongly* encourage you to reach out and discuss your project idea with us (the appropriate IVRC contact for sample types associated with each different `collection` are noted [here](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html))! Although we've tried to include as much detail as we can here in the package, there are always potential details we might know about the collections or even individual monkeys that may be important covariates to consider for your analysis.
 

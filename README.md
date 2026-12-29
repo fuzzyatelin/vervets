@@ -29,8 +29,15 @@ come!
 
 ## Installation
 
-You can install the development version of *vervets* from
-[GitHub](https://github.com/) with:
+You can install the released version of *vervets* from
+[CRAN](https://cran.r-project.org/) with:
+
+``` r
+install.packages("vervets")
+```
+
+To install the development version of *vervets* from
+[GitHub](https://github.com/) use:
 
 ``` r
 pak::pak("fuzzyatelin/vervets")
@@ -394,8 +401,9 @@ users to links to:
 - Novel morphometric data from wild South African vervets
 
 Please do not ask the package maintainers regarding when those data will
-be added; package updates will make it clear when they have become
-available!
+be added; package updates and
+[News](https://github.com/fuzzyatelin/vervets/News.md) will make it
+clear when they have become available!
 
 ## License
 

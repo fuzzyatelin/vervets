@@ -20,11 +20,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Christopher A. Schmitt \email{caschmit@bu.edu} (\href{https://orcid.org/0000-0003-2143-9226}{ORCID})
+\strong{Maintainer}: Christopher A. Schmitt \email{caschmit@bu.edu} (\href{https://orcid.org/0000-0003-2143-9226}{ORCID}) [copyright holder]
 
 Authors:
 \itemize{
-  \item Christopher A. Schmitt \email{caschmit@bu.edu} (\href{https://orcid.org/0000-0003-2143-9226}{ORCID})
+  \item Christopher A. Schmitt \email{caschmit@bu.edu} (\href{https://orcid.org/0000-0003-2143-9226}{ORCID}) [copyright holder]
   \item Anna J. Jasinska (\href{https://orcid.org/0000-0002-1897-4570}{ORCID})
   \item Prudent S. Mokgokong (\href{https://orcid.org/0000-0002-8251-5176}{ORCID})
   \item Nelson B. Freimer (\href{https://orcid.org/0000-0003-3586-6587}{ORCID})
