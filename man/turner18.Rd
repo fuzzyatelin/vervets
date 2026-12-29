@@ -47,7 +47,7 @@ A data frame with 1,824 rows and 28 variables:
 }
 }
 \source{
-Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
+Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \doi{doi:10.5061/dryad.vt4b8gtss}
 }
 \usage{
 turner18
@@ -56,6 +56,6 @@ turner18
 A subset of the IVRC morphometic data documenting mass, body, and limb segment lengths for 1,824 wild savanna monkeys. This dataset can be used to replicate analyses from Turner \emph{et al}. (2018).
 }
 \references{
-Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2018. Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \url{https://doi.org/10.1002/ajpa.23459}
+Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2018. Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \doi{doi:10.1002/ajpa.23459}
 }
 \keyword{datasets}

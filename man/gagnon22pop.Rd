@@ -16,7 +16,7 @@ A data frame with 73 rows and 6 variables:
 }
 }
 \source{
-<https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z>
+\doi{doi:10.5061/dryad.k3j9kd59z}
 }
 \usage{
 gagnon22pop
@@ -30,6 +30,6 @@ Instructions for using this population pane in association with the `gagnon22vcf
 The larger population panel for 163 savanna monkeys generated for Svardal et al. 2017 is also available in this package as `svardal17pop`.
 }
 \references{
-\url{https://doi.org/10.1098/rspb.2022.1254} \url{https://doi.org/10.1038/ng.3980}
+\doi{doi:10.1098/rspb.2022.1254} \doi{doi:10.1038/ng.3980}
 }
 \keyword{datasets}

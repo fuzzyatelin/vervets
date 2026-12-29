@@ -37,7 +37,7 @@ A data frame with 361 rows and 24 variables:
 }
 }
 \source{
-Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
+Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \doi{doi:10.5061/dryad.vt4b8gtss}
 }
 \usage{
 turner97

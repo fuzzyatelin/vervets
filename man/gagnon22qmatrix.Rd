@@ -8,7 +8,7 @@
 A qmatrix generated from an SNMF run using the LEA package for the gagnon22geno dataset
 }
 \source{
-<https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z>
+\doi{doi:10.5061/dryad.k3j9kd59z}
 }
 \usage{
 gagnon22qmatrix
@@ -22,8 +22,8 @@ This file can be derived from gagnon22geno directly, but requires running SNMF l
 Instructions on how to generate this file directly from a VCF and geno file are available in the associated vignette.
 }
 \references{
-Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP, Turner TR, Schmitt CA. Evidence of selection in UCP1 gene region suggests local adaptation to irradiance rather than cold temperatures in savanna monkeys (Chlorocebus spp.). \emph{Proceedings of the Royal Society B} 289: 20221254. \url{https://doi.org/10.1098/rspb.2022.1254}
+Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP, Turner TR, Schmitt CA. Evidence of selection in UCP1 gene region suggests local adaptation to irradiance rather than cold temperatures in savanna monkeys (Chlorocebus spp.). \emph{Proceedings of the Royal Society B} 289: 20221254. \doi{doi:10.1098/rspb.2022.1254}
 
-Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \url{https://doi.org/10.1038/ng.3980}
+Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \doi{doi:10.1038/ng.3980}
 }
 \keyword{datasets}

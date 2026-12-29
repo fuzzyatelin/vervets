@@ -28,6 +28,6 @@ A dataset with population data associated with the IVRC SNP data for 163 savanna
 Instructions for using this population panel in association with the Svardal dataset for analyses are available in the vignette.
 }
 \references{
-Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \url{https://doi.org/10.1038/ng.3980}
+Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \doi{doi:10.1038/ng.3980}
 }
 \keyword{datasets}

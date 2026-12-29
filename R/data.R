@@ -76,9 +76,9 @@
 #'    \item{hi_index}{'Human Impact Index', measured as added total of items 'agri', 'humfood', 'rubbish', 'provision', and 'humact'.}
 #'    \item{hi_group}{Binned values of item 'hi_index' into categories \code{High} \code{Low} \code{Moderate}, with external group \code{Captive}}
 #' }
-#' @source Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
+#' @source Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \doi{doi:10.5061/dryad.vt4b8gtss}
 #' @references
-#'  Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2018. Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \url{https://doi.org/10.1002/ajpa.23459}
+#'  Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2018. Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \doi{doi:10.1002/ajpa.23459}
 #'
 #'  Turner TR, Anapol F, & Jolly CJ. 1997. Growth, development, and sexual dimorphism in vervet monkeys (\emph{Cercopithecus aethiops}) at four sites in Kenya. \emph{American Journal of Physical Anthropology} 103: 19-35.
 #'
@@ -102,8 +102,8 @@
 #'   \item{taxon}{Currently accepted species or subspecies status, based on Groves 2001. These taxa are in dispute, and may be updated in subsequent package versions. For simplicity in graphical data representations, only the lowest-level taxonomic category - species or subspecies - is included here.}
 #'   \item{population}{Population designations for savanna monkeys in the southern expansion as used in Gagnon \emph{et al}. 2022}
 #' }
-#' @source <https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z>
-#' @references \url{https://doi.org/10.1098/rspb.2022.1254} \url{https://doi.org/10.1038/ng.3980}
+#' @source \doi{doi:10.5061/dryad.k3j9kd59z}
+#' @references \doi{doi:10.1098/rspb.2022.1254} \doi{doi:10.1038/ng.3980}
 "gagnon22pop"
 
 #' Variant calls in the \emph{UCP1} gene region for savanna monkeys (\emph{Chlorocebus} spp.)
@@ -116,11 +116,11 @@
 #'
 #' @format A file containing 826 variants in the \emph{UCP1} gene region - 7:87482195-87512665 - for 73 savanna monkeys
 #'
-#' @source <https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z>
+#' @source \doi{doi:10.5061/dryad.k3j9kd59z}
 #' @references
-#' Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP, Turner TR, Schmitt CA. Evidence of selection in UCP1 gene region suggests local adaptation to irradiance rather than cold temperatures in savanna monkeys (Chlorocebus spp.). \emph{Proceedings of the Royal Society B} 289: 20221254. \url{https://doi.org/10.1098/rspb.2022.1254}
+#' Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP, Turner TR, Schmitt CA. Evidence of selection in UCP1 gene region suggests local adaptation to irradiance rather than cold temperatures in savanna monkeys (Chlorocebus spp.). \emph{Proceedings of the Royal Society B} 289: 20221254. \doi{doi:10.1098/rspb.2022.1254}
 #'
-#' Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \url{https://doi.org/10.1038/ng.3980}
+#' Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \doi{doi:10.1038/ng.3980}
 "gagnon22vcf"
 
 #' Genotypes from the \emph{UCP1} gene region for savanna monkeys (\emph{Chlorocebus} spp.)
@@ -133,11 +133,11 @@
 #'
 #' @format A file containing 826 variants in the \emph{UCP1} gene region - 7:87482195-87512665 - for 73 savanna monkeys
 #'
-#' @source <https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z>
+#' @source \doi{doi:10.5061/dryad.k3j9kd59z}
 #' @references
-#' Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP, Turner TR, Schmitt CA. Evidence of selection in UCP1 gene region suggests local adaptation to irradiance rather than cold temperatures in savanna monkeys (Chlorocebus spp.). \emph{Proceedings of the Royal Society B} 289: 20221254. \url{https://doi.org/10.1098/rspb.2022.1254}
+#' Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP, Turner TR, Schmitt CA. Evidence of selection in UCP1 gene region suggests local adaptation to irradiance rather than cold temperatures in savanna monkeys (Chlorocebus spp.). \emph{Proceedings of the Royal Society B} 289: 20221254. \doi{doi:10.1098/rspb.2022.1254}
 #'
-#' Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \url{https://doi.org/10.1038/ng.3980}
+#' Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \doi{doi:10.1038/ng.3980}
 "gagnon22geno"
 
 #' LEA-derived Qmatrix from the \emph{UCP1} gene region for savanna monkeys (\emph{Chlorocebus} spp.)
@@ -150,11 +150,11 @@
 #'
 #' @format A qmatrix generated from an SNMF run using the LEA package for the gagnon22geno dataset
 #'
-#' @source <https://datadryad.org/dataset/doi:10.5061/dryad.k3j9kd59z>
+#' @source \doi{doi:10.5061/dryad.k3j9kd59z}
 #' @references
-#' Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP, Turner TR, Schmitt CA. Evidence of selection in UCP1 gene region suggests local adaptation to irradiance rather than cold temperatures in savanna monkeys (Chlorocebus spp.). \emph{Proceedings of the Royal Society B} 289: 20221254. \url{https://doi.org/10.1098/rspb.2022.1254}
+#' Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP, Turner TR, Schmitt CA. Evidence of selection in UCP1 gene region suggests local adaptation to irradiance rather than cold temperatures in savanna monkeys (Chlorocebus spp.). \emph{Proceedings of the Royal Society B} 289: 20221254. \doi{doi:10.1098/rspb.2022.1254}
 #'
-#' Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \url{https://doi.org/10.1038/ng.3980}
+#' Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \doi{doi:10.1038/ng.3980}
 "gagnon22qmatrix"
 
 #' Population panel for whole genome savanna monkey sequences from Svardal \emph{et al}. 2017
@@ -174,7 +174,7 @@
 #' }
 #' @source <https://www.ebi.ac.uk/eva/?eva-study=PRJEB22988>
 #' @references
-#' Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \url{https://doi.org/10.1038/ng.3980}
+#' Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA, Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK, Turner TR, Warren WC, Freimer NB, & Nordborg M. 2017 Ancient hybridization and strong adaptation to viruses across African vervet monkey populations. \emph{Nature Genetics} 49: 1705–1713. \doi{doi:10.1038/ng.3980}
 "svardal17pop"
 
 #' Vervet stable isotope data from Loudon \emph{et al}. 2014
@@ -191,9 +191,9 @@
 #'   \item{C_d13}{Carbon-13/Carbon-12 ratio from hair expressed in parts per thousand relative to the PeeDee Belemite (PDB) standards.}
 #'   \item{N_d15}{Nitrogen-15/Nitrogen-14 ratio from hair expressed in parts per thousand relative to atmospheric N2 standards.}
 #' }
-#' @source <https://doi.org/10.1371/journal.pone.0100758>
+#' @source \doi{doi:10.1371/journal.pone.0100758}
 #' @references
-#' Loudon JE, Grobler JP, Sponheimer M, Moyer K, Lorenz J, and Turner TR. 2014. Using the stable Carbon and Nitrogen isotope composition of vervet monkeys (\emph{Chlorocebus pygerythrus}) to examine questions in ethnoprimatology. \emph{PLoS One} 9(7): e100758. \url{https://doi.org/10.1371/journal.pone.0100758}
+#' Loudon JE, Grobler JP, Sponheimer M, Moyer K, Lorenz J, and Turner TR. 2014. Using the stable Carbon and Nitrogen isotope composition of vervet monkeys (\emph{Chlorocebus pygerythrus}) to examine questions in ethnoprimatology. \emph{PLoS One} 9(7): e100758. \doi{doi:10.1371/journal.pone.0100758}
 "loudon14isotopes"
 
 #' Vervet hair cortisol data from Fourie \emph{et al}. 2015
@@ -211,9 +211,9 @@
 #'   \item{sex}{Sex as estimated by genital inspection and/or presence of secondary sexual characteristics.}
 #'   \item{hair_cort}{Hair cortisol content (measured in ng/mg) from hair follicles as measured by ELISA. Methods available in Fourie \emph{et al}. 2015.}
 #' }
-#' @source <https://doi.org/10.1007/s10329-015-0486-y>
+#' @source \doi{doi:10.1007/s10329-015-0486-y}
 #' @references
-#' Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM. 2015. Variation in vervet (\emph{Chlorocebus aethiops}) hair cortisol concentrations reflect ecological disturbance by humans. \emph{Primates} 56: 365-373. \url{https://doi.org/10.1007/s10329-015-0486-y}
+#' Fourie NH, Turner TR, Brown JL, Pampush JD, Lorenz JG, and Bernstein RM. 2015. Variation in vervet (\emph{Chlorocebus aethiops}) hair cortisol concentrations reflect ecological disturbance by humans. \emph{Primates} 56: 365-373. \doi{doi:10.1007/s10329-015-0486-y}
 "fourie15haircort"
 
 #'  Worldwide savanna monkey (\emph{Chlorocebus} spp.) sample and data availability
@@ -322,9 +322,9 @@
 #'
 #' Key references about sample collection, storage, and use overall, include:
 #'
-#' Jasinska AJ, Schmitt CA, Service SK, Cantor RM, Dewar K, Jentsch DJ, Kaplan JR, Turner TR, Warren WC, Weinstock, GM, Woods RP, and Freimer NB. 2013. Systems biology of the vervet monkey. \emph{ILAR / Natl Res Council} 54: 122-143. \url{https://doi.org/10.1093/ilar/ilt049}
+#' Jasinska AJ, Schmitt CA, Service SK, Cantor RM, Dewar K, Jentsch DJ, Kaplan JR, Turner TR, Warren WC, Weinstock, GM, Woods RP, and Freimer NB. 2013. Systems biology of the vervet monkey. \emph{ILAR / Natl Res Council} 54: 122-143. \doi{doi:10.1093/ilar/ilt049}
 #'
-#' Jasinska AJ. 2019. Biological resources for genomic investigation in the vervet monkey (\emph{Chlorocebus}). In Turner TR, Schmitt CA, Cramer JD (eds.), \emph{Savanna Monkeys: The Genus Chlorocebus}. Cambridge: Cambridge University Press. P16-30. \url{https://doi.org/10.1017/9781139019941}
+#' Jasinska AJ. 2019. Biological resources for genomic investigation in the vervet monkey (\emph{Chlorocebus}). In Turner TR, Schmitt CA, Cramer JD (eds.), \emph{Savanna Monkeys: The Genus Chlorocebus}. Cambridge: Cambridge University Press. P16-30. \doi{doi:10.1017/9781139019941}
 "vervsource"
 
 #' Measurements of Kenyan vervet monkeys (\emph{Chlorocebus pygerythrus hilgerti}) associated with Turner \emph{et al}. 1997.
@@ -361,7 +361,7 @@
 #'    \item{lat}{Latitude of trapping location as measured in decimal degrees by GPS.}
 #'    \item{elevation}{Elevation of GPS-measured trapping location in meters above sea level.}
 #' }
-#' @source Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
+#' @source Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \doi{doi:10.5061/dryad.vt4b8gtss}
 #' @references
 #'  Turner TR, Anapol F, & Jolly CJ. 1997. Growth, development, and sexual dimorphism in vervet monkeys (\emph{Cercopithecus aethiops}) at four sites in Kenya. \emph{American Journal of Physical Anthropology} 103: 19-35.
 "turner97"
@@ -410,7 +410,7 @@
 #'    \item{hi_group}{Binned values of item 'hi_index' into categories \code{High} \code{Low} \code{Moderate}, with external group \code{Captive}}
 #'    \item{elevation}{Elevation of GPS-measured trapping location in meters above sea level.}
 #' }
-#' @source Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \url{https://datadryad.org/dataset/doi:10.5061/dryad.vt4b8gtss}
+#' @source Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and Freimer NB. 2021. Worldwide savanna monkey (\emph{Chlorocebus} spp.) body measures. \doi{doi:10.5061/dryad.vt4b8gtss}
 #' @references
-#'  Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2018. Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \url{https://doi.org/10.1002/ajpa.23459}
+#'  Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, & Freimer NB. 2018. Morphological variation in the genus \emph{Chlorocebus}: Ecogeographic and anthropogenically mediated variation in body mass, postcranial morphology, and growth. \emph{American Journal of Physical Anthropology} 166(3): 682-707. \doi{doi:10.1002/ajpa.23459}
 "turner18"

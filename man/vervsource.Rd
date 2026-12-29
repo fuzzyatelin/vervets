@@ -118,8 +118,8 @@ See `vignette("references_ivrc")` for a comprehensive list of source references.
 
 Key references about sample collection, storage, and use overall, include:
 
-Jasinska AJ, Schmitt CA, Service SK, Cantor RM, Dewar K, Jentsch DJ, Kaplan JR, Turner TR, Warren WC, Weinstock, GM, Woods RP, and Freimer NB. 2013. Systems biology of the vervet monkey. \emph{ILAR / Natl Res Council} 54: 122-143. \url{https://doi.org/10.1093/ilar/ilt049}
+Jasinska AJ, Schmitt CA, Service SK, Cantor RM, Dewar K, Jentsch DJ, Kaplan JR, Turner TR, Warren WC, Weinstock, GM, Woods RP, and Freimer NB. 2013. Systems biology of the vervet monkey. \emph{ILAR / Natl Res Council} 54: 122-143. \doi{doi:10.1093/ilar/ilt049}
 
-Jasinska AJ. 2019. Biological resources for genomic investigation in the vervet monkey (\emph{Chlorocebus}). In Turner TR, Schmitt CA, Cramer JD (eds.), \emph{Savanna Monkeys: The Genus Chlorocebus}. Cambridge: Cambridge University Press. P16-30. \url{https://doi.org/10.1017/9781139019941}
+Jasinska AJ. 2019. Biological resources for genomic investigation in the vervet monkey (\emph{Chlorocebus}). In Turner TR, Schmitt CA, Cramer JD (eds.), \emph{Savanna Monkeys: The Genus Chlorocebus}. Cambridge: Cambridge University Press. P16-30. \doi{doi:10.1017/9781139019941}
 }
 \keyword{datasets}
