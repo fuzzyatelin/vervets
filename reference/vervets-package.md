@@ -30,4 +30,6 @@ Authors:
 
 - Anna Jasinska ([ORCID](https://orcid.org/0000-0002-1897-4570))
 
+- Nelson Freimer ([ORCID](https://orcid.org/0000-0003-3586-6587))
+
 - Trudy Turner ([ORCID](https://orcid.org/0000-0001-8615-442X))

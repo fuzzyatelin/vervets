@@ -565,18 +565,19 @@ citation("vervets")
 
     #> To cite package 'vervets' in publications use:
     #> 
-    #>   Schmitt C, Jasinska A, Turner T (2027). _vervets: International
-    #>   Vervet Research Consortium Samples and Datasets_. R package version
-    #>   0.1.0, commit 1ad3d04405d1c574bcaed021668a870d5058b067,
+    #>   Schmitt C, Jasinska A, Freimer N, Turner T (2027). _vervets:
+    #>   International Vervet Research Consortium Samples and Datasets_. R
+    #>   package version 0.1.0, commit
+    #>   a7fee671a4c2f89af055e1cd390769b37c639d0e,
     #>   <https://github.com/fuzzyatelin/vervets>.
     #> 
     #> A BibTeX entry for LaTeX users is
     #> 
     #>   @Manual{,
     #>     title = {vervets: International Vervet Research Consortium Samples and Datasets},
-    #>     author = {Christopher Schmitt and Anna Jasinska and Trudy Turner},
+    #>     author = {Christopher Schmitt and Anna Jasinska and Nelson Freimer and Trudy Turner},
     #>     year = {2027},
-    #>     note = {R package version 0.1.0, commit 1ad3d04405d1c574bcaed021668a870d5058b067},
+    #>     note = {R package version 0.1.0, commit a7fee671a4c2f89af055e1cd390769b37c639d0e},
     #>     url = {https://github.com/fuzzyatelin/vervets},
     #>   }
 
