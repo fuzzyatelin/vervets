@@ -53,8 +53,16 @@ research or publication purposes).
 
 ## Installation
 
-You can install the development version of *vervets* from
-[GitHub](https://github.com/) with:
+You can install the released version of *vervets* from
+[CRAN](https://cran.r-project.org/) with:
+
+``` r
+
+install.packages("vervets")
+```
+
+To install the development version of *vervets* from
+[GitHub](https://github.com/) use:
 
 ``` r
 
@@ -202,8 +210,8 @@ length(unique(vervsource$animal_id))
 
     #> [1] 2501
 
-In all, **`vervets`** v.0.1.0 contains information on sample and data
-availability for 2501 savanna monkeys that have been trapped and
+In all, **`vervets`** v.0.0.0.999 contains information on sample and
+data availability for 2501 savanna monkeys that have been trapped and
 potentially genotyped/phenotyped by IVRC members from across Africa and
 the Caribbean. This number will increase with future collections as IVRC
 sampling continues!
@@ -537,7 +545,7 @@ continue to be udpated as new collections occur, new datasets are
 generated or published, and as sample inventories are updated with
 regards to actual sample availability. Major uploads of novel datasets
 or modifications of sample availability or location will be noted in
-[News](https://fuzzyatelin.github.io/vervets/articles/) and indicated
+[News](https://github.com/fuzzyatelin/vervets/News.md) and indicated
 with updated package version numbers and associated documentation.
 
 Should you choose to use these data in your own analyses, or before
@@ -565,19 +573,19 @@ citation("vervets")
 
     #> To cite package 'vervets' in publications use:
     #> 
-    #>   Schmitt C, Jasinska A, Freimer N, Turner T (2027). _vervets:
-    #>   International Vervet Research Consortium Samples and Datasets_. R
-    #>   package version 0.1.0, commit
-    #>   a7fee671a4c2f89af055e1cd390769b37c639d0e,
+    #>   Schmitt C, Jasinska A, Mokgokong P, Freimer N, Turner T (2027).
+    #>   _vervets: International Vervet Research Consortium Samples and
+    #>   Datasets_. R package version 0.0.0.999, commit
+    #>   67c36efd2583a930421b947ed55b8368de0024d3,
     #>   <https://github.com/fuzzyatelin/vervets>.
     #> 
     #> A BibTeX entry for LaTeX users is
     #> 
     #>   @Manual{,
     #>     title = {vervets: International Vervet Research Consortium Samples and Datasets},
-    #>     author = {Christopher Schmitt and Anna Jasinska and Nelson Freimer and Trudy Turner},
+    #>     author = {Christopher A. Schmitt and Anna J. Jasinska and Prudent S. Mokgokong and Nelson B. Freimer and Trudy R. Turner},
     #>     year = {2027},
-    #>     note = {R package version 0.1.0, commit a7fee671a4c2f89af055e1cd390769b37c639d0e},
+    #>     note = {R package version 0.0.0.999, commit 67c36efd2583a930421b947ed55b8368de0024d3},
     #>     url = {https://github.com/fuzzyatelin/vervets},
     #>   }
 

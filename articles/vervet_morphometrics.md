@@ -139,7 +139,7 @@ country, and group). See
 [`?vervmorph`](https://fuzzyatelin.github.io/vervets/reference/vervmorph.md)
 and scroll to the `animal_id` details to learn more.
 
-In all, `vervmorph` in **`vervets`** v.0.1.0 contains information on
+In all, `vervmorph` in **`vervets`** v.0.0.0.999 contains information on
 sample and data availability for 2409 savanna monkeys that have been
 trapped and measured by IVRC members from across Africa and the
 Caribbean. This number will increase with future collections as IVRC

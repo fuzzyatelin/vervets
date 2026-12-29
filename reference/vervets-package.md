@@ -20,16 +20,18 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Christopher Schmitt <caschmit@bu.edu>
-([ORCID](https://orcid.org/0000-0003-2143-9226))
+**Maintainer**: Christopher A. Schmitt <caschmit@bu.edu>
+([ORCID](https://orcid.org/0000-0003-2143-9226)) \[copyright holder\]
 
 Authors:
 
-- Christopher Schmitt <caschmit@bu.edu>
-  ([ORCID](https://orcid.org/0000-0003-2143-9226))
+- Christopher A. Schmitt <caschmit@bu.edu>
+  ([ORCID](https://orcid.org/0000-0003-2143-9226)) \[copyright holder\]
 
-- Anna Jasinska ([ORCID](https://orcid.org/0000-0002-1897-4570))
+- Anna J. Jasinska ([ORCID](https://orcid.org/0000-0002-1897-4570))
 
-- Nelson Freimer ([ORCID](https://orcid.org/0000-0003-3586-6587))
+- Prudent S. Mokgokong ([ORCID](https://orcid.org/0000-0002-8251-5176))
 
-- Trudy Turner ([ORCID](https://orcid.org/0000-0001-8615-442X))
+- Nelson B. Freimer ([ORCID](https://orcid.org/0000-0003-3586-6587))
+
+- Trudy R. Turner ([ORCID](https://orcid.org/0000-0001-8615-442X))
