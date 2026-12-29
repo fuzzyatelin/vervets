@@ -26,6 +26,7 @@ Authors:
 \itemize{
   \item Christopher Schmitt \email{caschmit@bu.edu} (\href{https://orcid.org/0000-0003-2143-9226}{ORCID})
   \item Anna Jasinska (\href{https://orcid.org/0000-0002-1897-4570}{ORCID})
+  \item Nelson Freimer (\href{https://orcid.org/0000-0003-3586-6587}{ORCID})
   \item Trudy Turner (\href{https://orcid.org/0000-0001-8615-442X}{ORCID})
 }
 
