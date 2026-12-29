@@ -25,7 +25,7 @@ package will make clear when it needs to link out to external resources
 This package is currently in the early stages of development, so more to
 come!
 
-![](man/figures/humbert_soetdoring.png)
+<img src="man/figures/humbert_soetdoring.png" alt="Two wild vervet monkeys in Soetdoring nature Reserve, South Africa, stare into the camera." style="margin-top: 15px; margin-bottom: 15px;">
 
 ## Installation
 
@@ -114,7 +114,7 @@ strong sample size for such a project in the vervet collection from
 South Africa in 2010 (n = 199); but not so strong for the vervet
 collection from The Gambia in 2011 (n = 9):
 
-![](man/figures/vervsamples_ucla.png)
+<img src="man/figures/vervsamples_ucla.png" alt="Example upset plots showing overlapping accessibility of arvhiced wild vervet monkey samples collected by the IVRC." style="margin-top: 15px; margin-bottom: 15px;">
 
 The metadata available within *vervets* will guide you towards whom to
 contact and where the samples are available so that you can take your
@@ -222,7 +222,7 @@ for questions regarding access to VRC datasets.
 
 #### Wild Genetic/Genomic Data
 
-![](man/figures/svardal_genomics.png)
+<img src="man/figures/svardal_genomics.png" alt="Figure illustrating the sample sites and whole genome phylogeny of vervets from Svardal et al. 2017." style="margin-top: 15px; margin-bottom: 15px;">
 
 The IVRC has generated both a [reference sequence (ChlSab
 1.1)](https://pubmed.ncbi.nlm.nih.gov/26377836/) and [whole genome
@@ -272,7 +272,7 @@ package is to help make other researchers aware of the samples
 available, and encourage them to design potential experiments with
 available archived samples so that they might be put to use!
 
-![](man/figures/ivrc_samples.png)
+<img src="man/figures/ivrc_samples.png" alt="Figure illustrating the samples and benefits of the IVRC sampling, from Jasinksa in the Savanna Monkeys book." style="margin-top: 15px; margin-bottom: 15px;">
 
 At the moment, we have four major sample archives, each with numerous
 sample types:

@@ -44,6 +44,10 @@ library(ggtext)
 library(colorspace)
 library(ragg)
 library(ggdist)
+library(GGally)
+library(TukeyC)
+library(ggnewscale)
+library(modelsummary)
 library(vervets)
 theme_set(theme_minimal())
 ```
@@ -250,7 +254,7 @@ For greater detail about these measurements, please consult `?vervmorph`, the [B
 <details>
   <summary>Details</summary>
 
-<img src="figs/schmitt_weighbag.png" alt="CAS weighing an adult male vervet at Soetdoring during BU Collection 2016." align="right" style="margin-left: 15px; margin-top: 10px; margin-bottom: 15px; width: 175px;"> 
+<img src="figs/schmitt_weighbag.png" alt="CAS weighing an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 5px; margin-bottom: 10px; width: 175px;"> 
 
 One of the most important measurements is weight, or body mass (`mass_kg`), which we collect using a digital hanging scale, with the monkey placed in a weigh bag.
 
@@ -433,11 +437,590 @@ These values may not be available for all collections or sites, and are primaril
 
 * `turner18`, representing a subset of 1,824 savanna monkeys from four taxa (*C. aethiops* in Ethiopia, *C. pygerythrus hilgerti* in Kenya, *C. pygerythrus pygerythrus* in South Africa, and *C. sabaeus* in St. Kitts & Nevis), which can be used to replicate results from the [Turner *et al.* (2018)](https://doi.org/10.1002/ajpa.23459) paper on variation in savanna monkey body size and growth.
 
+As a self-contained dataset representing localized population variation among 4 populations of a single vervet species in Kenya, `turner97` is a wonderful dataset for graphical simulations and data manipulations. With geographically disparate populations with localized variation among component regional populations, `turner18` is also a wonderful dataset for graphical simulations and data manipulations; with a much larger sample with fewer measurements on more widely divergent taxa, it may serve more as more manageable and illustrative dataset for some manipulations than the relatively compact and measurement-rich `turner97`. 
+
+We consider both `turner97` and `turner18` to be potential alternatives to commonly used illustrative datasets in ***R***, like [Palmer's penguins](https://allisonhorst.github.io/palmerpenguins/articles/intro.html) (`palmerpenguins::penguins`) or Anderson's *Iris* data (`datasets::iris`), and hope folks will use them as such! 
+
 ### `turner97`
 
+<details>
+  <summary>Details</summary>
 
+This dataset represents measurements made during the `TT Kenya 1978` collection, which sampled 367 wild vervets (*Chlorocebus pygerythrus hilgerti*) between June 1978 through July 1979 from 30 distinct troops from four sites in Kenya: five troops in Samburu (`VKA`), eight troops in Mosiro (`VKB`), nine troops in Naivasha (`VKC`), and eight troops in Kimana (`VKD`). Collections were done by a team including Trudy R. Turner (who served as `measurer`), Nicholas C. Dracopoli (for his doctoral dissertation at University College London; he was `measurer` for a few vervets), Frederick L. Brett, and Clifford C. Jolly.
+
+You can read more about the dataset at `?turner97`, and see all publications associated with these data at the [IVRC Collections and Reference List]() under `TT Kenya 1978`.
+
+Although Turner presented her morphology results as early as 1981 at the annual meeting of the American Association of Physical (now Biological) Anthropologists, the primary publication for these data published is [Turner *et al*. (1997)](https://doi.org/10.1002/(SICI)1096-8644(199705)103:1%3C19::AID-AJPA3%3E3.0.CO;2-8).
+
+As an early representation of IVRC collections, the `turner97` dataset includes only a subset of morphometrics collected by measuring tape: 
+```{r turner97-glimpse}
+glimpse(turner97)
+```
+
+Additionally, although Turner *et al*. (1997) include 9 `dental_age` categories, within **`vervets`** these have been translated by Trudy Turner for comparability with the remainder of the IVRC dataset into the contemporary schema that has only 7 `dental_age` categories (with some *very* old-looking individuals marked age 8; this means that replication figures may look slightly different from the original paper).
+
+#### Highlights
+
+The `vervets::turner97` data contains 310 complete cases, with 51 vervets having at least one missing measurement.
+```{r turner97-visdat}
+visdat::vis_dat(turner97)
+```
+
+##### Exploring factors
+
+You can count individuals by `sex` for each `region`:
+```{r turner97-factors-sex,message=F,warning=F}
+turner97 %>%
+  group_by(region,sex) %>%
+  dplyr::summarize(n = n())
+
+ggplot(turner97, aes(x = sex, fill = region)) +
+  geom_bar(alpha = 0.8) +
+  scale_fill_manual(values = vervpalette, 
+                    guide = FALSE) +
+  theme_minimal() +
+  facet_wrap(~region, ncol = 1) +
+  coord_flip()
+```
+
+Or you can count individuals by both `dental_age` and `sex` for each `region`, as Turner *et al*. do in their published data tables:
+```{r turner97-factors-agesex,message=F,warning=F}
+turner97 %>%
+  group_by(region,sex,dental_age) %>%
+  dplyr::summarize(n = n())
+
+ggplot(turner97, aes(x = dental_age, fill = sex)) +
+  geom_bar(alpha = 0.8) +
+  scale_fill_manual(values = c("seagreen4","dodgerblue"), 
+                    guide = FALSE) +
+  theme_minimal() +
+  facet_wrap(~region, nrow = 4, ncol = 8) +
+  coord_flip()
+```
+
+##### Exploring scatterplots
+
+The `turner97` dataset also has eleven continuous morphometric variables, making several unique scatterplots possible.
+```{r turner97-measuresonly-glimpse}
+turner97 %>%
+  dplyr::select(mass_kg,body_length,body_breadth,chest_girth,hand,upper_arm,lower_arm,upper_leg,lower_leg,foot,tail) %>% 
+  glimpse()
+```
+
+For example, you could compare `mass_kg` to `body_length` in adult males and adult females (in other words, body size dimorphism) across sites:
+```{r turner97-scatter1}
+ggplot(data = turner97 %>% 
+              dplyr::filter(dental_age == "7"),
+       aes(x = mass_kg, y = body_length)) +
+  geom_point(aes(color = sex, 
+                 shape = region),
+             size = 3,
+             alpha = 0.7)  +
+  scale_shape_manual(values = c(18,16,17,15)) +
+  scale_color_manual(values = c("seagreen4","dodgerblue"))
+```
+
+Or you could look at `foot` length relative to `body_length` in weanling compared to subadult and adult males:
+```{r turner97-scatter2}
+ggplot(data = turner97 %>% 
+              dplyr::filter(dental_age == "2" | 
+                            dental_age == "6" |
+                            dental_age == "7" ) %>%
+              dplyr::filter(sex == "M"),
+       aes(x = foot, y = body_length)) +
+  geom_point(aes(color = dental_age,
+                 shape = region),
+             size = 3,
+             alpha = 0.7)  +
+  scale_shape_manual(values = c(18,16,17,15)) +
+  scale_color_manual(values = vervpalette)
+```
+
+##### Exploring correlations
+
+We can also explore correlations across traits, in this case looking at variation in various body measures across `region` among adult males using a pairwise plot matrix.
+
+```{r turner97-corplots,warning=F,message=F}
+turner97 %>%
+  dplyr::filter(dental_age == "7" & sex == "M") %>%
+  dplyr::select(region,mass_kg,body_length,upper_leg,tail) %>% 
+  GGally::ggpairs(aes(color = region)) +
+  scale_colour_manual(values = vervpalette) +
+  scale_fill_manual(values = vervpalette)
+```
+
+##### Exploring distributions
+
+You can also explore any number of distributions. Here, we create a jitter/boxplot of `mass_kg` among adult males by`region`:
+```{r turner97-dist1}
+ggplot(data = turner97 %>% dplyr::filter(dental_age == "7" & sex == "M"),
+       aes(x = region, y = mass_kg)) +
+  geom_boxplot(aes(color = region, 
+                   fill = after_scale(lighten(color, .5))),
+               outlier.color = NA) +
+  geom_jitter(aes(color = region),
+              width = 0.1, 
+              alpha = 0.7,
+              show.legend = FALSE) +
+  scale_color_manual(values = vervpalette) +
+  theme(legend.position="none")
+```
+
+And here we have a density plot of `mass_kg` by `region` among adult females:
+```{r turner97-dist2,message=F,warning=F}
+ggplot(data = turner97 %>% 
+              dplyr::filter(dental_age == "7") %>%
+              dplyr::filter(sex == "F"),
+       aes(x = body_length)) +
+  geom_density(aes(fill = region), alpha = 0.5, adjust = 1.5) +
+  scale_fill_manual(values = vervpalette)
+```
+
+#### Replication exercises
+
+Now let's try replicating some elements of Turner *et al*. (1997).
+
+The majority of the paper demonstrates subtle variation in growth leading to some of the differing adult morphologies across`region` that we can see in the correlation and distribution graphs in the preceding section.
+
+We'll demonstrate recreating the growth figures using Figure 1, which shows mean changes with `dental_age` in `mass_kg` (Fig.1.a) and `body_length` (Fig.1.b). The code below can be applied to replicate all figures for each measurement by simply replacing the `y` value with the appropriate measure:
+```{r turner97-fig1a}
+ggplot(data = turner97 %>%
+              dplyr::select(region,sex,dental_age,mass_kg,body_length) %>%
+              na.exclude() %>%
+              dplyr::summarize(.by = c(region, sex, dental_age),
+                               mass_kg = mean(mass_kg),
+                               body_length = mean(body_length)),
+       aes(x = as.numeric(dental_age), y = mass_kg)) +
+  geom_point(data = . %>% dplyr::filter(sex == "M"),
+             aes(color = sex, 
+                 shape = region),
+             size = 2) +
+  geom_line(data = . %>% dplyr::filter(sex == "M"),
+            aes(x = as.numeric(dental_age), 
+                y = mass_kg,
+                linetype = region,
+                color = sex)) +
+  geom_point(data = . %>% dplyr::filter(sex == "F"),
+             aes(color = sex, 
+                 shape = region),
+             size = 2) +
+  geom_line(data = . %>% dplyr::filter(sex == "F"),
+            aes(x = as.numeric(dental_age), 
+                y = mass_kg, 
+                linetype = region, 
+                color = sex)) +
+  scale_color_manual(values = c("dodgerblue","seagreen4")) +
+  scale_x_continuous(breaks=c(1,2,3,4,5,6,7,8)) +
+  scale_y_continuous(breaks=c(0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5)) +
+  scale_shape_manual(values = c(18,16,17,15)) +
+  labs(x = "Dental Age",
+       y = "Body Mass (kg)",
+       title = "Replication of Turner et al. (1997) Fig.1.a")
+```
+
+```{r turner97-fig1b}
+ggplot(data = turner97 %>%
+              dplyr::select(region,sex,dental_age,mass_kg,body_length) %>%
+              na.exclude() %>%
+              dplyr::summarize(.by = c(region, sex, dental_age),
+                               mass_kg = mean(mass_kg),
+                               body_length = mean(body_length)),
+       aes(x = as.numeric(dental_age), y = body_length)) +
+  geom_point(data = . %>% dplyr::filter(sex == "M"),
+             aes(color = sex, 
+                 shape = region),
+             size = 2) +
+  geom_line(data = . %>% dplyr::filter(sex == "M"),
+            aes(x = as.numeric(dental_age),
+                y = body_length,
+                linetype = region,
+                color = sex)) +
+  geom_point(data = . %>% dplyr::filter(sex == "F"),
+             aes(color = sex, 
+                 shape = region),
+             size = 2) +
+  geom_line(data = . %>% dplyr::filter(sex == "F"),
+            aes(x = as.numeric(dental_age), 
+                y = body_length,
+                linetype = region,
+                color = sex)) +
+  scale_color_manual(values = c("dodgerblue","seagreen4")) +
+  scale_x_continuous(breaks=c(1,2,3,4,5,6,7,8)) +
+  scale_shape_manual(values = c(18,16,17,15)) +
+  labs(x = "Dental Age",
+       y = "Body Length (cm)",
+       title = "Replication of Turner et al. (1997) Fig.1.b")
+```
+
+Finally, we can replicate the ANOVAs that are central to Turner *et al*.'s analysis. In this case, independent ANOVAs were done within each age/sex class across region and groups within regions.
+
+We'll demonstrate here with adult female `upper_leg` length:
+```{r turner97-anova}
+# Here's our reduced dataset:
+anova.adultf<-
+  turner97 |>
+  dplyr::select(region,group,sex,dental_age,upper_leg) |>
+  dplyr::filter(sex == "F" & dental_age == "7") |>
+  na.omit() %>%
+  droplevels()
+
+anova.adultf |>
+  dplyr::summarize(.by = region, n = n())
+
+# We have differing sample sizes within region, so we should test for homogeneity of variance in our region variable before conducting a typical ANOVA; if it's significantly different, we should use a Welch's ANOVA:
+car::leveneTest(upper_leg ~ region, data = anova.adultf)
+
+# Looks ok! Let's run a nested Type II ANOVA (Turner et al. used a nested Type III ANOVA in glm, implemented in SAS; this is impossible here due to aliased coefficients):
+aov.aful<-aov(upper_leg ~ region + region:group, data=anova.adultf)
+summary(aov.aful)
+
+# Now to try a post hoc comparison for region on this nested aovlist object (Turner et al. did a Bonferroni adjusted p-value, so we will too):
+tuk<-TukeyC::TukeyC(aov.aful,
+                    sig.level = 0.05,
+                    which = 'region',
+                    adjusted.pvalue = 'bonferroni')
+summary(tuk)
+
+# And we can visualize it here:
+ggplot(data = anova.adultf,
+       aes(x = region, y = upper_leg)) +
+  ggdist::stat_halfeye(aes(color = region,
+                            fill = after_scale(lighten(color, .5))),
+                            adjust = 0.75,
+                            width = 0.6,
+                            .width = 0,
+                            justification = -.3, 
+                            point_colour = NA) +
+  geom_boxplot(width = 0.3,
+               aes(color = region, 
+                   fill = after_scale(lighten(color, .5))),
+               outlier.color = NA) +
+  geom_point(size = 2, 
+             alpha = .3,
+             aes(color = region),
+             position = position_jitter(seed = 1, width = .2)) +
+  stat_summary(geom = "text",
+               fun = "median",
+               aes(label = round(after_stat(y), 1),
+                   color = stage(region, after_scale = darken(color, .1, space = "HLS"))),
+               family = "Helvetica",
+               fontface = "bold",
+               size = 4.5,
+               vjust = -1.5) +
+  stat_summary(geom = "text",
+               fun.data = add_sample,
+               aes(label = paste("n =", after_stat(label)),
+                   color = stage(region, after_scale = darken(color, .1, space = "HLS"))),
+               family = "Helvetica",
+               size = 4,
+               hjust = 0,
+               vjust = 0) +
+  scale_color_manual(values = vervpalette, guide = "none") +
+  scale_fill_manual(values = vervpalette, guide = "none") +
+  scale_y_continuous(breaks=c(12,13,14,15,16,17,18)) +
+  labs(title = "Variation in upper leg length among adult female\nvervets in Kenya",
+       subtitle = "Welch's ANOVA: F(3, 31.7) = 8.37, p < 0.001",
+       x = NULL, y = "Upper Leg (cm)") +
+  theme(axis.text.y = element_text(color = darken(vervpalette, .1, space = "HLS"), size = 12, face = "bold")) +
+  coord_flip(xlim = c(1.2, NA), clip = "off") +
+  theme(plot.margin = margin(15, 20, 10, 15))
+```
+
+So, as in Turner *et al* (1997), we do find significant differences between `upper_leg` among `region` for adult female vervets, and this is driven by the adult females in Naivasha having significantly longer `upper_leg` measures than those in all other sites sampled in Kenya. Turner *et al*. attribute the largeness of adult females in Naivasha to the greater availability of human foods due to intense cultivation relative to the other sites; it is also at the highest elevation and wettest among the four sites.
+
+Ultimately, you can use `purrr::map` or `lapply` or a `for` loop to conduct all the ANOVAs across age/sex class quickly and efficiently.
+```{r turner97-anova-loop,include=F,eval=F}
+vervmeasures<-names(turner97)[10:20]
+
+t97.agesex<-
+  turner97 |>
+  dplyr::group_by(sex,dental_age) |>
+  na.omit() |>
+  droplevels() |>
+  tidyr::nest() |>
+# |>
+#  mutate(aov.grp =
+#           purrr::map(vervmeasures,
+#                  ~ aov(reformulate('region + region:group',
+#                                    response = .x), data = data)))
+
+
+purrr::map(vervmeasures, ~ aov(reformulate('region + region:group', response = .x), data = t97.agesex$data[[i]]))
+
+across(8:18,aov(reformulate('region + region:group', response = .x))
+```
+
+
+</details> 
+
+<br>
 
 ### `turner18`
 
+<details>
+  <summary>Details</summary>
 
+This dataset represents measurements made during all collections through 2011, and includes 1824 wild vervets from four taxa: *Chlorocebus aethiops* in Ethiopia, *Chlorocebus pygerythrus hilgerti* in Kenya, *Chlorocebus pygerythrus pygerythrus* in South Africa, and *Chlorocebus sabaeus* in St. Kitts & Nevis.
 
+You can read more about the dataset at `?turner18`, and see all publications associated with these data at the [IVRC Collections and Reference List]() under `TT Ethiopia 1973`, `TT Kenya 1978` `UCLA South Africa` collections, and `UCLA St. Kitts & Nevis` collections.
+
+The primary publication for these data published is [Turner *et al*. (2018)](https://doi.org/10.1002/ajpa.23459).
+
+This dataset, although much larger in sample size, is also much reduced in terms of measurements used compared to `turner97`. `turner18` includes a subset of five morphometrics collected by measuring tape: 
+```{r turner18-glimpse}
+glimpse(turner18)
+```
+
+#### Highlights
+
+The `vervets::turner18` measurement dataset contains 1271 complete cases, with 553 vervets having at least one missing measurement (not including the human impact variables, which may not be needed for most morphometric analyses of these data):
+```{r turner18-visdat}
+visdat::vis_dat(turner18)
+```
+
+##### Exploring factors
+
+You can count individuals by `sex` for each `taxon`:
+```{r turner18-factors-sex,message=F,warning=F}
+turner18 %>%
+  group_by(taxon,sex) %>%
+  dplyr::summarize(n = n())
+
+ggplot(turner18, aes(x = sex, fill = taxon)) +
+  geom_bar(alpha = 0.8) +
+  scale_fill_manual(values = vervpalette, 
+                    guide = FALSE) +
+  theme_minimal() +
+  facet_wrap(~taxon, ncol = 1) +
+  coord_flip()
+```
+
+Or you can count individuals by both `dental_age` and `sex` for each `taxon`, as Turner *et al*. do in their published data tables:
+```{r turner18-factors-agesex,message=F,warning=F}
+# let's rename our taxa to make visualizations easier:
+turner18$taxon<-fct_recode(turner18$taxon, aethiops = "Chlorocebus aethiops", hilgerti = "Chlorocebus pygerythrus hilgerti", pygerythrus = "Chlorocebus pygerythrus pygerythrus", sabaeus = "Chlorocebus sabaeus")
+
+# let's also subsume dental_age 8 (which is very aged adults with extremely worn teeth) into 7:
+turner18$dental_age<-fct_recode(turner18$dental_age,"7" = "8")
+
+turner18 %>%
+  group_by(taxon,sex,dental_age) %>%
+  dplyr::summarize(n = n())
+
+ggplot(turner18, aes(x = dental_age, fill = sex)) +
+  geom_bar(alpha = 0.8) +
+  scale_fill_manual(values = c("seagreen4","dodgerblue"), 
+                    guide = FALSE) +
+  theme_minimal() +
+  facet_wrap(~taxon, nrow = 4, ncol = 8) +
+  coord_flip()
+```
+
+##### Exploring scatterplots
+
+The `turner18` dataset also has eleven continuous morphometric variables, making several unique scatterplots possible.
+```{r turner18-measuresonly-glimpse}
+turner18 %>%
+  dplyr::select(mass_kg,body_length,upper_arm,lower_arm,upper_leg,lower_leg,foot) %>% 
+  glimpse()
+```
+
+For example, you could compare `mass_kg` to `body_length` in adult males and adult females (in other words, body size dimorphism) across sites:
+```{r turner18-scatter1,warning=F}
+ggplot(data = turner18 %>% 
+              dplyr::filter(dental_age == "7"),
+       aes(x = mass_kg, y = body_length)) +
+  geom_point(aes(color = sex, 
+                 shape = taxon),
+             size = 3,
+             alpha = 0.7)  +
+  scale_shape_manual(values = c(18,16,17,15)) +
+  scale_color_manual(values = c("seagreen4","dodgerblue")) +
+  facet_wrap(~taxon)
+```
+
+Or you could look at `foot` length relative to `body_length` in weanling compared to subadult and adult males comparatively across taxa (although *C. aethiops* is less well-represented beyond body mass and length):
+```{r turner18-scatter2}
+ggplot(data = turner18 %>% 
+              dplyr::filter(dental_age == "2" | 
+                            dental_age == "6" |
+                            dental_age == "7" ) %>%
+              dplyr::filter(sex == "M"),
+       aes(x = foot, y = body_length)) +
+  geom_point(aes(color = dental_age,
+                 shape = taxon),
+             size = 3,
+             alpha = 0.7)  +
+  scale_shape_manual(values = c(18,16,17,15)) +
+  scale_color_manual(values = vervpalette) +
+  facet_wrap(~taxon)
+```
+
+##### Exploring correlations
+
+We can also explore correlations across traits, in this case looking at variation in various body measures across `region` among adult males using a pairwise plot matrix.
+
+```{r turner18-corplots,warning=F,message=F}
+turner18 %>%
+  dplyr::filter(dental_age == "7" & sex == "M") %>%
+  dplyr::select(taxon,mass_kg,body_length,upper_leg,foot) %>% 
+  GGally::ggpairs(aes(color = taxon)) +
+  scale_colour_manual(values = vervpalette) +
+  scale_fill_manual(values = vervpalette)
+```
+
+##### Exploring distributions
+
+You can also explore any number of distributions. Here, we create a jitter/boxplot of `mass_kg` among adults by `sex` and `taxon` to illustrate differences in adult sexual dimorpism among taxa:
+```{r turner18-dist1, warning = F, message = F}
+ggplot(data = turner18 %>% dplyr::filter(dental_age == "7"),
+       aes(x = sex, y = mass_kg)) +
+  geom_boxplot(aes(color = sex,
+                   fill = after_scale(lighten(color, .5))),
+               outlier.color = NA) +
+  geom_jitter(aes(color = sex),
+              width = 0.2, 
+              alpha = 0.7,
+              show.legend = FALSE) +
+  scale_color_manual(values = c("seagreen4","dodgerblue")) +
+  facet_grid(~taxon) +
+  theme(legend.position="none")
+```
+
+And here we have a density plot of `mass_kg` by `region` across taxa among adult males:
+```{r turner18-dist2,message=F,warning=F}
+ggplot(data = turner18 %>% 
+              dplyr::filter(dental_age == "7") %>%
+              dplyr::filter(sex == "M"),
+       aes(x = body_length)) +
+  geom_density(aes(fill = region), alpha = 0.5, adjust = 1.6) +
+  scale_fill_manual(values = topo.colors(15)) +
+  facet_wrap(~taxon)
+```
+
+#### Replication exercises
+
+Now let's try replicating some elements of Turner *et al*. (2018).
+
+The majority of the paper runs rather complicated models to demonstrate the impacts of ecogeographic variables on growth and differing adult morphologies across both `region` and `taxa` that we can get a small hint of in the correlation and distribution graphs in the preceding section.
+
+We'll demonstrate recreating the one of the growth figures using Figure 2, which shows loess curves indicating changes with `dental_age` in `mass_kg` among females (Fig.2a) and males (Fig.2b). The code below can be applied to replicate all such figures for each measurement by simply replacing the `y` value with the appropriate measure:
+```{r turner18-fig2, warning = F, message = F}
+ggplot(data = turner18 %>%
+              dplyr::select(sex,age_chron_est,mass_kg,country) %>%
+              na.omit(),
+       aes(x = as.numeric(as.character(age_chron_est)), y = mass_kg,
+           colour = country, fill = country)) +
+  geom_point(alpha = 0.3) + 
+  geom_smooth(se = TRUE,
+              method = "loess",
+              level = 0.95) +
+  scale_colour_manual(name = "Taxon",
+                      values = vervpalette,
+                      breaks = c("Ethiopia", "Kenya", "South Africa", "St. Kitts & Nevis"),
+                      labels = c("aethiops", "hilgerti", "pygerythrus","sabaeus")) +
+  labs(title="Replication of Turner et al. (2018) Fig.2",
+       x = "Dental Age",
+       y = "Estimated Age (months)") +
+  scale_x_continuous(breaks=c(10,20,30,40,50)) +
+  scale_fill_manual(name = "Taxon",
+                    values = vervpalette,
+                    breaks=c("Ethiopia", "Kenya", "South Africa", "St. Kitts & Nevis"),
+                    labels=c("aethiops", "hilgerti", "pygerythrus","sabaeus")) +
+  theme(legend.position = c(.15,.75),
+        legend.text = element_text(size = 10),
+        legend.background = element_rect(fill="transparent")) +
+  facet_wrap(~sex)
+```
+
+Finally, we can replicate the ANOVAs that are central to Turner *et al*.'s analysis.
+
+Let's demonstrate here by replicating their analysis of Bergmann's Rule, which argues that animals generally become larger (more massive) as you get further from the equator:
+```{r turner18-anova, warning = F, message = F}
+# Here's our reduced dataset for adult males
+
+bergmann.verv.m<-
+  turner18 |>
+  dplyr::select(animal_id,sex,dental_age,taxon,mass_kg,lat,hi_group) |>
+  mutate(lat=abs(lat)) |>
+  filter(dental_age=='7' & sex=='M') |>
+  na.omit()
+
+# Here's our (non-mixed) model, as implemented in Turner et al. 2018
+
+bergmann.verv.m.model<-lm(mass_kg~lat*hi_group,data=bergmann.verv.m)
+summary(bergmann.verv.m.model)
+
+# Here's a visualization of the model estimates, for easier interpretation
+
+modelsummary::modelplot(bergmann.verv.m.model,
+                        coef_omit = 'Interc',
+                        background =  list(
+                        geom_vline(xintercept = 0, color = 'grey'))) +
+  aes(color = ifelse(p.value < 0.05, "Significant", "Not significant")) +
+  scale_color_manual(values = c("grey90", "dodgerblue2")) +
+  labs(x = "Estimates for Body Mass (kg)",
+       y = "Covariates",
+       title = "Linear regression model of\nBody Mass (kg) in Adult Male Vervets") +
+  theme(legend.position="none")
+
+# Here's our reduced dataset for adult females
+
+bergmann.verv.f<-
+  turner18 |>
+  dplyr::select(animal_id,sex,dental_age,taxon,mass_kg,lat,hi_group) %>%
+  mutate(lat=abs(lat)) %>%
+  filter(dental_age=='7' & sex=='F') %>%
+  na.omit()
+
+# Here's our (non-mixed) model, as implemented in Turner et al. 2018
+
+bergmann.verv.f.model<-lm(mass_kg~lat*hi_group,data=bergmann.verv.f)
+summary(bergmann.verv.f.model)
+
+# Here's a visualization of the model estimates, for easier interpretation
+
+modelsummary::modelplot(bergmann.verv.f.model,
+                        coef_omit = 'Interc',
+                        background =  list(
+                        geom_vline(xintercept = 0, color = 'grey'))) +
+  aes(color = ifelse(p.value < 0.05, "Significant", "Not significant")) +
+  scale_color_manual(values = c("grey90", "seagreen4")) +
+  labs(x = "Estimates for Body Mass (kg)",
+       y = "Covariates",
+       title = "Linear regression model of\nBody Mass (kg) in Adult Female Vervets") +
+  theme(legend.position="none")
+
+# And a final (rough) visualization of the models over the data:
+turner18 |>
+dplyr::select(animal_id,sex,dental_age,taxon,mass_kg,lat,hi_group) |>
+mutate(lat=abs(lat)) |>
+filter(dental_age=='7') |>
+ggplot(aes(x = lat, y = mass_kg)) +
+  geom_point(size = 2, 
+             alpha = .3,
+             aes(color = taxon,
+                 shape = sex)) +
+  scale_color_manual(values = vervpalette) +
+  scale_shape_manual(values = c(15,16)) +
+  ggnewscale::new_scale_color() +
+  geom_smooth(aes(group = sex,
+                  color = sex,
+                  fill = sex),
+              se = TRUE,
+              method = "lm",
+              level = 0.95) +
+  scale_fill_manual(values = c("seagreen4","dodgerblue2")) +
+  scale_color_manual(values = c("seagreen4","dodgerblue2")) +
+  labs(title = "Latitudinal variation in body mass among adult vervets",
+       y = "Body Mass (kg)",
+       x = "Latitude (dd)")
+```
+
+So, as in Turner *et al* (2018), we see a small but significant increase in `mass-kg` with `lat` for both adult male and female savanna monkeys, consistent with Bergmann's Rule (but realistically not a huge effect for body mass); there is a much clearer and larger increase in size related to human impacts, with both males and females showing ~0.75 kg increase in body mass for vervets living in areas with high human impacts (among females, there's a similar increase with just moderate human impacts; while males appear to lose a proportionate amount of body mass in areas where human impacts are low).
+
+As with the `turner97` example, you can use `purrr::map` or `lapply` or a `for` loop to conduct all the trait-based ANOVAs quickly and efficiently.
+
+</details> 
+
+<br>
