@@ -265,6 +265,7 @@
 #'    \item{jasinska20_mims_sampleid_penile}{SRA SampleID accession number for associated penile microbiome 16S sequence data, associated with Jasinska et al. (2020).}
 #'    \item{jasinska20_mims_sampleid_rectal}{SRA SampleID accession number for associated rectal microbiome 16S sequence data, associated with Jasinska et al. (2020).}
 #'    \item{jasinska20_sra_bioproject}{SRA BioProject accession number associated with microbiome sequencing data generated for Jasinska et al. (2020).}
+#'    \item{jasinska20_sra_accession}{SRR accession number associated with 16S microbiome sequencing data generated for Jasinska et al. (2020).}
 #'    \item{paxdna}{Indicator of potential availability of sample PAXgene Blood DNA tube for individual savanna monkeys, where \code{0} indicates no availability, and \code{1} indicates at least one \emph{may be} available. Confirmed availability is indicated by the presence of the repository name (i.e., \code{IVRCSA_UCLA} rather than \code{1}).}
 #'    \item{dna_3ug}{Indicator of the availability of extracted high molecular weight DNA above 3 ug for individual savanna monkeys, where \code{0} indicates no availability, and \code{1} indicates that such DNA is available.}
 #'    \item{dna_30ug}{Indicator of the availability of extracted high molecular weight DNA above 30 ug for individual savanna monkeys, where \code{0} indicates no availability, and \code{1} indicates that such DNA is available.}
