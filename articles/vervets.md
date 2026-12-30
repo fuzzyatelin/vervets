@@ -41,8 +41,8 @@ You can learn more about how the data were collected, what was
 collected, and by whom in one of the IVRC’s summary papers by [Jasinska
 *et al.* (2013)](https://doi.org/10.1093/ilar/ilt049), in our book,
 [*Savanna Monkeys*](https://doi.org/10.1017/9781139019941), and the
-associated publication for this package by [Schmitt *et al.*
-(2027)](https://fuzzyatelin.github.io/vervets/articles/).
+associated publication for this package coming soon from Schmitt *et
+al.* in the *American Journal of Biological Anthropology*.
 
 Perhaps more conveniently, we’ve also compiled a comprehensive summary,
 organized by `collection` in our [IVRC Collections and Reference
@@ -575,7 +575,7 @@ citation("vervets")
     #>   Schmitt C, Jasinska A, Mokgokong P, Freimer N, Turner T (2027).
     #>   _vervets: International Vervet Research Consortium Samples and
     #>   Datasets_. R package version 0.0.0.999, commit
-    #>   58fb98765aa884b72a173d7fad25454b1d387e76,
+    #>   47d3a674832310a2fdc5f91cd8c37b468fcebb23,
     #>   <https://github.com/fuzzyatelin/vervets>.
     #> 
     #> A BibTeX entry for LaTeX users is
@@ -584,7 +584,7 @@ citation("vervets")
     #>     title = {vervets: International Vervet Research Consortium Samples and Datasets},
     #>     author = {Christopher A. Schmitt and Anna J. Jasinska and Prudent S. Mokgokong and Nelson B. Freimer and Trudy R. Turner},
     #>     year = {2027},
-    #>     note = {R package version 0.0.0.999, commit 58fb98765aa884b72a173d7fad25454b1d387e76},
+    #>     note = {R package version 0.0.0.999, commit 47d3a674832310a2fdc5f91cd8c37b468fcebb23},
     #>     url = {https://github.com/fuzzyatelin/vervets},
     #>   }
 

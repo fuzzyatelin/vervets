@@ -1,11 +1,12 @@
 # Vervet Morphometrics
 
-[Trudy Turner](https://sites.uwm.edu/trudy/)’s work, which intiated the
-collections included here as part of the International Vervet Research
-Consortium, began in 1973 with a focus on two data types: morphometrics
-and genetics. Our cleaned morphometric dataset, `vervmorph` is perhaps
-our most comprehensive (and the most fun and productive to play with
-without reaching across data types; although that’s also great fun).
+[Trudy R. Turner](https://sites.uwm.edu/trudy/)’s work, which intiated
+the collections included here as part of the International Vervet
+Research Consortium, began in 1973 with a focus on two data types:
+morphometrics and genetics. Our cleaned morphometric dataset,
+`vervmorph` is perhaps our most comprehensive (and the most fun and
+productive to play with without reaching across data types; although
+that’s also great fun).
 
 ![IVRC morphometric measures, from Turner et al.
 (1997)](figs/vervet_measures.png)

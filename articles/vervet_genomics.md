@@ -2,13 +2,13 @@
 
 ![](figs/svardal_genomics.png)
 
-[Trudy Turner](https://sites.uwm.edu/trudy/)’s work, which intiated the
-collections included here as part of the International Vervet Research
-Consortium (IVRC), began in 1973 with a focus on two data types:
-morphometrics and genetics. When Dr. Turner joined forces with [Nelson
-Freimer](https://profiles.ucla.edu/nelson.freimer) on his NIH-funded
-efforts developing savanna monkeys as a biomedical genomics resource,
-the IVRC was officially begun.
+[Trudy R. Turner](https://sites.uwm.edu/trudy/)’s work, which intiated
+the collections included here as part of the International Vervet
+Research Consortium (IVRC), began in 1973 with a focus on two data
+types: morphometrics and genetics. When Dr. Turner joined forces with
+[Nelson B. Freimer](https://profiles.ucla.edu/nelson.freimer) on his
+NIH-funded efforts developing savanna monkeys as a biomedical genomics
+resource, the IVRC was officially begun.
 
 Since the beginning of their collaboration in 2009, we have developed
 genetics/genomics datasets that run the gamut of methods available for
@@ -61,14 +61,16 @@ contained in **`vervets`** v.0.0.0.999 are aligned to *ChlSab1.1*.
 Knowing this is especially important as a new savanna monkey reference
 assembly was recently released (*mChlSab1.0.hap1*;
 [GCA_047676025.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_047676025.1/)),
-sequenced from fibroblasts from monkey Y175
-(`vervsource %>% dplyr::filter(animal_id == 'SKBRF_Y175')`; [BioSample
-ID SAMN43048320](https://www.ncbi.nlm.nih.gov/biosample/SAMN43048320/);
+sequenced from fibroblasts from monkey Y175 (who can be found in
+`vervsource %>% dplyr::filter(animal_id == 'SKBRF_Y175')`; [BioSample ID
+SAMN43048320](https://www.ncbi.nlm.nih.gov/biosample/SAMN43048320/);
 [BioProject
 PRJNA1159882](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1159882/))
-from St. Kitts & Nevis), although sequencing data aligned to this
-assembly has yet to be published. Keep in mind: *genomic data aligned to
-different references may not be validly compared*.
+from St. Kitts & Nevis, although sequencing data aligned to this
+assembly has yet to be published.
+
+Keep in mind: *genomic data aligned to different references may not be
+validly compared*.
 
 We will not download or otherwise work directly with the reference in
 this vignette, but you can explore it easily through [the *Ensembl*
