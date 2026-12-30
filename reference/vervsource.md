@@ -195,6 +195,11 @@ A data frame with 2532 rows and 84 variables:
   SRA BioProject accession number associated with microbiome sequencing
   data generated for Jasinska et al. (2020).
 
+- jasinska20_sra_accession:
+
+  SRR accession number associated with 16S microbiome sequencing data
+  generated for Jasinska et al. (2020).
+
 - paxdna:
 
   Indicator of potential availability of sample PAXgene Blood DNA tube
