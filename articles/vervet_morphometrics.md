@@ -178,14 +178,9 @@ summary(vervmorph$collection)
     #> UCLA St.Kitts & Nevis 2011       UCLA The Gambia 2011 
     #>                        425                        156
 
-Again, *data from different collections may be subject to different
-constraints or methods*, even if collected on the same monkey at the
-same research site.
-
-The distinction between these two identifiers is important given that
-*data from different collections may be subject to different constraints
-or methods*, even if collected on the same monkey at the same research
-site.
+Remember that, *data from different collections may be subject to
+different constraints or methods*, even if collected on the same monkey
+at the same research site.
 
 The different nature of each `collection` can also make quantifying
 complete cases for `vervmorph` a bit tricky, as some collections either
@@ -195,8 +190,7 @@ had not yet or chose not to collect certain variables:
 Given this, your best bet for answering a morphometric question of
 interest is to either come in with an idea of what you’d like to look at
 *a priori* and parse the data from there, or pare down the dataset on
-the fly piecemeal to make sure you’re not dumping a potential data
-point.
+the fly to make sure you’re not dumping a potentially useful data point.
 
 \
 
@@ -397,7 +391,7 @@ vervmorph |>
     #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 A quick ANOVA shows us that the measurements taken by `CAS` are
-significantly longer than those by `TT`. This could be…
+significantly longer than those taken by `TT`. This could be…
 
 - An artifact of how the measurement is collected - how firmly you pull
   apart the arms to measure body breadth might influence the measurement
@@ -406,10 +400,11 @@ significantly longer than those by `TT`. This could be…
   and the collections they’ve worked on (i.e., `CAS` measurements are
   biased towards Soetdoring Nature Reserve and the Gariep Dam area due
   to the BU collections).
-- Bias towards a particular sex (although there isn’t much sexual
-  dimorphism at this age among vervets), but bears consideration.
+- Bias towards a particular sex. Aalthough there isn’t much sexual
+  dimorphism at this age among vervets, it bears consideration.
 - An artifact of sample size - `CAS` measured twice as many individuals
-  in this age class than `TT`, after all…
+  in this age class in South Africa than `TT`, which might also be a
+  factor.
 
 The point of this exercise is to convince you to do your due diligence
 in identifying potential confounding variables before running any
@@ -422,8 +417,10 @@ by `measurer`!
 
 Within `vervmorph` are a number of different variables related to vervet
 morphology, each collected in various ways using various tools. We’ll
-briefly go over some of them here (and make some pretty graphs while
-we’re at it just to demonstrate some of the variation we see in them).
+briefly go over some of them here (and you can check out the
+documentation below from our teaching/replication datasets, `turner97`
+and `turner18`, for illustrations of some of the variation we see in
+them).
 
 For greater detail about these measurements, please consult
 [`?vervmorph`](https://fuzzyatelin.github.io/vervets/reference/vervmorph.md),
@@ -462,7 +459,7 @@ Details
 ![CAS measuring upper_arm using a tape measure an adult male vervet at
 Soetdoring during BU Collection 2016.](figs/schmitt_tape_upperarm.png)
 
-The most basic measurements we take, and which VCR measurers have been
+The most basic measurements we take, and which IVRC measurers have been
 collecting the longest, are taken with a simple tape measure (available
 at most pharmacies or fabric stores in the United States) to the nearest
 half centimeter (cm).
@@ -474,7 +471,7 @@ These include `body_length`, `head_tape`, `tail`, `upper_arm`,
 
 See
 [`?vervmorph`](https://fuzzyatelin.github.io/vervets/reference/vervmorph.md)
-for details on how we collect these measurements in the field.
+for details on how we collect each of these measurements in the field.
 
 \
 
@@ -499,7 +496,7 @@ These include `head_length`, `head_breadth`, `head_height`,
 
 See
 [`?vervmorph`](https://fuzzyatelin.github.io/vervets/reference/vervmorph.md)
-for details on how we collect these measurements in the field.
+for details on how we collect each of these measurements in the field.
 
 \
 
@@ -521,7 +518,7 @@ These include `canine_length`, `secondigit_left`, `fourthdigit_left`,
 
 See
 [`?vervmorph`](https://fuzzyatelin.github.io/vervets/reference/vervmorph.md)
-for details on how we collect these measurements in the field.
+for details on how we collect each of these measurements in the field.
 
 \
 
@@ -545,7 +542,7 @@ thicknesses.
 
 See
 [`?vervmorph`](https://fuzzyatelin.github.io/vervets/reference/vervmorph.md)
-for details on how we collect these measurements in the field.
+for details on how we collect each of these measurements in the field.
 
 \
 
@@ -568,7 +565,7 @@ orchidometer, which are expressed in milliliters (ml).
 
 See
 [`?vervmorph`](https://fuzzyatelin.github.io/vervets/reference/vervmorph.md)
-for details on how we collect these measurements in the field.
+for details on how we collect this measurement in the field.
 
 \
 
@@ -624,16 +621,16 @@ Dam.](figs/multiparous.png)
   melanated markings, lengths, and individual morphologies that enable
   individual identification of reproductive-age females in the field.
 
-When possible the `measurer` will estimate and note parity status for
-all females that do not appear `nulliparous`; in other words. Generally,
-females in `dental_age` 1-3 are assumed `nulliparous` and this is not
-noted explicitly in the `morph_comments`; generally, nulliparity is only
-noted in dental adults where this is relatively unusual.
+When possible, the `measurer` will estimate and note parity status for
+all females that do not appear `nulliparous`. Generally, females in
+`dental_age` 1-3 are assumed `nulliparous` and this is not noted
+explicitly in the `morph_comments`; generally, nulliparity is only noted
+in dental adults where this is relatively unusual.
 
-In cases where a veterinarian is able to assess pregnancy status, or in
-which nipple morphology indicates nursing but may be indistinguishable
-between `primiparous` or `multiparous`, `parity_status` may be noted
-simply as `parous`.
+In cases where a veterinarian is able to assess pregnancy status via
+palpation, or in which nipple morphology indicates nursing but may be
+indistinguishable between `primiparous` or `multiparous`,
+`parity_status` may be noted simply as `parous`.
 
 Male `parity_status` should always be noted as `NA`. Unfortunately, on
 high-volume trapping days nipple morphology may not be noted in all
@@ -715,14 +712,14 @@ IVRC analyses that can be used for teaching and replication:
 
 As a self-contained dataset representing localized population variation
 among 4 populations of a single vervet species in Kenya, `turner97` is a
-wonderful dataset for graphical simulations and data manipulations. With
-geographically disparate populations with localized variation among
-component regional populations, `turner18` is also a wonderful dataset
-for graphical simulations and data manipulations; with a much larger
-sample with fewer measurements on more widely divergent taxa, it may
-serve more as more manageable and illustrative dataset for some
-manipulations than the relatively compact and measurement-rich
-`turner97`.
+wonderful dataset for graphical simulations and data manipulations. The
+much more geographically disparate and diverged savanna monkey taxa in
+`turner18` with localized variation among component regional
+populations, is also a wonderful dataset for graphical simulations and
+data manipulations; with a much larger sample with fewer measurements on
+more widely divergent taxa, it may serve more as more manageable and
+illustrative dataset for some manipulations than the relatively compact
+and measurement-rich `turner97`.
 
 We consider both `turner97` and `turner18` to be potential alternatives
 to commonly used illustrative datasets in ***R***, like [Palmer’s
@@ -996,7 +993,7 @@ ggplot(data = turner97 %>% dplyr::filter(dental_age == "7" & sex == "M"),
 
 ![](vervet_morphometrics_files/figure-html/turner97-dist1-1.png)
 
-And here we have a density plot of `mass_kg` by `region` among adult
+And here we have a density plot of `body_length` by `region` among adult
 females:
 
 ``` r
@@ -1216,8 +1213,10 @@ ggplot(data = anova.adultf,
   scale_color_manual(values = vervpalette, guide = "none") +
   scale_fill_manual(values = vervpalette, guide = "none") +
   scale_y_continuous(breaks=c(12,13,14,15,16,17,18)) +
-  labs(title = "Variation in upper leg length among adult female\nvervets in Kenya",
-       subtitle = "Welch's ANOVA: F(3, 31.7) = 8.37, p < 0.001",
+  labs(title = "Regional and group variation in upper leg length\namong adult female vervets in Kenya",
+       subtitle = "Type II ANOVA:
+       \nGroup: F(19, 56) = 2.58, p = 0.003
+       \nRegion: F(3, 56) = 13.09, p < 0.0001",
        x = NULL, y = "Upper Leg (cm)") +
   theme(axis.text.y = element_text(color = darken(vervpalette, .1, space = "HLS"), size = 12, face = "bold")) +
   coord_flip(xlim = c(1.2, NA), clip = "off") +
@@ -1227,13 +1226,13 @@ ggplot(data = anova.adultf,
 ![](vervet_morphometrics_files/figure-html/turner97-anova-1.png)
 
 So, as in Turner *et al* (1997), we do find significant differences
-between `upper_leg` among `region` for adult female vervets, and this is
-driven by the adult females in Naivasha having significantly longer
-`upper_leg` measures than those in all other sites sampled in Kenya.
-Turner *et al*. attribute the largeness of adult females in Naivasha to
-the greater availability of human foods due to intense cultivation
-relative to the other sites; it is also at the highest elevation and
-wettest among the four sites.
+between `upper_leg` among `region` and `group` within `region` for adult
+female vervets, and this is largely driven by the adult females in
+Naivasha having significantly longer `upper_leg` measures than those in
+all other sites sampled in Kenya. Turner *et al*. attribute the
+largeness of adult females in Naivasha to the greater availability of
+human foods due to intense cultivation relative to the other sites; it
+is also at the highest elevation and wettest among the four sites.
 
 Ultimately, you can use
 [`purrr::map`](https://purrr.tidyverse.org/reference/map.html) or
@@ -1250,22 +1249,20 @@ This dataset represents measurements made during all collections through
 2011, and includes 1824 wild vervets from four taxa: *Chlorocebus
 aethiops* in Ethiopia, *Chlorocebus pygerythrus hilgerti* in Kenya,
 *Chlorocebus pygerythrus pygerythrus* in South Africa, and *Chlorocebus
-sabaeus* in St. Kitts & Nevis.
+sabaeus* in St. Kitts & Nevis, as published in [Turner *et al*.
+(2018)](https://doi.org/10.1002/ajpa.23459).
 
 You can read more about the dataset at
 [`?turner18`](https://fuzzyatelin.github.io/vervets/reference/turner18.md),
-and see all publications associated with these data at the [IVRC
-Collections and Reference
+and see more details about associated collections and all publications
+associated with these data at the [IVRC Collections and Reference
 List](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html)
-under `TT Ethiopia 1973`, `TT Kenya 1978` `UCLA South Africa`
-collections, and `UCLA St. Kitts & Nevis` collections.
-
-The primary publication for these data published is [Turner *et al*.
-(2018)](https://doi.org/10.1002/ajpa.23459).
+under `TT Ethiopia 1973`, `TT Kenya 1978`, the `UCLA South Africa`
+collections, and the `UCLA St. Kitts & Nevis` collections.
 
 This dataset, although much larger in sample size, is also much reduced
 in terms of measurements used compared to `turner97`. `turner18`
-includes a subset of five morphometrics collected by measuring tape:
+includes a subset of six morphometrics collected by measuring tape:
 
 ``` r
 
@@ -1427,7 +1424,7 @@ turner18 %>%
     #> $ foot        <dbl> 13.5, 13.5, 13.0, 12.5, 15.5, NA, 13.5, 15.0, 13.0, NA, 15…
 
 For example, you could compare `mass_kg` to `body_length` in adult males
-and adult females (in other words, body size dimorphism) across sites:
+and adult females (in other words, body size dimorphism) across taxa:
 
 ``` r
 
@@ -1447,7 +1444,7 @@ ggplot(data = turner18 %>%
 
 Or you could look at `foot` length relative to `body_length` in weanling
 compared to subadult and adult males comparatively across taxa (although
-*C. aethiops* is less well-represented beyond body mass and length):
+*C. aethiops* is less well-represented for limb measurements):
 
 ``` r
 

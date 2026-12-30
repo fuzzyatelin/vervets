@@ -244,13 +244,9 @@ monkeys are associated with them, here:</p>
 <span><span class="co">#&gt;                         40                        297 </span></span>
 <span><span class="co">#&gt; UCLA St.Kitts &amp; Nevis 2011       UCLA The Gambia 2011 </span></span>
 <span><span class="co">#&gt;                        425                        156</span></span></code></pre>
-<p>Again, <em>data from different collections may be subject to
+<p>Remember that, <em>data from different collections may be subject to
 different constraints or methods</em>, even if collected on the same
 monkey at the same research site.</p>
-<p>The distinction between these two identifiers is important given that
-<em>data from different collections may be subject to different
-constraints or methods</em>, even if collected on the same monkey at the
-same research site.</p>
 <p>The different nature of each <code>collection</code> can also make
 quantifying complete cases for <code>vervmorph</code> a bit tricky, as
 some collections either had not yet or chose not to collect certain
@@ -259,7 +255,7 @@ variables:
 <p>Given this, your best bet for answering a morphometric question of
 interest is to either come in with an idea of what you’d like to look at
 <em>a priori</em> and parse the data from there, or pare down the
-dataset on the fly piecemeal to make sure you’re not dumping a potential
+dataset on the fly to make sure you’re not dumping a potentially useful
 data point.</p>
 </details><p><br></p>
 <p>Aside from these indexing columns, there are a few other key
@@ -442,8 +438,8 @@ However…</p>
 <span><span class="co">#&gt; ---</span></span>
 <span><span class="co">#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span></code></pre>
 <p>A quick ANOVA shows us that the measurements taken by
-<code>CAS</code> are significantly longer than those by <code>TT</code>.
-This could be…</p>
+<code>CAS</code> are significantly longer than those taken by
+<code>TT</code>. This could be…</p>
 <ul>
 <li>An artifact of how the measurement is collected - how firmly you
 pull apart the arms to measure body breadth might influence the
@@ -453,10 +449,11 @@ difference).</li>
 measurers and the collections they’ve worked on (i.e., <code>CAS</code>
 measurements are biased towards Soetdoring Nature Reserve and the Gariep
 Dam area due to the BU collections).</li>
-<li>Bias towards a particular sex (although there isn’t much sexual
-dimorphism at this age among vervets), but bears consideration.</li>
+<li>Bias towards a particular sex. Aalthough there isn’t much sexual
+dimorphism at this age among vervets, it bears consideration.</li>
 <li>An artifact of sample size - <code>CAS</code> measured twice as many
-individuals in this age class than <code>TT</code>, after all…</li>
+individuals in this age class in South Africa than <code>TT</code>,
+which might also be a factor.</li>
 </ul>
 <p>The point of this exercise is to convince you to do your due
 diligence in identifying potential confounding variables before running
@@ -469,9 +466,10 @@ bias by <code>measurer</code>!</p>
 </h3>
 <p>Within <code>vervmorph</code> are a number of different variables
 related to vervet morphology, each collected in various ways using
-various tools. We’ll briefly go over some of them here (and make some
-pretty graphs while we’re at it just to demonstrate some of the
-variation we see in them).</p>
+various tools. We’ll briefly go over some of them here (and you can
+check out the documentation below from our teaching/replication
+datasets, <code>turner97</code> and <code>turner18</code>, for
+illustrations of some of the variation we see in them).</p>
 <p>For greater detail about these measurements, please consult
 <code><a href="../reference/vervmorph.html">?vervmorph</a></code>, the <a href="https://bpb-us-e1.wpmucdn.com/wp.nyu.edu/dist/b/2067/files/2023/12/protocolJune2009.pdf" class="external-link">Bones
 &amp; Behavior Working Group protocol</a>, and see <a href="https://doi.org/10.1002/(SICI)1096-8644(199705)103:1%3C19::AID-AJPA3%3E3.0.CO;2-8" class="external-link">Turner
@@ -506,7 +504,7 @@ moments, which we have intentionally excluded from the
 <details><summary>
 Details
 </summary><p><img src="figs/schmitt_tape_upperarm.png" alt="CAS measuring upper_arm using a tape measure an adult male vervet at Soetdoring during BU Collection 2016." align="left" style="margin-right: 15px; margin-top: 10px; margin-bottom: 15px; width: 200px;"></p>
-<p>The most basic measurements we take, and which VCR measurers have
+<p>The most basic measurements we take, and which IVRC measurers have
 been collecting the longest, are taken with a simple tape measure
 (available at most pharmacies or fabric stores in the United States) to
 the nearest half centimeter (cm).</p>
@@ -517,8 +515,8 @@ the nearest half centimeter (cm).</p>
 <code>waist_circumference</code>, <code>upper_arm_circumference</code>,
 <code>thigh_circumference</code>, and
 <code>sternal_notch_to_pubic_symphysis</code>.</p>
-<p>See <code><a href="../reference/vervmorph.html">?vervmorph</a></code> for details on how we collect these
-measurements in the field.</p>
+<p>See <code><a href="../reference/vervmorph.html">?vervmorph</a></code> for details on how we collect each of
+these measurements in the field.</p>
 <div style="clear: both;">
 
 </div>
@@ -540,8 +538,8 @@ centimeter (cm).</p>
 <code>head_height</code>, <code>shoulder_breadth</code>,
 <code>biiliac_breadth</code>, <code>knee_breadth</code>, and
 <code>elbow_breadth.</code></p>
-<p>See <code><a href="../reference/vervmorph.html">?vervmorph</a></code> for details on how we collect these
-measurements in the field.</p>
+<p>See <code><a href="../reference/vervmorph.html">?vervmorph</a></code> for details on how we collect each of
+these measurements in the field.</p>
 <div style="clear: both;">
 
 </div>
@@ -561,8 +559,8 @@ hundredth of a millimeter (mm).</p>
 <code>secondigit_left</code>, <code>fourthdigit_left</code>,
 <code>secondigit_right</code>, <code>fourthdigit_right</code>, and
 <code>penis_length</code>.</p>
-<p>See <code><a href="../reference/vervmorph.html">?vervmorph</a></code> for details on how we collect these
-measurements in the field.</p>
+<p>See <code><a href="../reference/vervmorph.html">?vervmorph</a></code> for details on how we collect each of
+these measurements in the field.</p>
 <div style="clear: both;">
 
 </div>
@@ -581,8 +579,8 @@ are measured to the nearest half millimeter (mm).</p>
 umbilicus (<code>sf_aboveumbil</code>), below umbilicus
 (<code>sf_belowumbil</code>), mid-biceps (<code>sf_midbiceps</code>),
 and suprailiac (<code>sf_suprailiac</code>) skin fold thicknesses.</p>
-<p>See <code><a href="../reference/vervmorph.html">?vervmorph</a></code> for details on how we collect these
-measurements in the field.</p>
+<p>See <code><a href="../reference/vervmorph.html">?vervmorph</a></code> for details on how we collect each of
+these measurements in the field.</p>
 <div style="clear: both;">
 
 </div>
@@ -601,8 +599,8 @@ which is a standard and widely available human biomedical tool used for
 the same purpose.</p>
 <p>Measurements are constrained by the volumes available on the
 orchidometer, which are expressed in milliliters (ml).</p>
-<p>See <code><a href="../reference/vervmorph.html">?vervmorph</a></code> for details on how we collect these
-measurements in the field.</p>
+<p>See <code><a href="../reference/vervmorph.html">?vervmorph</a></code> for details on how we collect this
+measurement in the field.</p>
 <div style="clear: both;">
 
 </div>
@@ -676,14 +674,14 @@ females in the field.
 </div>
 </li>
 </ul>
-<p>When possible the <code>measurer</code> will estimate and note parity
-status for all females that do not appear <code>nulliparous</code>; in
-other words. Generally, females in <code>dental_age</code> 1-3 are
-assumed <code>nulliparous</code> and this is not noted explicitly in the
-<code>morph_comments</code>; generally, nulliparity is only noted in
-dental adults where this is relatively unusual.</p>
-<p>In cases where a veterinarian is able to assess pregnancy status, or
-in which nipple morphology indicates nursing but may be
+<p>When possible, the <code>measurer</code> will estimate and note
+parity status for all females that do not appear
+<code>nulliparous</code>. Generally, females in <code>dental_age</code>
+1-3 are assumed <code>nulliparous</code> and this is not noted
+explicitly in the <code>morph_comments</code>; generally, nulliparity is
+only noted in dental adults where this is relatively unusual.</p>
+<p>In cases where a veterinarian is able to assess pregnancy status via
+palpation, or in which nipple morphology indicates nursing but may be
 indistinguishable between <code>primiparous</code> or
 <code>multiparous</code>, <code>parity_status</code> may be noted simply
 as <code>parous</code>.</p>
@@ -775,13 +773,14 @@ growth.</p></li>
 <p>As a self-contained dataset representing localized population
 variation among 4 populations of a single vervet species in Kenya,
 <code>turner97</code> is a wonderful dataset for graphical simulations
-and data manipulations. With geographically disparate populations with
-localized variation among component regional populations,
-<code>turner18</code> is also a wonderful dataset for graphical
-simulations and data manipulations; with a much larger sample with fewer
-measurements on more widely divergent taxa, it may serve more as more
-manageable and illustrative dataset for some manipulations than the
-relatively compact and measurement-rich <code>turner97</code>.</p>
+and data manipulations. The much more geographically disparate and
+diverged savanna monkey taxa in <code>turner18</code> with localized
+variation among component regional populations, is also a wonderful
+dataset for graphical simulations and data manipulations; with a much
+larger sample with fewer measurements on more widely divergent taxa, it
+may serve more as more manageable and illustrative dataset for some
+manipulations than the relatively compact and measurement-rich
+<code>turner97</code>.</p>
 <p>We consider both <code>turner97</code> and <code>turner18</code> to
 be potential alternatives to commonly used illustrative datasets in
 <strong><em>R</em></strong>, like <a href="https://allisonhorst.github.io/palmerpenguins/articles/intro.html" class="external-link">Palmer’s
@@ -1011,7 +1010,7 @@ by<code>region</code>:</p>
 <span>  <span class="fu">scale_color_manual</span><span class="op">(</span>values <span class="op">=</span> <span class="va">vervpalette</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">theme</span><span class="op">(</span>legend.position<span class="op">=</span><span class="st">"none"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="vervet_morphometrics_files/figure-html/turner97-dist1-1.png" class="r-plt" alt="" width="100%"></p>
-<p>And here we have a density plot of <code>mass_kg</code> by
+<p>And here we have a density plot of <code>body_length</code> by
 <code>region</code> among adult females:</p>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span>data <span class="op">=</span> <span class="va">turner97</span> <span class="op">%&gt;%</span> </span>
@@ -1201,22 +1200,24 @@ length:</p>
 <span>  <span class="fu">scale_color_manual</span><span class="op">(</span>values <span class="op">=</span> <span class="va">vervpalette</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">scale_fill_manual</span><span class="op">(</span>values <span class="op">=</span> <span class="va">vervpalette</span>, guide <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">scale_y_continuous</span><span class="op">(</span>breaks<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>,<span class="fl">13</span>,<span class="fl">14</span>,<span class="fl">15</span>,<span class="fl">16</span>,<span class="fl">17</span>,<span class="fl">18</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">labs</span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Variation in upper leg length among adult female\nvervets in Kenya"</span>,</span>
-<span>       subtitle <span class="op">=</span> <span class="st">"Welch's ANOVA: F(3, 31.7) = 8.37, p &lt; 0.001"</span>,</span>
+<span>  <span class="fu">labs</span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Regional and group variation in upper leg length\namong adult female vervets in Kenya"</span>,</span>
+<span>       subtitle <span class="op">=</span> <span class="st">"Type II ANOVA:</span></span>
+<span><span class="st">       \nGroup: F(19, 56) = 2.58, p = 0.003</span></span>
+<span><span class="st">       \nRegion: F(3, 56) = 13.09, p &lt; 0.0001"</span>,</span>
 <span>       x <span class="op">=</span> <span class="cn">NULL</span>, y <span class="op">=</span> <span class="st">"Upper Leg (cm)"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">theme</span><span class="op">(</span>axis.text.y <span class="op">=</span> <span class="fu">element_text</span><span class="op">(</span>color <span class="op">=</span> <span class="fu">darken</span><span class="op">(</span><span class="va">vervpalette</span>, <span class="fl">.1</span>, space <span class="op">=</span> <span class="st">"HLS"</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">12</span>, face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">coord_flip</span><span class="op">(</span>xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.2</span>, <span class="cn">NA</span><span class="op">)</span>, clip <span class="op">=</span> <span class="st">"off"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">theme</span><span class="op">(</span>plot.margin <span class="op">=</span> <span class="fu">margin</span><span class="op">(</span><span class="fl">15</span>, <span class="fl">20</span>, <span class="fl">10</span>, <span class="fl">15</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <p><img src="vervet_morphometrics_files/figure-html/turner97-anova-1.png" class="r-plt" alt="" width="100%"></p>
 <p>So, as in Turner <em>et al</em> (1997), we do find significant
-differences between <code>upper_leg</code> among <code>region</code> for
-adult female vervets, and this is driven by the adult females in
-Naivasha having significantly longer <code>upper_leg</code> measures
-than those in all other sites sampled in Kenya. Turner <em>et al</em>.
-attribute the largeness of adult females in Naivasha to the greater
-availability of human foods due to intense cultivation relative to the
-other sites; it is also at the highest elevation and wettest among the
-four sites.</p>
+differences between <code>upper_leg</code> among <code>region</code> and
+<code>group</code> within <code>region</code> for adult female vervets,
+and this is largely driven by the adult females in Naivasha having
+significantly longer <code>upper_leg</code> measures than those in all
+other sites sampled in Kenya. Turner <em>et al</em>. attribute the
+largeness of adult females in Naivasha to the greater availability of
+human foods due to intense cultivation relative to the other sites; it
+is also at the highest elevation and wettest among the four sites.</p>
 <p>Ultimately, you can use <code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::map</a></code> or
 <code>lapply</code> or a <code>for</code> loop to conduct all the ANOVAs
 across age/sex class quickly and efficiently.</p>
@@ -1235,18 +1236,19 @@ Details
 through 2011, and includes 1824 wild vervets from four taxa:
 <em>Chlorocebus aethiops</em> in Ethiopia, <em>Chlorocebus pygerythrus
 hilgerti</em> in Kenya, <em>Chlorocebus pygerythrus pygerythrus</em> in
-South Africa, and <em>Chlorocebus sabaeus</em> in St. Kitts &amp;
-Nevis.</p>
+South Africa, and <em>Chlorocebus sabaeus</em> in St. Kitts &amp; Nevis,
+as published in <a href="https://doi.org/10.1002/ajpa.23459" class="external-link">Turner
+<em>et al</em>. (2018)</a>.</p>
 <p>You can read more about the dataset at <code><a href="../reference/turner18.html">?turner18</a></code>, and
-see all publications associated with these data at the <a href="https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html">IVRC
+see more details about associated collections and all publications
+associated with these data at the <a href="https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html">IVRC
 Collections and Reference List</a> under <code>TT Ethiopia 1973</code>,
-<code>TT Kenya 1978</code> <code>UCLA South Africa</code> collections,
-and <code>UCLA St. Kitts &amp; Nevis</code> collections.</p>
-<p>The primary publication for these data published is <a href="https://doi.org/10.1002/ajpa.23459" class="external-link">Turner <em>et al</em>.
-(2018)</a>.</p>
+<code>TT Kenya 1978</code>, the <code>UCLA South Africa</code>
+collections, and the <code>UCLA St. Kitts &amp; Nevis</code>
+collections.</p>
 <p>This dataset, although much larger in sample size, is also much
 reduced in terms of measurements used compared to <code>turner97</code>.
-<code>turner18</code> includes a subset of five morphometrics collected
+<code>turner18</code> includes a subset of six morphometrics collected
 by measuring tape:</p>
 <div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">glimpse</span><span class="op">(</span><span class="va">turner18</span><span class="op">)</span></span></code></pre></div>
@@ -1381,7 +1383,7 @@ morphometric variables, making several unique scatterplots possible.</p>
 <span><span class="co">#&gt; $ foot        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> 13.5<span style="color: #949494;">, </span>13.5<span style="color: #949494;">, </span>13.0<span style="color: #949494;">, </span>12.5<span style="color: #949494;">, </span>15.5<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>13.5<span style="color: #949494;">, </span>15.0<span style="color: #949494;">, </span>13.0<span style="color: #949494;">, </span><span style="color: #BB0000;">NA</span><span style="color: #949494;">, </span>15…</span></span></code></pre>
 <p>For example, you could compare <code>mass_kg</code> to
 <code>body_length</code> in adult males and adult females (in other
-words, body size dimorphism) across sites:</p>
+words, body size dimorphism) across taxa:</p>
 <div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span>data <span class="op">=</span> <span class="va">turner18</span> <span class="op">%&gt;%</span> </span>
 <span>              <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">dental_age</span> <span class="op">==</span> <span class="st">"7"</span><span class="op">)</span>,</span>
@@ -1397,7 +1399,7 @@ words, body size dimorphism) across sites:</p>
 <p>Or you could look at <code>foot</code> length relative to
 <code>body_length</code> in weanling compared to subadult and adult
 males comparatively across taxa (although <em>C. aethiops</em> is less
-well-represented beyond body mass and length):</p>
+well-represented for limb measurements):</p>
 <div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">ggplot</span><span class="op">(</span>data <span class="op">=</span> <span class="va">turner18</span> <span class="op">%&gt;%</span> </span>
 <span>              <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">dental_age</span> <span class="op">==</span> <span class="st">"2"</span> <span class="op">|</span> </span>
