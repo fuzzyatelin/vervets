@@ -102,7 +102,7 @@ A data frame with 2532 rows and 84 variables:
 }
 }
 \source{
-See \url{https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html} for a history of these collections and associated references, and \url{https://fuzzyatelin.github.io/vervets/articles/vervets.html} for details on how to use this dataset to ascertain sample availability for experimental design.
+See \url{https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html} for a history of these collections and associated references, and \url{https://fuzzyatelin.github.io/vervets/articles/vervets.html} for details on how to use this dataset to ascertain sample availability for experimental design.
 }
 \usage{
 vervsource
@@ -111,10 +111,10 @@ vervsource
 The complete IVRC sample and data availability for over 2,500 wild and captive vervet monkeys.
 }
 \details{
-Access to desired physical samples should be discussed/requested with recommended contacts in the IVRC Collections and Reference List (\url{https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html}). Keep in mind that sample requests generally require Memoranda of Understanding (MOU) and Material Transfer Agreement (MTA) preparation with repository institutions, and that those making the request will be responsible for the costs associated with sample preparation and shipping.
+Access to desired physical samples should be discussed/requested with recommended contacts in the IVRC Collections and Reference List (\url{https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html}). Keep in mind that sample requests generally require Memoranda of Understanding (MOU) and Material Transfer Agreement (MTA) preparation with repository institutions, and that those making the request will be responsible for the costs associated with sample preparation and shipping.
 }
 \references{
-See \url{https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html} for a comprehensive list of source references.
+See \url{https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html} for a comprehensive list of source references.
 
 Key references about sample collection, storage, and use overall, include:
 
