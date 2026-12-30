@@ -287,7 +287,7 @@ Turner *et al*. (2016) additionally acknowledge with gratitude the help of and d
 
 **Funding Details** NIH R01 RR016300/OD010980 (PI Freimer).
 
-**Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
+**Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples. [Dr. Kerry M. Dore](https://openalex.org/authors/A5052907004) continues to conduct fieldwork with wild African green monkeys on St. Kitts & Nevis, and has consulted with the St. Kitts Ministry of Environment and United Nations Environment Programme regarding green monkey management practices.
 
 **References**
 
@@ -323,7 +323,7 @@ Field assistants included: Jennifer Danzy Cramer, Stephanie Groman, Oliver "Pess
 
 **Funding Details** NIH R01 RR016300 (PI Freimer).
 
-**Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
+**Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples. [Dr. Kerry M. Dore](https://openalex.org/authors/A5052907004) continues to conduct fieldwork with African green monkeys on St. Kitts & Nevis, and has consulted with the St. Kitts Ministry of Environment and United Nations Environment Programme regarding green monkey management practices.
 
 **References**
 
@@ -349,7 +349,7 @@ Field assistants included: Willem G. Coetzer, Jennifer Danzy Cramer.
 
 **Other Details** This collection occurred, in part, to replace Eastern Cape samples lost from the `UCLA South Africa 2010` collection due to a shipping/cold chain error. 
 
-**Acknowledgements**
+**Acknowledgements** See acknowledgements for `UCLA South Africa 2010`.
 
 **Funding Details** NIH R01 RR016300 (PI Freimer).
 
@@ -365,21 +365,28 @@ See publications list for `UCLA South Africa 2010`.
 
 **Associated Datasets in `vervets`**: `vervsource`, `vervmorph`, `turner18`, `gagnon22vcf`/`gagnon22pop`, `svardal17pop`
 
-**Summary** 
+**Summary** This collection sampled 156 wild African green monkeys (*Chlorocebus sabaeus*) living in multiple sites across The Gambia - the majority from hotels and parks near the capital of Banjul - and ranged from April 2011 through June 2011. Fieldwork in The Gambia was divided among two separate teams - the first took place in Banjul and its immediate surroundings and was led by Trudy R. Turner, Christopher A. Schmitt, and Anna J. Jasinska. The second went further inland up the Gambia River and was led by Nelson B. Freimer and Trudy R. Turner; Yoon Jung coordinated the collection at UCLA, with Anna J. Jasinska and Nelson B. Freimer supervising. All collections were coordinated with local collaborator Martin Antonio of the Medican Research Council in Fajara, The Gambia, with assistance from Michel Dione and on site coordination from Sanneh Mamkumba.
 
-Field assistants included:
+This also represents a primary collection associated with the NIH funding (*Integrated Genetic and Genomic Resources for a Model System*: NIH R01 RR016300, 2009-2011) that formally connected Nelson Freimer's work with Anna J. Jasinska (among many others) building *Chlorocebus sabaeus* as a model genetic system at the Vervet Research Colony and on St. Kitt's & Nevis (this was the goal of the first ~10 years of the grant NIH R01 R016300 to Freimer, initially called *A Vervet Monkey (*Cercopithecus aethiops*) Genetic Map*, first awarded in 2001) with Trudy R. Turner's collections to create the International Vervet Research Consortium.
+
+Field assistants included: Ousman Bah, Katherine Camfield, Jennifer Danzy Cramer, Jake Freimer, Lamin Gibba, Ebou Jarjou, Oliver "Pess" Morton.
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VGA....`**.
 
 **Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, orchidometer), whole blood (collected in PAXgene DNA, PAXgene RNA tubes, red-top serum tubes, purple-top EDTA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), serum and plasma aliquots with associated remaining blood clots, tissue (ear punch and ear notches) and derived fibroblast cell lines, microbiome swabs (rectal, vaginal, penile, and sterile feces extracted from rectum), hair (stored in foil for hormones, and paper envelopes), digital videos of in-trap behavior, and digital photographs of the body.
 
-**Other Details**
+**Other Details** 
 
-**Acknowledgements**
+**Acknowledgements** Acknowledgements are made to the
+Department of Parks & Wildlife Management, Ministry of Forestry & the
+Environment, and Medical Research Council (MRC) The Gambia Unit
+for enabling our sample collection. MRC The Gambia Unit for making laboratory, equipment, and cold-storage space available, and all the staff of the MRC that helped with organizing field sample collection and providing administrative support and transportation, in particular, Sanneh Mamkumba for
+administrative help, Ousman Secka for help with supplies and sample
+storage and shipment, and drivers Ousman Bah and Lamin Gibba. Oliver (Pess) Morton, Ebou Jarjou, and Katherine Camfield for their expertise and assistance during the field work, as well as Ben Kigbu and Toye Adegboye for veterinary care.
 
-**Funding Details** NIH R01 RR016300 (PI Freimer).
+**Funding Details** NIH R01 RR016300 (PI Freimer), NIH R01 OD010980 (PI Freimer).
 
-**Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples.
+**Current Best Contact** For details about this collection, contact [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd); for access to samples associated with this collection, contact [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net) for dried blood spots and hair, and [Dr. Anna J. Jasinksa](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) for all other samples. [Dr. Jennifer Danzy Cramer](https://scholar.google.com/citations?user=tVubZd4AAAAJ&hl=en) continues to conduct research with African green monkeys in The Gambia (and West Africa more broadly) and should be contacted regarding more recent potential trapping efforts.
 
 **References**
 
@@ -411,7 +418,7 @@ Field assistants included: Jonathan Bethard, Jimmy Erkens, Morgan Farrar, Christ
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in this collection include: **`VSAA....`** (Soetdoring Nature Reserve, Free State), **`VSAB....`** (Southford Stud, Gariep Dam, Free State), **`VSAC....`** (Sandveld Nature Reserve, Free State).
 
-**Samples** 
+**Samples** Morphometrics (measuring tape, sliding calipers, digital calipers, lange calipers, orchidometer), whole blood (collected in PAXgene DNA, PAXgene RNA tubes, red-top serum tubes, purple-top EDTA tubes, and dried blood spots preserved on Whatman 903 Proteinsaver cards), serum and plasma aliquots with associated remaining blood clots, tissue (ear punch), microbiome swabs (rectal, vaginal, buccal, tongue, and sterile feces extracted from rectum), hair (stored in foil for hormones, and paper envelopes), radiographs, and digital photographs of the body.
 
 **Other Details** These collections occurred during the most severe drought recorded in South Africa's history, which peaked in 2017 (although it was most severe in Western Cape, the Free State was also affected). Collections in Sandveld were halted indefinitely after 2016 due to an ongoing *Brucellosis* outbreak among ungulates, and in Soetdoring after 2018 due to the closing of the Nature Reserve to the public until early 2026.
 

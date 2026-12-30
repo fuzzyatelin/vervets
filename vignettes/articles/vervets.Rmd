@@ -60,7 +60,7 @@ In this package, you'll find datasets for both teaching and exploration, as well
 
 The IVRC data represent body measurements, photographs, and several comprehensive sets of biological samples and their derived data (i.e., genome sequence data, gene expression data, microbiome data, hormone data, and more) from over 2,500 wild and captive savanna monkeys (*Chlorocebus* spp.) representing numerous taxa across Africa and the Caribbean (see inset map), collected by numerous associated research groups over the course of decades of research. These data have been compiled and made available for use within this package by IVRC member [Dr. Christopher A. Schmitt](https://www.evopropinquitous.net), in association with [Dr. Anna J. Jasinska](https://people.dom.pitt.edu/people/anna-joanna-jasinska-phd) and founder [Dr. Trudy Turner](https://sites.uwm.edu/trudy/).
 
-You can learn more about how the data were collected, what was collected, and by whom in one of the IVRC's summary papers by [Jasinska *et al.* (2013)](https://doi.org/10.1093/ilar/ilt049), in our book, [*Savanna Monkeys*](https://doi.org/10.1017/9781139019941), and the associated publication for this package by [Schmitt *et al.* (2027)]().
+You can learn more about how the data were collected, what was collected, and by whom in one of the IVRC's summary papers by [Jasinska *et al.* (2013)](https://doi.org/10.1093/ilar/ilt049), in our book, [*Savanna Monkeys*](https://doi.org/10.1017/9781139019941), and the associated publication for this package coming soon from Schmitt *et al.* in the *American Journal of Biological Anthropology*.
 
 <div style="clear: both;"></div>
 

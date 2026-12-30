@@ -70,7 +70,7 @@ theme_set(theme_minimal())
 
 ![](figs/svardal_genomics.png)
 
-[Trudy Turner](https://sites.uwm.edu/trudy/)'s work, which intiated the collections included here as part of the International Vervet Research Consortium (IVRC), began in 1973 with a focus on two data types: morphometrics and genetics. When Dr. Turner joined forces with [Nelson Freimer](https://profiles.ucla.edu/nelson.freimer) on his NIH-funded efforts developing savanna monkeys as a biomedical genomics resource, the IVRC was officially begun.
+[Trudy R. Turner](https://sites.uwm.edu/trudy/)'s work, which intiated the collections included here as part of the International Vervet Research Consortium (IVRC), began in 1973 with a focus on two data types: morphometrics and genetics. When Dr. Turner joined forces with [Nelson B. Freimer](https://profiles.ucla.edu/nelson.freimer) on his NIH-funded efforts developing savanna monkeys as a biomedical genomics resource, the IVRC was officially begun.
 
 Since the beginning of their collaboration in 2009, we have developed genetics/genomics datasets that run the gamut of methods available for assessing genetic variation - various amplicons, mitogenomic data, microsatellites, microbiome data, and whole genome data in various formats.
 
@@ -87,7 +87,9 @@ One of the major goals of the IVRC has been to develop savanna monkeys as a stro
 
 One of the first steps of developing savanna monkeys as a genomic resource was our publication of the first savanna monkey reference genome assembly, [*Chl.Sab1.1*](https://mart.ensembl.org/Chlorocebus_sabaeus/Info/Index) ([GCF_000409795.2](https://ncbi.nlm.nih.gov/datasets/genome/GCF_000409795.2/)), which was sequenced at the Washington University Genome Sequencing Center from a captive green monkey (1994021; [BioSample ID SAMN01760484](https://www.ncbi.nlm.nih.gov/biosample/SAMN01760484/); [BioProject PRJNA168621](https://www.ncbi.nlm.nih.gov/bioproject/168621)) in the VRC, and published by [Warren et al. (2015)](https://doi.org/10.1101/gr.192922.115).
 
-All of the genomic and transcriptomic data referenced, linked to, and contained in **`vervets`** v.`r packageVersion("vervets")` are aligned to *ChlSab1.1*. Knowing this is especially important as a new savanna monkey reference assembly was recently released (*mChlSab1.0.hap1*; [GCA_047676025.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_047676025.1/)), sequenced from fibroblasts from monkey Y175 (`vervsource %>% dplyr::filter(animal_id == 'SKBRF_Y175')`; [BioSample ID SAMN43048320](https://www.ncbi.nlm.nih.gov/biosample/SAMN43048320/); [BioProject PRJNA1159882](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1159882/)) from St. Kitts & Nevis), although sequencing data aligned to this assembly has yet to be published. Keep in mind: *genomic data aligned to different references may not be validly compared*.
+All of the genomic and transcriptomic data referenced, linked to, and contained in **`vervets`** v.`r packageVersion("vervets")` are aligned to *ChlSab1.1*. Knowing this is especially important as a new savanna monkey reference assembly was recently released (*mChlSab1.0.hap1*; [GCA_047676025.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_047676025.1/)), sequenced from fibroblasts from monkey Y175 (who can be found in `vervsource %>% dplyr::filter(animal_id == 'SKBRF_Y175')`; [BioSample ID SAMN43048320](https://www.ncbi.nlm.nih.gov/biosample/SAMN43048320/); [BioProject PRJNA1159882](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1159882/)) from St. Kitts & Nevis, although sequencing data aligned to this assembly has yet to be published.
+
+Keep in mind: *genomic data aligned to different references may not be validly compared*.
 
 We will not download or otherwise work directly with the reference in this vignette, but you can explore it easily through [the *Ensembl* interface for *ChlSab1.1*](https://mart.ensembl.org/Chlorocebus_sabaeus/Info/Index).
 
