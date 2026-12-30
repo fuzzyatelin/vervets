@@ -401,7 +401,7 @@ users to links to:
 Please do not ask the package maintainers regarding when those data will
 be added; package updates and
 [News](https://github.com/fuzzyatelin/vervets/blob/master/NEWS.md) will
-make it clear when they have become available!
+make it clear when they have become available.
 
 ## License
 
@@ -425,7 +425,7 @@ citation("vervets")
 #>   Schmitt C, Jasinska A, Mokgokong P, Freimer N, Turner T (2027).
 #>   _vervets: International Vervet Research Consortium Samples and
 #>   Datasets_. R package version 0.0.0.999, commit
-#>   58fb98765aa884b72a173d7fad25454b1d387e76,
+#>   47d3a674832310a2fdc5f91cd8c37b468fcebb23,
 #>   <https://github.com/fuzzyatelin/vervets>.
 #> 
 #> A BibTeX entry for LaTeX users is
@@ -434,7 +434,7 @@ citation("vervets")
 #>     title = {vervets: International Vervet Research Consortium Samples and Datasets},
 #>     author = {Christopher A. Schmitt and Anna J. Jasinska and Prudent S. Mokgokong and Nelson B. Freimer and Trudy R. Turner},
 #>     year = {2027},
-#>     note = {R package version 0.0.0.999, commit 58fb98765aa884b72a173d7fad25454b1d387e76},
+#>     note = {R package version 0.0.0.999, commit 47d3a674832310a2fdc5f91cd8c37b468fcebb23},
 #>     url = {https://github.com/fuzzyatelin/vervets},
 #>   }
 ```

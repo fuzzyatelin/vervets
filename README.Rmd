@@ -167,7 +167,7 @@ Coming additions for future builds of this package may include or direct users t
 * Vaginal microbiome data
 * Novel morphometric data from wild South African vervets
 
-Please do not ask the package maintainers regarding when those data will be added; package updates and [News](https://github.com/fuzzyatelin/vervets/blob/master/NEWS.md) will make it clear when they have become available! 
+Please do not ask the package maintainers regarding when those data will be added; package updates and [News](https://github.com/fuzzyatelin/vervets/blob/master/NEWS.md) will make it clear when they have become available.
 
 ## License
 
