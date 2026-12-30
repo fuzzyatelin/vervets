@@ -568,7 +568,8 @@ A data frame with 2532 rows and 84 variables:
 
 ## Source
 
-See <https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html>
+See
+<https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html>
 for a history of these collections and associated references, and
 <https://fuzzyatelin.github.io/vervets/articles/vervets.html> for
 details on how to use this dataset to ascertain sample availability for
@@ -578,7 +579,7 @@ experimental design.
 
 Access to desired physical samples should be discussed/requested with
 recommended contacts in the IVRC Collections and Reference List
-(<https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html>).
+(<https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html>).
 Keep in mind that sample requests generally require Memoranda of
 Understanding (MOU) and Material Transfer Agreement (MTA) preparation
 with repository institutions, and that those making the request will be
@@ -587,7 +588,8 @@ shipping.
 
 ## References
 
-See <https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html>
+See
+<https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html>
 for a comprehensive list of source references.
 
 Key references about sample collection, storage, and use overall,

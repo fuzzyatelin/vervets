@@ -539,7 +539,7 @@ If you think you’ve found the ideal sample for your project, please get
 in touch with one of us to confirm actual sample availability! Access to
 desired physical samples should be discussed/requested with recommended
 contacts in the [IVRC Collections and Reference
-List](https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html).
+List](https://fuzzyatelin.github.io/vervets/articles/references_ivrc.html).
 Keep in mind that sample requests generally require Memoranda of
 Understanding (MOU) and Material Transfer Agreement (MTA) preparation
 with repository institutions, and that those making the request will be
@@ -584,7 +584,7 @@ citation("vervets")
     #>   Schmitt C, Jasinska A, Mokgokong P, Freimer N, Turner T (2027).
     #>   _vervets: International Vervet Research Consortium Samples and
     #>   Datasets_. R package version 0.0.0.999, commit
-    #>   43071ec435e345c16cd0a2b03e6e9a8f926a2ea4,
+    #>   fef3cc6472b26c767fbd0064cf864caee6fb0880,
     #>   <https://github.com/fuzzyatelin/vervets>.
     #> 
     #> A BibTeX entry for LaTeX users is
@@ -593,7 +593,7 @@ citation("vervets")
     #>     title = {vervets: International Vervet Research Consortium Samples and Datasets},
     #>     author = {Christopher A. Schmitt and Anna J. Jasinska and Prudent S. Mokgokong and Nelson B. Freimer and Trudy R. Turner},
     #>     year = {2027},
-    #>     note = {R package version 0.0.0.999, commit 43071ec435e345c16cd0a2b03e6e9a8f926a2ea4},
+    #>     note = {R package version 0.0.0.999, commit fef3cc6472b26c767fbd0064cf864caee6fb0880},
     #>     url = {https://github.com/fuzzyatelin/vervets},
     #>   }
 
