@@ -11,18 +11,7 @@ vervsource
 
 ## Format
 
-An object of class `data.frame` with 2532 rows and 84 columns.
-
-## Source
-
-See \`vignette("references_ivrc")\` for a history of these collections
-and associated references, and \`vignette("vervets")\` for details on
-how to use this dataset to ascertain sample availability for
-experimental design.
-
-## Details
-
-@format A data frame with 2532 rows and 84 variables:
+A data frame with 2532 rows and 84 variables:
 
 - animal_id:
 
@@ -577,10 +566,29 @@ experimental design.
   be confirmed until inventory occurs in 2027, and \`VMSA_BUNWU\` will
   not be confirmed until accessioning to SANBI.
 
+## Source
+
+See <https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html>
+for a history of these collections and associated references, and
+<https://fuzzyatelin.github.io/vervets/articles/vervets.html> for
+details on how to use this dataset to ascertain sample availability for
+experimental design.
+
+## Details
+
+Access to desired physical samples should be discussed/requested with
+recommended contacts in the IVRC Collections and Reference List
+(<https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html>).
+Keep in mind that sample requests generally require Memoranda of
+Understanding (MOU) and Material Transfer Agreement (MTA) preparation
+with repository institutions, and that those making the request will be
+responsible for the costs associated with sample preparation and
+shipping.
+
 ## References
 
-See \`vignette("references_ivrc")\` for a comprehensive list of source
-references.
+See <https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html>
+for a comprehensive list of source references.
 
 Key references about sample collection, storage, and use overall,
 include:

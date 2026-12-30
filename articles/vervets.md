@@ -533,9 +533,18 @@ sample available from St. Kitts & Nevis.
 Remember, though: `sample_type == "1"` indicates that a particular
 savanna monkey has been documented to have an archived sample of that
 kind in one of our sample repositories, but *only the presence of the
-archive code will indicate that the sample is presently available*. If
-you think you’ve found the ideal sample for your project, please get in
-touch with one of us to confirm actual sample availability!
+archive code will indicate that the sample is presently available*.
+
+If you think you’ve found the ideal sample for your project, please get
+in touch with one of us to confirm actual sample availability! Access to
+desired physical samples should be discussed/requested with recommended
+contacts in the [IVRC Collections and Reference
+List](https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html).
+Keep in mind that sample requests generally require Memoranda of
+Understanding (MOU) and Material Transfer Agreement (MTA) preparation
+with repository institutions, and that those making the request will be
+responsible for the costs associated with sample preparation and
+shipping.
 
 ## Reach out, and stay in touch!
 
@@ -575,7 +584,7 @@ citation("vervets")
     #>   Schmitt C, Jasinska A, Mokgokong P, Freimer N, Turner T (2027).
     #>   _vervets: International Vervet Research Consortium Samples and
     #>   Datasets_. R package version 0.0.0.999, commit
-    #>   86cc2f401442ccc409946852dff1d2a067ff3ce8,
+    #>   43071ec435e345c16cd0a2b03e6e9a8f926a2ea4,
     #>   <https://github.com/fuzzyatelin/vervets>.
     #> 
     #> A BibTeX entry for LaTeX users is
@@ -584,7 +593,7 @@ citation("vervets")
     #>     title = {vervets: International Vervet Research Consortium Samples and Datasets},
     #>     author = {Christopher A. Schmitt and Anna J. Jasinska and Prudent S. Mokgokong and Nelson B. Freimer and Trudy R. Turner},
     #>     year = {2027},
-    #>     note = {R package version 0.0.0.999, commit 86cc2f401442ccc409946852dff1d2a067ff3ce8},
+    #>     note = {R package version 0.0.0.999, commit 43071ec435e345c16cd0a2b03e6e9a8f926a2ea4},
     #>     url = {https://github.com/fuzzyatelin/vervets},
     #>   }
 

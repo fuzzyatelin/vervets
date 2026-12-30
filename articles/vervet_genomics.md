@@ -1629,11 +1629,10 @@ difference in *UCP1* functionality).
 
 In South Africa, there are some clear differences in *UCP1* variation
 between the coastal populations (in which the yellow/green clusters
-predominate) and Free State populations (where lighter darker greens are
-more common), although Free State North *UCP1* also appears to be
-comprised of a large portion of those coastal genetic clusters (which is
-likely why the genetic distance between Free State North and KZN is so
-low).
+predominate) and Free State populations (where darker greens are more
+common), although Free State North *UCP1* also appears to be comprised
+of a large portion of those coastal genetic clusters (which is likely
+why the genetic distance between Free State North and KZN is so low).
 
 Overall, it looks like there’s strong localized homogeneity in *UCP1*
 variation in *C. cynosuros*, and in the coastal *C. p. pygerythrus* (or
