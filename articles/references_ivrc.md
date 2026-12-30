@@ -866,7 +866,7 @@ then-Ph.D. student Dr. Stephanie Groman and postdoc Dr. Christopher A.
 Schmitt with Oliver “Pess” Morton.
 
 Field assistants included: Jennifer Danzy Cramer, Stephanie Groman,
-Oliver “Pess” Morton.
+Marie Kay, Oliver “Pess” Morton.
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in
 this collection include: **`VWP....`**.
@@ -1067,20 +1067,20 @@ recent potential trapping efforts.
 
 **References**
 
-Ma D, Jasinska AJ, Feyertag F, Wijewardana V, Kristoff J, He Tianyu,
-Raehtz K, Schmitt CA, Jung Y, Dione M, Antonio M, Tracy R, Turner T,
-Robertson DL, Pandrea I, Freimer NB, and Apetrei C. 2014. Factors
-associated with SIV transmission in a natural African nonhuman primate
-host in the wild. *Journal of Virology* 88(12): 6778-6792. [DOI:
-10.1128/JVI.03606-13](https://doi.org/10.1128/JVI.03606-13)
+- Ma D, Jasinska AJ, Feyertag F, Wijewardana V, Kristoff J, He Tianyu,
+  Raehtz K, Schmitt CA, Jung Y, Dione M, Antonio M, Tracy R, Turner T,
+  Robertson DL, Pandrea I, Freimer NB, and Apetrei C. 2014. Factors
+  associated with SIV transmission in a natural African nonhuman primate
+  host in the wild. *Journal of Virology* 88(12): 6778-6792. [DOI:
+  10.1128/JVI.03606-13](https://doi.org/10.1128/JVI.03606-13)
 
-Senghore M, Bayliss S, Kwambana-Adams B, Foster-Nyarko E, Manneh J,
-Dione M, Badji H, Ebruke C, Dought E, Thorpe H, Jasinska A, Schmitt C,
-Cramer J, Turner T, Weinstock G, Freimer N, Pallen M, Feil E, Antonio M.
-2016. Whole-genome sequencing reveals transmission of Staphylococcus
-aureus from humans to green monkeys in The Gambia. *Applied
-Environmental Microbiology* 82(19): 5910-5917. [DOI:
-10.1128/aem.01496-16](https://doi.org/10.1128/aem.01496-16)
+- Senghore M, Bayliss S, Kwambana-Adams B, Foster-Nyarko E, Manneh J,
+  Dione M, Badji H, Ebruke C, Dought E, Thorpe H, Jasinska A, Schmitt C,
+  Cramer J, Turner T, Weinstock G, Freimer N, Pallen M, Feil E,
+  Antonio M. 2016. Whole-genome sequencing reveals transmission of
+  Staphylococcus aureus from humans to green monkeys in The Gambia.
+  *Applied Environmental Microbiology* 82(19): 5910-5917. [DOI:
+  10.1128/aem.01496-16](https://doi.org/10.1128/aem.01496-16)
 
 - Buechler CR, Bailey AL, Weiler AM, Barry GL, Breitbach ME, Stewart LM,
   Jasinska AJ, Freimer NB, Apetrei C, Phillips-Conroy JE, Jolly CJ,
