@@ -220,7 +220,9 @@
 #'
 #'  The complete IVRC sample and data availability for over 2,500 wild and captive vervet monkeys.
 #'
-#'  @format A data frame with 2532 rows and 84 variables:
+#'  Access to desired physical samples should be discussed/requested with recommended contacts in the IVRC Collections and Reference List (\url{https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html}). Keep in mind that sample requests generally require Memoranda of Understanding (MOU) and Material Transfer Agreement (MTA) preparation with repository institutions, and that those making the request will be responsible for the costs associated with sample preparation and shipping.
+#'
+#' @format A data frame with 2532 rows and 84 variables:
 #'  \describe{
 #'    \item{animal_id}{
 #'      Animal IDs are unique IDs given to each sampled savanna monkey.
@@ -315,10 +317,10 @@
 #'    \item{samples_available}{Indicator of whether any samples are availabile for an individual savanna monkey, where \code{0} indicates no availability, and \code{1} indicates the availability of at least one sample of any kind.}
 #'    \item{samples_accessioned}{Indicator of where known samples are accessioned. Confirmation of sample accession location is given in individual sample type columns. Note (dated 15DEC2026) that samples archived at `UCLA_SBSR` will not be confirmed until inventory occurs in 2027, and `VMSA_BUNWU` will not be confirmed until accessioning to SANBI.}
 #'}
-#' @source See `vignette("references_ivrc")` for a history of these collections and associated references, and `vignette("vervets")` for details on how to use this dataset to ascertain sample availability for experimental design.
+#' @source See \url{https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html} for a history of these collections and associated references, and \url{https://fuzzyatelin.github.io/vervets/articles/vervets.html} for details on how to use this dataset to ascertain sample availability for experimental design.
 #'
 #' @references
-#' See `vignette("references_ivrc")` for a comprehensive list of source references.
+#' See \url{https://fuzzyatelin.github.io/vervets/articles/reference_ivrc.html} for a comprehensive list of source references.
 #'
 #' Key references about sample collection, storage, and use overall, include:
 #'
