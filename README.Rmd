@@ -183,7 +183,7 @@ citation("vervets")
 
 ## Additional Data Use Information
 
-Anyone interested in publishing based on these data should contact [Dr. Christopher Schmitt](https://www.evopropinquitous.net) about analysis and potential collaboration on any final products. This is recommended beyond appropriate citation of associated literatures because we may know nuances about the dataset you're using that might be important for your analyses! 
+Anyone interested in publishing based on these data should contact [Dr. Christopher Schmitt](https://www.evopropinquitous.net) about analysis and potential collaboration on any final products. This is recommended beyond appropriate citation of associated literatures because we may know nuances about the dataset you're using that might be important for your analyses. 
 
 ## References
 
