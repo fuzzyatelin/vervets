@@ -425,7 +425,7 @@ citation("vervets")
 #>   Schmitt C, Jasinska A, Mokgokong P, Freimer N, Turner T (2027).
 #>   _vervets: International Vervet Research Consortium Samples and
 #>   Datasets_. R package version 0.0.0.999, commit
-#>   fef3cc6472b26c767fbd0064cf864caee6fb0880,
+#>   7a1a34ad7c2dfd63d2298096b9fcad4d1c0f5f22,
 #>   <https://github.com/fuzzyatelin/vervets>.
 #> 
 #> A BibTeX entry for LaTeX users is
@@ -434,7 +434,7 @@ citation("vervets")
 #>     title = {vervets: International Vervet Research Consortium Samples and Datasets},
 #>     author = {Christopher A. Schmitt and Anna J. Jasinska and Prudent S. Mokgokong and Nelson B. Freimer and Trudy R. Turner},
 #>     year = {2027},
-#>     note = {R package version 0.0.0.999, commit fef3cc6472b26c767fbd0064cf864caee6fb0880},
+#>     note = {R package version 0.0.0.999, commit 7a1a34ad7c2dfd63d2298096b9fcad4d1c0f5f22},
 #>     url = {https://github.com/fuzzyatelin/vervets},
 #>   }
 ```
@@ -458,41 +458,40 @@ The following citations are also generally useful for learning more
 about the IVRC and associated data:
 
 - Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB, Grobler JP,
-  Turner TR, Schmitt CA. (2022). Evidence of selection in UCP1 gene
-  region suggests local adaptation to irradiance rather than cold
-  temperatures in savanna monkeys (*Chlorocebus* spp.). *Proc Royal Soc
-  B* 289:20221254. <https://doi.org/10.1098/rspb.2022.1254>
+  Turner TR, Schmitt CA. 2022. Evidence of selection in UCP1 gene region
+  suggests local adaptation to irradiance rather than cold temperatures
+  in savanna monkeys (*Chlorocebus* spp.). *Proc Royal Soc B*
+  289:20221254. <https://doi.org/10.1098/rspb.2022.1254>
 
 - Jasinska AJ, Schmitt CA, Service SK, Cantor RM, Dewar K, Jentsch DJ,
-  Kaplan JR, Turner TR, Warren WC, Weinstock, GM, Woods RP, Freimer NB.
-  (2013). Systems biology of the vervet monkey. *ILAR / Natl Res
+  Kaplan JR, Turner TR, Warren WC, Weinstock, GM, Woods RP, Freimer
+  NB. 2013. Systems biology of the vervet monkey. *ILAR / Natl Res
   Council* 54:122-143. <https://doi.org/10.1093/ilar/ilt049>
 
 - Schmitt CA, Gagnon CM, Svardal H, Jasinska AJ, Cramer JD, Freimer NB,
-  Grobler JP, Turner TR. (2022). Savanna monkey (*Chlorocebus* spp.)
+  Grobler JP, Turner TR. 2022. Savanna monkey (*Chlorocebus* spp.)
   population genetics/genomics pipeline. *Dryad*.
   <https://doi.org/10.5061/dryad.k3j9kd59z>.
 
-- Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Freimer NB.
-  Worldwide savanna monkey (*Chlorocebus* spp.) body measures. *Dryad*.
-  <https://doi.org/10.5061/dryad.vt4b8gtss>
+- Schmitt CA, Turner TR, Cramer JD, Lorenz J, Grobler JP, Freimer
+  NB. 2018. Worldwide savanna monkey (*Chlorocebus* spp.) body measures.
+  *Dryad*. <https://doi.org/10.5061/dryad.vt4b8gtss>
 
 - Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA,
   Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK,
   Turner TR, Warren WC, Freimer NB, Nordborg M. Ancient hybridization
   and strong adaptation to viruses across African vervet monkey
-  populations. (2017). *Nature Genetics* 49: 1705–1713.
+  populations. 2017. *Nature Genetics* 49: 1705–1713.
   <https://doi.org/10.1038/ng.3980>
 
 - Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and
-  Freimer NB. (2018). Morphological variation in the genus
-  *Chlorocebus*: Ecogeographic and anthropogenically mediated variation
-  in body mass, postcranial morphology, and growth. *American Journal of
-  Physical Anthropology* 166: 682-707.
-  <https://doi.org/10.1002/ajpa.23459>
+  Freimer NB. 2018. Morphological variation in the genus *Chlorocebus*:
+  Ecogeographic and anthropogenically mediated variation in body mass,
+  postcranial morphology, and growth. *American Journal of Physical
+  Anthropology* 166: 682-707. <https://doi.org/10.1002/ajpa.23459>
 
-- *Savanna Monkeys: The Genus Chlorocebus*. Editors: Turner TR, Schmitt
-  CA, Cramer JD. Cambridge University Press.
+- *Savanna Monkeys: The Genus Chlorocebus*. 2019. Editors: Turner TR,
+  Schmitt CA, Cramer JD. Cambridge University Press.
   <https://doi.org/10.1017/9781139019941>
 
 - Warren WC, Jasinska AJ, Garcia-Perez R, Svardel H, Tomlinson C, Rocchi
@@ -504,6 +503,6 @@ about the IVRC and associated data:
   Brenchley JM, Dione M, Antonio A, Schroth GP, Kaplan JR, Jorgensen MJ,
   Thomas GWC, Hahn MW, Raney B, Aken B, Schmitz J, Churakov G, Noll A,
   Stanyon R, Webb D, Thibaud-Nissen F, Nordborg M, Marques-Bonet T,
-  Dewar K, Weinstock GM, Wilson RK, Freimer NB. (2015). The genome of
-  the vervet (*Chlorocebus aethiops sabaeus*). *Genome Research*
+  Dewar K, Weinstock GM, Wilson RK, Freimer NB. 2015. The genome of the
+  vervet (*Chlorocebus aethiops sabaeus*). *Genome Research*
   25:1921-1933. <https://doi.org/10.1101/gr.192922.115>
