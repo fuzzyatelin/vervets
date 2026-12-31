@@ -288,12 +288,12 @@ and contributed funding and material support to these collections.
 During this period, Trudy R. Turner also began a collaboration with the
 Coriell Institute for Medical Research, to which several tissue samples
 from these collections were accessioned. These collections also produced
-a few theses, including the M.A. thesis of James D. Pampush under the
-advisement of Trudy R. Turner at University of Wisconsin, Milwaukee, the
-M.S. thesis of Willem G. Coetzer under the advisement of J. Paul Grobler
-at University of the Free State, and the Ph.D. dissertation of Nicolaas
-H. Fourie under the advisement of Robin M. Bernstein at the George
-Washington University.
+a few theses, including the M.A. theses of James D. Pampush and Kerry
+McAuliffe (Dore) under the advisement of Trudy R. Turner at University
+of Wisconsin, Milwaukee, the M.S. thesis of Willem G. Coetzer under the
+advisement of J. Paul Grobler at University of the Free State, and the
+Ph.D. dissertation of Nicolaas H. Fourie under the advisement of Robin
+M. Bernstein at the George Washington University.
 
 The tail-end of these collections (in 2009) represent the first
 collections associated with the NIH funding (*Integrated Genetic and
@@ -360,6 +360,15 @@ samples associated with this collection, contact [Dr. Christopher A.
 Schmitt](https://www.evopropinquitous.net).
 
 **References**
+
+- McAuliffe K. 2008. Genetic variability in three South African vervet
+  monkey (*Cercopithecus aethiops*) populations. M.S. Thesis, University
+  of Wisconsin - Milwaukee.
+
+- Dore KM, Turner TR, Lorenz JG, Grobler JP. 2009. Integrating
+  geographic information into the analysis of the genetic distribution
+  of South African vervet monkeys. *Field Notes: A Journal of Collegiate
+  Anthropology* 1(1): 112-127.
 
 - Grobler JP, and Turner TR. 2010. A novel trap design for the
   collection and sedation of vervet monkeys (*Chlorocebus aethiops*).
@@ -717,10 +726,10 @@ for all other samples.
   University.
 
 - Dippel M, Gagnon CM, Svardal H, Jasinska AJ, Freimer NB, Grobler JP,
-  Turner TR, and Schmitt CA. Genetic variation in heat shock protein
-  HSPA1L in wild savanna monkeys: Implications for heat resilience.
-  Special Issue: Genetic Insights into Species Evolution: From Phylogeny
-  to Adaptation. *Genes* 17(12): 1492. [DOI:
+  Turner TR, and Schmitt CA. 2026. Genetic variation in heat shock
+  protein HSPA1L in wild savanna monkeys: Implications for heat
+  resilience. Special Issue: Genetic Insights into Species Evolution:
+  From Phylogeny to Adaptation. *Genes* 17(12): 1492. [DOI:
   10.3390/genes17121492](https://doi.org/10.3390/genes17121492)
 
 - Mao, Y. 2027. Evidence of selection in the *ADIPOQ* gene region in
@@ -736,16 +745,16 @@ for all other samples.
 `turner18`, `svardal17pop`
 
 **Summary** This first IVRC collection on St. Kitts lasted one week and
-involved sampling 301 green monkeys (\*Chlorocebus sabaeus) at both the
+involved sampling 301 green monkeys (*Chlorocebus sabaeus*) at both the
 captive facility at the St. Kitts Biomedical Research Foundation (n =
-152), then led by and with the coorperation of Dr. Eugene Redmond and
+152), then led by and with the cooperation of Dr. Eugene Redmond and
 Dr. Matthew Lawrence, and wild animals across the island of St. Kitts (n
 = 149) under the supervision of Dr. Trudy R. Turner. Yoon Jung at UCLA
 provided logistical support. This collection also contributed to the
 Ph.D. thesis of Kerry M. Dore under the advisement of Trudy R. Turner at
 University of Wisconsin, Milwaukee.
 
-Field assistants included: Jennifer Danzy Cramer, Kerry Dore, Oliver
+Field assistants included: Jennifer Danzy Cramer, Kerry M. Dore, Oliver
 “Pess” Morton, and Alex Nisbett
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in
@@ -829,12 +838,29 @@ Environment Programme regarding green monkey management practices.
   [DOI:
   10.1007/s10329-015-0509-8](https://doi.org/10.1007/s10329-015-0509-8)
 
+- Dore KM. 2017. Navigating the methodological landscape: Ethnographic
+  data expose the nuances of “the monkey problem” in St. Kitts, West
+  Indies. In *Ethnoprimatology: A Practical Guide to Research at the
+  Human-Nonhuman Primate Interface*, edited by Kerry M. Dore, Erin P.
+  Riley and Agustín Fuentes. Cambridge: Cambridge University Press.
+
 - Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA,
   Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK,
   Turner TR, Warren WC, Freimer NB, and Nordborg M. 2017. Ancient
   hybridization and strong adaptation to viruses across African vervet
   monkey populations. *Nature Genetics* 49: 1705–1713. [DOI:
   10.1038/ng.3980](https://doi.org/10.1038/ng.3980)
+
+- Dore KM. 2018. Ethnoprimatology without conservation: The political
+  ecology of farmer-green monkey (*Chlorocebus sabaeus*) relations in
+  St. Kitts, West Indies. *International Journal of Primatology* 39:
+  918-944. [DOI:
+  10.1007/s10764-018-0043-9](https://doi.org/10.1007/s10764-018-0043-9)
+
+- Dore KM, Eller AR, Eller JL. 2018. Identity construction and symbolic
+  association in farmer-vervet monkey (*Chlorocebus aethiops sabaeus*)
+  interconnections in St. Kitts. *Folia primatologica* 89(1): 63-80.
+  [DOI: 10.1159/000479064](https://doi.org/10.1159/000479064)
 
 - Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and
   Freimer NB. 2018. Morphological variation in the genus *Chlorocebus*:
@@ -843,6 +869,14 @@ Environment Programme regarding green monkey management practices.
   Anthropology* 166: 682-707. [DOI:
   10.1002/ajpa.23459](https://doi.org/10.1002/ajpa.23459)
 
+- Dore KM, Hansen MF, Klegarth AR, Fichtel C, Koch F, Springer A,
+  Kappeler P, Parga JA, Humle T, Colin C, Raballand E, Huang Z-P, Qi
+  X-G, Di Fiore A, Link A, Stevenson PR, Stark DJ, Tan N, Gallagher CA,
+  Anderson CJ, Campbell CJ, Kenyon M, Pebsworth P, Sprague D, Jone-Engel
+  L, and Fuentes A. 2020. Review of GPS collar deployments and
+  performance on nonhuman primates. *Primates* 61: 373-387. [DOI:
+  10.1007/s10329-020-00793-7](https://doi.org/10.1007/s10329-020-00793-7)
+
 - Schmitt CA, Bergey CM, Jasinska AJ, Ramensky V, Burt F, Svardal H,
   Jorgensen MJJ, Freimer NB, Grobler JP, and Turner TR. 2020. *ACE2* and
   *TMPRSS2* receptor variation in savanna monkeys (*Chlorocebus* spp.):
@@ -850,6 +884,31 @@ Environment Programme regarding green monkey management practices.
   and a potential model for functional studies. *PLoS ONE* 15(6):
   e0235106. [DOI:
   10.1371/journal.pone.0235106](https://doi.org/10.1371/journal.pone.0235106)
+
+- Dore KM, Sewell D, Mattenet EM, and Turner TR. 2021. GIS and GPS
+  techniques in an ethnoprimatological investigation of St Kitts green
+  monkey (*Chlorocebus sabaeus*) crop-foraging behavior. In *Spatial
+  Analysis in Field Primatology: Applying GIS at Varying Scales*, edited
+  by Francine L. Dolins, Christopher A. Shaffer, Leila M. Porter,
+  Dena R. Hickey, and Nathan P. Nibbelink. Cambridge: Cambridge
+  University Press.
+
+- Dore KM, Gallagher CA, and Mill AC. 2023. Telemetry-based assessment
+  of home range to estimate the abundance of invasive green monkeys on
+  St. Kitts. *Caribbean Journal of Science* 53(1): 1-17. [DOI:
+  10.18475/cjos.v53i1.a1](https://doi.org/10.18475/cjos.v53i1.a1)
+
+- Dore KM. 2024. An ethnographic analysis of “invasive” green monkey
+  (*Chlorocebus sabaeus*) management in St. Kitts: Boundary making,
+  politics, and the challenges of sustainable coexistence. *Revue de
+  Primatologie* 15 \| 2024. [DOI:
+  10.4000/13hjf](https://doi.org/10.4000/13hjf)
+
+- Dore KM, and Daigneault A. 2025. An integrated ethnoprimatological and
+  economic approach for managing green monkeys (*Chlorocebus sabaeus*)
+  in St. Kitts and Nevis. *International Journal of Primatology* 46:
+  1225-1253. [DOI:
+  10.1007/s10764-025-00525-y](https://doi.org/10.1007/s10764-025-00525-y)
 
 ------------------------------------------------------------------------
 
@@ -860,13 +919,17 @@ Environment Programme regarding green monkey management practices.
 **Associated Datasets in `vervets`**: `vervsource`, `vervmorph`,
 `turner18`, `svardal17pop`
 
-**Summary** The collection team was led by Dr. David Jentsch, Dr. Trudy
-R. Turner, and Dr. Nelson B. Freimer, and consisted of
-then-Ph.D. student Dr. Stephanie Groman and postdoc Dr. Christopher A.
-Schmitt with Oliver “Pess” Morton.
+**Summary** The collection team was led by Dr. J. David Jentsch,
+Dr. Trudy R. Turner, and Dr. Nelson B. Freimer, with then-Ph.D. student
+Dr. Stephanie Groman and postdoc Dr. Christopher A. Schmitt, with local
+logistical support from Dr. Eugene Redmond and Dr. Matthew Lawrence at
+the St. Kitts Biomedical Research Foundation. Yoon Jung at UCLA provided
+overall logistical support. This collection also contributed to the
+Ph.D. thesis of Kerry M. Dore under the advisement of Trudy R. Turner at
+University of Wisconsin, Milwaukee.
 
-Field assistants included: Jennifer Danzy Cramer, Stephanie Groman,
-Marie Kay, Oliver “Pess” Morton.
+Field assistants included: Jennifer Danzy Cramer, Kerry M. Dore,
+Stephanie Groman, Marie Kay, Oliver “Pess” Morton.
 
 **Individuals** The associated **`animal_id`** of monkeys trapped in
 this collection include: **`VWP....`**.
@@ -911,12 +974,34 @@ Environment Programme regarding green monkey management practices.
 
 **References**
 
+- Dore KM. 2013. An anthropological investigation of the dynamic
+  human-vervet monkey (*Chlorocebus aethiops sabaeus*) interface in
+  St. Kitts, West Indies. Ph.D. Thesis, University of Wisconsin -
+  Milwaukee.
+
+- Dore KM. 2017. Navigating the methodological landscape: Ethnographic
+  data expose the nuances of “the monkey problem” in St. Kitts, West
+  Indies. In *Ethnoprimatology: A Practical Guide to Research at the
+  Human-Nonhuman Primate Interface*, edited by Kerry M. Dore, Erin P.
+  Riley and Agustín Fuentes. Cambridge: Cambridge University Press.
+
 - Svardal H, Jasinska AJ, Apetrei C, Coppola G, Huang Y, Schmitt CA,
   Jacquelin B, Müller-Trutwin M, Weinstock G, Grobler JP, Wilson RK,
   Turner TR, Warren WC, Freimer NB, and Nordborg M. 2017. Ancient
   hybridization and strong adaptation to viruses across African vervet
   monkey populations. *Nature Genetics* 49: 1705–1713. [DOI:
   10.1038/ng.3980](https://doi.org/10.1038/ng.3980)
+
+- Dore KM. 2018. Ethnoprimatology without conservation: The political
+  ecology of farmer-green monkey (*Chlorocebus sabaeus*) relations in
+  St. Kitts, West Indies. *International Journal of Primatology* 39:
+  918-944. [DOI:
+  10.1007/s10764-018-0043-9](https://doi.org/10.1007/s10764-018-0043-9)
+
+- Dore KM, Eller AR, Eller JL. 2018. Identity construction and symbolic
+  association in farmer-vervet monkey (*Chlorocebus aethiops sabaeus*)
+  interconnections in St. Kitts. *Folia primatologica* 89(1): 63-80.
+  [DOI: 10.1159/000479064](https://doi.org/10.1159/000479064)
 
 - Turner TR, Schmitt CA, Cramer JD, Lorenz J, Grobler JP, Jolly CJ, and
   Freimer NB. 2018. Morphological variation in the genus *Chlorocebus*:
@@ -925,6 +1010,14 @@ Environment Programme regarding green monkey management practices.
   Anthropology* 166: 682-707. [DOI:
   10.1002/ajpa.23459](https://doi.org/10.1002/ajpa.23459)
 
+- Dore KM, Hansen MF, Klegarth AR, Fichtel C, Koch F, Springer A,
+  Kappeler P, Parga JA, Humle T, Colin C, Raballand E, Huang Z-P, Qi
+  X-G, Di Fiore A, Link A, Stevenson PR, Stark DJ, Tan N, Gallagher CA,
+  Anderson CJ, Campbell CJ, Kenyon M, Pebsworth P, Sprague D, Jone-Engel
+  L, and Fuentes A. 2020. Review of GPS collar deployments and
+  performance on nonhuman primates. *Primates* 61: 373-387. [DOI:
+  10.1007/s10329-020-00793-7](https://doi.org/10.1007/s10329-020-00793-7)
+
 - Schmitt CA, Bergey CM, Jasinska AJ, Ramensky V, Burt F, Svardal H,
   Jorgensen MJJ, Freimer NB, Grobler JP, and Turner TR. 2020. *ACE2* and
   *TMPRSS2* receptor variation in savanna monkeys (*Chlorocebus* spp.):
@@ -932,6 +1025,31 @@ Environment Programme regarding green monkey management practices.
   and a potential model for functional studies. *PLoS ONE* 15(6):
   e0235106. [DOI:
   10.1371/journal.pone.0235106](https://doi.org/10.1371/journal.pone.0235106)
+
+- Dore KM, Sewell D, Mattenet EM, and Turner TR. 2021. GIS and GPS
+  techniques in an ethnoprimatological investigation of St Kitts green
+  monkey (*Chlorocebus sabaeus*) crop-foraging behavior. In *Spatial
+  Analysis in Field Primatology: Applying GIS at Varying Scales*, edited
+  by Francine L. Dolins, Christopher A. Shaffer, Leila M. Porter,
+  Dena R. Hickey, and Nathan P. Nibbelink. Cambridge: Cambridge
+  University Press.
+
+- Dore KM, Gallagher CA, and Mill AC. 2023. Telemetry-based assessment
+  of home range to estimate the abundance of invasive green monkeys on
+  St. Kitts. *Caribbean Journal of Science* 53(1): 1-17. [DOI:
+  10.18475/cjos.v53i1.a1](https://doi.org/10.18475/cjos.v53i1.a1)
+
+- Dore KM. 2024. An ethnographic analysis of “invasive” green monkey
+  (*Chlorocebus sabaeus*) management in St. Kitts: Boundary making,
+  politics, and the challenges of sustainable coexistence. *Revue de
+  Primatologie* 15 \| 2024. [DOI:
+  10.4000/13hjf](https://doi.org/10.4000/13hjf)
+
+- Dore KM, and Daigneault A. 2025. An integrated ethnoprimatological and
+  economic approach for managing green monkeys (*Chlorocebus sabaeus*)
+  in St. Kitts and Nevis. *International Journal of Primatology* 46:
+  1225-1253. [DOI:
+  10.1007/s10764-025-00525-y](https://doi.org/10.1007/s10764-025-00525-y)
 
 ------------------------------------------------------------------------
 

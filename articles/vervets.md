@@ -584,7 +584,7 @@ citation("vervets")
     #>   Schmitt C, Jasinska A, Mokgokong P, Freimer N, Turner T (2027).
     #>   _vervets: International Vervet Research Consortium Samples and
     #>   Datasets_. R package version 0.0.0.999, commit
-    #>   7a1a34ad7c2dfd63d2298096b9fcad4d1c0f5f22,
+    #>   7d2bcbccff5605cedb27a75807d43a85017d6efe,
     #>   <https://github.com/fuzzyatelin/vervets>.
     #> 
     #> A BibTeX entry for LaTeX users is
@@ -593,7 +593,7 @@ citation("vervets")
     #>     title = {vervets: International Vervet Research Consortium Samples and Datasets},
     #>     author = {Christopher A. Schmitt and Anna J. Jasinska and Prudent S. Mokgokong and Nelson B. Freimer and Trudy R. Turner},
     #>     year = {2027},
-    #>     note = {R package version 0.0.0.999, commit 7a1a34ad7c2dfd63d2298096b9fcad4d1c0f5f22},
+    #>     note = {R package version 0.0.0.999, commit 7d2bcbccff5605cedb27a75807d43a85017d6efe},
     #>     url = {https://github.com/fuzzyatelin/vervets},
     #>   }
 
